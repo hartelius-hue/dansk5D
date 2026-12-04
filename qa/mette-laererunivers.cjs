@@ -58,7 +58,7 @@ for(let day=1;day<=24;day++){
  const text="Eksempel på elevens besvarelse i låge "+day+" – "+type;
  assert.equal(enabled.api.capture({day,chapter:"Prøvekapitel "+day,skill:"Danskfaglig træning",type,prompt:"Opgave "+day,answer:text,attempts:2}),true);
  assert.equal(enabled.api.hasCurrent(day),true);
- assert.equal(enabled.api.hasCurrent(day%24+1),false);
+ if(day<24)assert.equal(enabled.api.hasCurrent(day+1),false,"En ny låge må ikke overtage den forrige låges svar");
  enabled.api.open(day);
  const url=new URL(enabled.clicked.at(-1).href);
  assert.equal(url.origin,"https://script.google.com");
