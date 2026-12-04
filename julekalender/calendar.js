@@ -33,7 +33,7 @@ function renderLetters(){const words=SECRET_PHRASE.split(' ');let index=0;const 
 function showDay(day){
  if(!unlocked(day)){showToast(`Låge ${day} åbner først den ${day}. december kl. 07.00 dansk tid.`);return;}
  const button=doors.querySelector(`[data-day="${day}"]`);button?.classList.add('opening');
- const open=()=>{if(currentDay!==day){taskAttempts=0;lastChoice=null;window.MetteAflevering?.clear();}currentDay=day;state.opened[day]=true;save();phase=state.letters[day]?'complete':state.taskDone[day]?'riddle':'story';renderDialog();dialog.showModal();};
+ const open=()=>{if(currentDay!==day){taskAttempts=0;lastChoice=null;}currentDay=day;state.opened[day]=true;save();phase=state.letters[day]?'complete':state.taskDone[day]?'riddle':'story';renderDialog();dialog.showModal();};
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)open();else setTimeout(open,380);
 }
 function renderDialog(){const day=DAYS[currentDay-1];$('dialog-date').textContent=`${day.day}. DECEMBER · 5.D`;$('dialog-title').textContent=day.title;$('illustration-icon').textContent=day.icon;
