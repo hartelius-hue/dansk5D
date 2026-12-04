@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aflever til Mette · 5.D</title>
+<style>
+:root{font:16px/1.58 system-ui,-apple-system,Segoe UI,sans-serif;color:#173c3f;background:#eef5f1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 95% 0,#e9e3ce,transparent 34%),#eef5f1}
+header{background:#173f3e;color:#fff4d8;padding:22px max(5vw,20px)}
+header b{font-size:20px}main{max-width:890px;padding:24px 18px 70px;margin:auto}
+.card{background:#fff;border:1px solid #d5e5dd;border-radius:20px;padding:24px;margin:17px 0;box-shadow:0 6px 0 #dce8df}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.13;margin:6px 0 16px}
+h2{font-size:21px;margin:0 0 12px}
+p{margin:10px 0;color:#435e61}
+.tag{display:inline-block;background:#e9f4e3;color:#255a44;padding:5px 11px;border-radius:100px;font-size:12px;font-weight:800}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:#f8faf8;border:1px solid #dce8e1;border-radius:14px;padding:15px;margin-top:12px}
+button{border:0;border-radius:13px;background:#1a6358;color:white;font:700 15px system-ui;padding:13px 20px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#e5f1eb;color:#174e44}
+label{display:flex;align-items:flex-start;gap:11px;margin:17px 0}
+input[type=checkbox]{width:21px;height:21px;accent-color:#196552}
+.status{background:#fff4d9;border:1px solid #ecd7ad;padding:13px 17px;border-radius:12px}
+.status.good{background:#e3f7ea;border-color:#a1d5b2}
+.status.bad{background:#fff1ef;border-color:#edb5aa}
+.rows{display:grid;gap:12px}
+.row{border:1px solid #dae7e1;border-radius:13px;padding:12px;background:#fbfffc}
+small{color:#58736b}code{background:#edf4ee;padding:2px 6px;border-radius:5px}
+a{color:#165e69}
+</style></head>
+<body><header><b>🎄 Aflever til Mette</b> <span>· Dansk 5.D</span></header>
+<main><div class="card"><span class="tag">Skolens private afleveringssystem</span>
+<h1>Din danskmission til Mette</h1>
+<p>Du er logget ind gennem skolens Google Workspace. Her kan du aflevere dit arbejde, så Mette kan læse det. Aflever først, når du har læst din besvarelse igennem.</p>
+<div id="error" class="status bad" role="alert" hidden></div>
+<div id="task" hidden>
+<p><strong id="title"></strong> · <span id="skill"></span></p>
+<p id="prompt"></p><div id="answer" class="preview"></div>
+<label><input type="checkbox" id="confirm"> <span>Jeg har læst min besvarelse og ønsker at aflevere den til Mette.</span></label>
+<button id="submit" disabled>Send min besvarelse til Mette</button>
+<p class="status" id="message" role="status" aria-live="polite" hidden></p>
+</div>
+<div id="blank" class="status" hidden>Der er ingen opgave klar til aflevering. Gå tilbage til julekalenderen, løs dagens danskmission, og vælg <strong>Aflever til Mette</strong>.</div>
+<p><small>Indtil du ser en kvittering med tidspunkt og skolekonto, er afleveringen ikke sendt. Skrivefejl bedømmes ikke automatisk.</small></p>
+</div>
+<section class="card"><h2>Mine afleveringer og Mettes feedback</h2><p>Her vises kun afleveringer fra din egen skolekonto.</p>
+<button type="button" class="secondary" id="mine">Vis mine afleveringer</button><div class="rows" id="list"></div></section>
+</main>
+<script>
+"use strict";
+let packet=null;
+const el=id=>document.getElementById(id);
+function showError(message){el("error").hidden=false;el("error").textContent=String(message)}
+function stripHash(){try{if(google.script.history)google.script.history.replace({}, {}, "");}catch(e){}}
+function readHash(h){
+ try{
+   const str=String(h||"").replace(/^#/,""),value=new URLSearchParams(str).get("submission");
+   if(!value){el("blank").hidden=false;return}
+   const item=JSON.parse(value);
+   if(!item||!Number.isInteger(Number(item.day))||typeof item.answer!=="string")throw new Error("Ugyldig opgave.");
+   packet=item;
+   el("task").hidden=false;el("title").textContent="Låge "+item.day+" · "+String(item.chapter||"");
+   el("skill").textContent=String(item.skill||"");
+   el("prompt").textContent=String(item.prompt||"");
+   el("answer").textContent=item.answer;
+   stripHash();
+ }catch(e){showError("Opgaven kunne ikke indlæses. Åbn afleveringen igen fra julekalenderen.");}
+}
+el("confirm").addEventListener("change",()=>{el("submit").disabled=!el("confirm").checked});
+el("submit").addEventListener("click",()=>{
+ if(!packet||!el("confirm").checked)return;
+ el("submit").disabled=true;el("message").hidden=false;el("message").className="status";
+ el("message").textContent="Din aflevering bliver behandlet.";
+ google.script.run.withSuccessHandler(result=>{
+  if(!result||!result.saved){showError("Der kom ikke en bekræftelse fra skolen.");return}
+  el("message").className="status good";
+  el("message").textContent="✅ Afleveringen er modtaget "+result.received+" fra skolekontoen "+result.student+". Mette kan nu læse den.";
+  packet=null;el("confirm").disabled=true;el("submit").textContent="Afleveret";
+ }).withFailureHandler(e=>{
+  el("message").className="status bad";
+  el("message").textContent="Afleveringen blev IKKE gemt: "+String(e.message||e);
+  el("submit").disabled=false;
+ }).apiSubmit(packet);
+});
+function myRecords(){
+ const root=el("list");root.replaceChildren();
+ const loading=document.createElement("p");loading.textContent="Henter dine egne afleveringer …";root.append(loading);
+ google.script.run.withSuccessHandler(items=>{
+  root.replaceChildren();
+  if(!items.length){const p=document.createElement("p");p.textContent="Der er endnu ingen registrerede afleveringer.";root.append(p);return}
+  for(const item of items){
+   const div=document.createElement("article");div.className="row";
+   const h=document.createElement("strong");h.textContent="Låge "+item.day+" · "+item.skill;
+   const p=document.createElement("p");p.textContent="Modtaget "+item.received+" · "+item.status;
+   div.append(h,p);
+   if(item.feedback){
+    const f=document.createElement("p");f.textContent="Mettes feedback: "+item.feedback;div.append(f);
+   }
+   root.append(div);
+  }
+ }).withFailureHandler(e=>{root.textContent="Kunne ikke hente afleveringer: "+String(e.message||e)}).apiMySubmissions();
+}
+el("mine").addEventListener("click",myRecords);
+try{
+  google.script.url.getLocation(l=>readHash(l.hash));
+}catch(e){el("blank").hidden=false;showError("Google Workspace kunne ikke hente opgaven fra linket.");}
+</script></body></html>
