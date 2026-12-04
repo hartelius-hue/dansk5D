@@ -11,6 +11,7 @@ const openCount=()=>DAYS.filter(day=>unlocked(day.day)).length;
 const emptyState=()=>({taskDone:{},letters:{},opened:{},winner:false});
 function readState(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {taskDone:x.taskDone||{},letters:x.letters||{},opened:x.opened||{},winner:Boolean(x.winner)}}catch{return emptyState()}}
 let state=readState(),currentDay=null,phase='story',orderChosen=[],matched=[],selectedLeft=null,sortAnswers={};
+let taskAttempts=0,lastChoice=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{showToast('Denne browser kan ikke gemme fremskridt.')}}
 let toastTimeout;
 function showToast(s){const el=$('toast');el.textContent=s;el.hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.hidden=true,4500)}
@@ -32,7 +33,7 @@ function renderLetters(){const words=SECRET_PHRASE.split(' ');let index=0;const 
 function showDay(day){
  if(!unlocked(day)){showToast(`Låge ${day} åbner først den ${day}. december kl. 07.00 dansk tid.`);return;}
  const button=doors.querySelector(`[data-day="${day}"]`);button?.classList.add('opening');
- const open=()=>{currentDay=day;state.opened[day]=true;save();phase=state.letters[day]?'complete':state.taskDone[day]?'riddle':'story';renderDialog();dialog.showModal();};
+ const open=()=>{if(currentDay!==day){taskAttempts=0;lastChoice=null;window.MetteAflevering?.clear();}currentDay=day;state.opened[day]=true;save();phase=state.letters[day]?'complete':state.taskDone[day]?'riddle':'story';renderDialog();dialog.showModal();};
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)open();else setTimeout(open,380);
 }
 function renderDialog(){const day=DAYS[currentDay-1];$('dialog-date').textContent=`${day.day}. DECEMBER · 5.D`;$('dialog-title').textContent=day.title;$('illustration-icon').textContent=day.icon;
@@ -43,8 +44,8 @@ function renderPhase(){const day=DAYS[currentDay-1];$('dialog-kicker').textConte
  if(phase==='story'){dialogContent.innerHTML=`<p class="chapter">${escapeHtml(day.story)}</p><div class="dialog-actions"><button class="button secondary" data-action="read-story">🔊 Hør kapitlet</button><button class="button gold" data-action="show-task">Videre til dagens danskopgave →</button></div>`;return;}
  if(phase==='task'){renderTask(day.task);return;}
  if(phase==='riddle'){renderRiddle();return;}
- if(phase==='task-done'){dialogContent.innerHTML=`<div class="celebration"><strong>🎉 Danskmissionen er løst!</strong><p>${escapeHtml(day.task.why)}</p></div><p>Nu mangler kun dagens gåde. Svaret gemmer ét af bogstaverne i den hemmelige sætning.</p><div class="dialog-actions"><button class="button gold" data-action="show-riddle">Løs dagens gåde →</button></div>`;return;}
- if(phase==='complete'){dialogContent.innerHTML=`<div class="celebration"><h3>🌟 I klarede låge ${day.day}!</h3><p>Danskopgaven og dagens gåde er gennemført. Bogstavet <strong>${escapeHtml(state.letters[day.day])}</strong> er gemt.</p></div><div class="dialog-actions"><button class="button secondary" data-action="show-story">Læs kapitlet igen</button><button class="button dark" data-action="close">Tilbage til julehuset</button></div>`;}
+ if(phase==='task-done'){dialogContent.innerHTML=`<div class="celebration"><strong>🎉 Danskmissionen er løst!</strong><p>${escapeHtml(day.task.why)}</p></div><p>Nu mangler kun dagens gåde. Svaret gemmer ét af bogstaverne i den hemmelige sætning.</p>${handoverMarkup(day.day)}<div class="dialog-actions"><button class="button gold" data-action="show-riddle">Løs dagens gåde →</button></div>`;return;}
+ if(phase==='complete'){dialogContent.innerHTML=`<div class="celebration"><h3>🌟 I klarede låge ${day.day}!</h3><p>Danskopgaven og dagens gåde er gennemført. Bogstavet <strong>${escapeHtml(state.letters[day.day])}</strong> er gemt.</p></div><div class="dialog-actions"><button class="button secondary" data-action="show-story">Læs kapitlet igen</button><button class="button dark" data-action="close">Tilbage til julehuset</button></div>${handoverMarkup(day.day)}`;}
 }
 function feedback(message,warn=false){let x=$('task-feedback');if(x){x.hidden=false;x.className='feedback'+(warn?' warn':'');x.textContent=message}}
 function renderTask(t){orderChosen=[];matched=[];selectedLeft=null;sortAnswers={};let content='';
@@ -56,12 +57,31 @@ function renderTask(t){orderChosen=[];matched=[];selectedLeft=null;sortAnswers={
 
  else if(t.type==='write'){
   const checks=t.criteria.map((criterion,i)=>`<label class="writing-check"><input type="checkbox" class="write-check" value="${i}"><span>${escapeHtml(criterion)}</span></label>`).join('');
-  content=`<form id="write-form"><label class="task-meta" for="write-answer">Din tekst</label><textarea id="write-answer" class="write-answer" maxlength="900" rows="6" spellcheck="true" aria-describedby="write-count">${escapeHtml(t.starter||'')}</textarea><div class="write-count" id="write-count" role="status" aria-live="polite"></div><fieldset class="write-review"><legend>Læs din tekst igennem, og tjek de tre punkter</legend>${checks}</fieldset><p class="write-note">Du vurderer selv, om din tekst opfylder kravene. Kalenderen bedømmer ikke fri tekst automatisk, og din tekst sendes ikke til en server.</p><button class="button gold" type="submit">Jeg har læst og tjekket min tekst →</button></form>`;
+  content=`<form id="write-form"><label class="task-meta" for="write-answer">Din tekst</label><textarea id="write-answer" class="write-answer" maxlength="900" rows="6" spellcheck="true" aria-describedby="write-count">${escapeHtml(t.starter||'')}</textarea><div class="write-count" id="write-count" role="status" aria-live="polite"></div><fieldset class="write-review"><legend>Læs din tekst igennem, og tjek de tre punkter</legend>${checks}</fieldset><p class="write-note">Du vurderer selv, om din tekst opfylder kravene. Kalenderen bedømmer ikke fri tekst automatisk, og din tekst sendes ikke automatisk til en server. Når skolen har aktiveret aflevering til Mette, kan du selv vælge at sende den og få en kvittering.</p><button class="button gold" type="submit">Jeg har læst og tjekket min tekst →</button></form>`;
  }
  dialogContent.innerHTML=`<p class="pair-instruction">⏱ ${t.type==='write'?'3–4':'2–3'} minutter · ${escapeHtml(t.skill)}</p><div class="task-box"><span class="task-meta">DIN DANSKMISSION</span><p class="task-question">${escapeHtml(t.question)}</p>${content}<div class="feedback" id="task-feedback" hidden></div></div><div class="dialog-actions"><button class="button secondary" data-action="show-story">← Læs historien igen</button><button class="button secondary" data-action="hint">💡 Få et spor</button></div>`;
  if(t.type==='write')updateWriteCount();
 }
-function taskDone(){state.taskDone[currentDay]=true;save();renderDoors();phase='task-done';renderPhase();}
+function handoverMarkup(day){
+ const service=window.MetteAflevering;
+ if(!service?.isReady())return '';
+ if(!service.hasCurrent(day))return '<p class="write-note">Din tidligere tekst er ikke gemt til aflevering. Gennemfør opgaven igen, hvis du vil aflevere den til Mette.</p>';
+ return '<div class="submission-panel"><strong>Aflever din danskmission</strong><p>Skolens private afleveringsside åbnes i en ny fane. <b>Den er først afleveret, når du har fået en kvittering.</b></p><button class="button gold" type="button" data-action="send-to-mette">📩 Aflever til Mette</button></div>';
+}
+function captureForTeacher(){
+ const t=DAYS[currentDay-1]?.task;
+ if(!t||!window.MetteAflevering)return;
+ let answer='';
+ if(t.type==='write')answer=$('write-answer')?.value||'';
+ else if(t.type==='type')answer=$('type-answer')?.value||'';
+ else if(t.type==='choice')answer=t.options[lastChoice]||'';
+ else if(t.type==='order')answer=orderChosen.map(i=>t.parts[i]).join(' → ');
+ else if(t.type==='match')answer=t.pairs.map(p=>p.join(' → ')).join('\n');
+ else if(t.type==='sort')answer=t.items.map(([word],i)=>word+' → '+(sortAnswers[i]||'')).join('\n');
+ window.MetteAflevering.capture({day:currentDay,chapter:DAYS[currentDay-1].title,
+   skill:t.skill,type:t.type,prompt:t.question,answer,attempts:Math.max(1,taskAttempts)});
+}
+function taskDone(){captureForTeacher();state.taskDone[currentDay]=true;save();renderDoors();phase='task-done';renderPhase();}
 
 function countWriteWords(value){
  return (String(value||'').trim().split(/\s+/u).filter(part=>/\p{L}/u.test(part))).length;
@@ -88,19 +108,21 @@ function handleWrite(){
   feedback('Læs din tekst igen. Sæt flueben ved hvert punkt, når du har undersøgt, om du har opfyldt det.',true);
   return;
  }
+ taskAttempts++;
  taskDone();
 }
 
-function handleChoice(index){const t=DAYS[currentDay-1].task;if(index===t.answer){taskDone()}else{feedback('Prøv igen. Et spor: '+t.hint,true);dialogContent.querySelector(`[data-action="choice"][data-index="${index}"]`)?.classList.add('wrong')}}
-function handleType(){const t=DAYS[currentDay-1].task;const val=$('type-answer')?.value||'';const norm=x=>x.trim().toLocaleLowerCase('da-DK').replace(/[.!?]+$/,'').replace(/\s+/g,' ');if(t.answers.some(a=>norm(a)===norm(val)))taskDone();else feedback('Ikke helt. '+t.hint,true)}
-function handleOrder(action,index){const t=DAYS[currentDay-1].task;if(action==='order-reset'){orderChosen=[];renderTask(t);return}if(action==='order-add'){if(orderChosen.includes(index))return;orderChosen.push(index);const button=dialogContent.querySelector(`[data-action="order-add"][data-index="${index}"]`);if(button){button.disabled=true;button.style.opacity='.4'}$('order-chosen').innerHTML=orderChosen.map((v,i)=>`<button class="tile-button selected" data-action="order-remove" data-index="${i}" type="button">${escapeHtml(t.parts[v])} ✕</button>`).join('');return}if(action==='order-remove'){orderChosen.splice(index,1);const old=orderChosen.slice();renderTask(t);old.forEach(v=>handleOrder('order-add',v));return}if(action==='order-check'){if(orderChosen.length!==t.parts.length){feedback('Vælg alle delene, før du tjekker rækkefølgen.',true);return}if(orderChosen.every((x,i)=>x===i))taskDone();else feedback('Rækkefølgen er ikke helt rigtig. '+t.hint+' Tryk på kortene i den øverste række for at flytte dem tilbage.',true)}}
+function handleChoice(index){const t=DAYS[currentDay-1].task;taskAttempts++;lastChoice=index;if(index===t.answer){taskDone()}else{feedback('Prøv igen. Et spor: '+t.hint,true);dialogContent.querySelector(`[data-action="choice"][data-index="${index}"]`)?.classList.add('wrong')}}
+function handleType(){const t=DAYS[currentDay-1].task;const val=$('type-answer')?.value||'';const norm=x=>x.trim().toLocaleLowerCase('da-DK').replace(/[.!?]+$/,'').replace(/\s+/g,' ');taskAttempts++;if(t.answers.some(a=>norm(a)===norm(val)))taskDone();else feedback('Ikke helt. '+t.hint,true)}
+function handleOrder(action,index){const t=DAYS[currentDay-1].task;if(action==='order-reset'){orderChosen=[];renderTask(t);return}if(action==='order-add'){if(orderChosen.includes(index))return;orderChosen.push(index);const button=dialogContent.querySelector(`[data-action="order-add"][data-index="${index}"]`);if(button){button.disabled=true;button.style.opacity='.4'}$('order-chosen').innerHTML=orderChosen.map((v,i)=>`<button class="tile-button selected" data-action="order-remove" data-index="${i}" type="button">${escapeHtml(t.parts[v])} ✕</button>`).join('');return}if(action==='order-remove'){orderChosen.splice(index,1);const old=orderChosen.slice();renderTask(t);old.forEach(v=>handleOrder('order-add',v));return}if(action==='order-check'){taskAttempts++;if(orderChosen.length!==t.parts.length){feedback('Vælg alle delene, før du tjekker rækkefølgen.',true);return}if(orderChosen.every((x,i)=>x===i))taskDone();else feedback('Rækkefølgen er ikke helt rigtig. '+t.hint+' Tryk på kortene i den øverste række for at flytte dem tilbage.',true)}}
 function handleMatch(side,index){const t=DAYS[currentDay-1].task;if(matched.includes(index))return;
  if(side==='left'){selectedLeft=index;dialogContent.querySelectorAll('[data-action="match-left"]').forEach(el=>el.classList.toggle('selected',Number(el.dataset.index)===index));return;}
  if(selectedLeft===null){feedback('Vælg først et kort i venstre kolonne.',true);return;}
+ taskAttempts++;
  if(selectedLeft===index){matched.push(index);dialogContent.querySelectorAll(`[data-index="${index}"][data-action^="match-"]`).forEach(el=>{el.classList.add('matched');el.disabled=true});selectedLeft=null;dialogContent.querySelectorAll('[data-action="match-left"]').forEach(el=>el.classList.remove('selected'));$('matched-total').textContent=`${matched.length} af ${t.pairs.length} par fundet`;feedback('Det par passer sammen.');if(matched.length===t.pairs.length)setTimeout(taskDone,350)}else feedback('De to kort passer ikke sammen. '+t.hint,true);
 }
 function handleSort(word,group){const t=DAYS[currentDay-1].task;sortAnswers[word]=t.groups[group];dialogContent.querySelectorAll(`[data-action="sort"][data-word="${word}"]`).forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.group)===group)))}
-function checkSort(){const t=DAYS[currentDay-1].task;if(Object.keys(sortAnswers).length<t.items.length){feedback('Vælg en kategori for hvert ord, før du tjekker svarene.',true);return}const wrong=t.items.filter(([word,answer],i)=>sortAnswers[i]!==answer);if(!wrong.length)taskDone();else feedback(`Prøv igen med ${wrong.length} ${wrong.length===1?'ord':'ord'}. ${t.hint}`,true)}
+function checkSort(){const t=DAYS[currentDay-1].task;taskAttempts++;if(Object.keys(sortAnswers).length<t.items.length){feedback('Vælg en kategori for hvert ord, før du tjekker svarene.',true);return}const wrong=t.items.filter(([word,answer],i)=>sortAnswers[i]!==answer);if(!wrong.length)taskDone();else feedback(`Prøv igen med ${wrong.length} ${wrong.length===1?'ord':'ord'}. ${t.hint}`,true)}
 function renderRiddle(){const r=DAYS[currentDay-1].riddle;dialogContent.innerHTML=`<p>Et rigtigt svar giver et bogstav til jeres hemmelige sætning. Bogstavet kommer fra begyndelsen af svarordet.</p><div class="task-box"><span class="task-meta">DAGENS GÅDE</span><p class="task-question">${escapeHtml(r.question)}</p><div class="choice-list">${r.options.map((opt,i)=>`<button type="button" class="choice-button" data-action="riddle-answer" data-index="${i}">${escapeHtml(opt)}</button>`).join('')}</div><div id="task-feedback" class="feedback" hidden></div></div><div class="dialog-actions"><button type="button" class="button secondary" data-action="show-story">Læs dagens kapitel igen</button></div>`}
 function riddleAnswer(index){const r=DAYS[currentDay-1].riddle;if(index===r.answer){state.letters[currentDay]=r.letter;save();renderLetters();renderDoors();dialogContent.innerHTML=`<div class="celebration"><strong>⭐ Godt løst!</strong><p>Svaret var <strong>${escapeHtml(r.options[index])}</strong>, og dagens bogstav er:</p><div class="letter-award">${escapeHtml(r.letter)}</div><p>Det er gemt sammen med de øvrige julebogstaver.</p></div><div class="dialog-actions"><button class="button dark" data-action="close">Tilbage til julekalenderen</button></div>`;phase='complete';$('dialog-kicker').textContent='Jeres bogstav er fundet';}else feedback('Ikke helt. Læs gåden én gang til, og prøv et andet svar.',true)}
 function normalizePhrase(s){return s.toLocaleUpperCase('da-DK').normalize('NFC').replace(/[^A-ZÆØÅ]/g,'')}
@@ -131,7 +153,7 @@ const music=(()=>{
 function setupEvents(){doors.addEventListener('click',e=>{const button=e.target.closest('[data-day]');if(button)showDay(Number(button.dataset.day))});
  $('close-dialog').addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
  dialog.addEventListener('close',()=>{currentDay=null;window.speechSynthesis?.cancel?.()});
- dialogContent.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,n=Number(b.dataset.index);if(a==='close')return close();if(a==='read-story')return say(DAYS[currentDay-1].story);if(a==='read-greeting')return say('Glædelig jul til 5.D! I reddede Mette og julen.');if(a==='show-story'){phase='story';return renderPhase()}if(a==='show-task'){phase=state.taskDone[currentDay]?'task-done':'task';return renderPhase()}if(a==='show-riddle'){phase='riddle';return renderPhase()}if(a==='hint')return feedback(DAYS[currentDay-1].task.hint,true);if(a==='choice')return handleChoice(n);if(a==='order-add'||a==='order-reset'||a==='order-check'||a==='order-remove')return handleOrder(a,n);if(a==='match-left')return handleMatch('left',n);if(a==='match-right')return handleMatch('right',n);if(a==='sort')return handleSort(Number(b.dataset.word),Number(b.dataset.group));if(a==='sort-check')return checkSort();if(a==='riddle-answer')return riddleAnswer(n)});
+ dialogContent.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,n=Number(b.dataset.index);if(a==='close')return close();if(a==='read-story')return say(DAYS[currentDay-1].story);if(a==='read-greeting')return say('Glædelig jul til 5.D! I reddede Mette og julen.');if(a==='show-story'){phase='story';return renderPhase()}if(a==='show-task'){phase=state.taskDone[currentDay]?'task-done':'task';return renderPhase()}if(a==='show-riddle'){phase='riddle';return renderPhase()}if(a==='send-to-mette'){try{window.MetteAflevering.open(currentDay);showToast('Afleveringsvinduet åbnes. Kontrollér kvitteringen i den nye fane.')}catch(err){showToast(String(err.message||err))}return}if(a==='hint')return feedback(DAYS[currentDay-1].task.hint,true);if(a==='choice')return handleChoice(n);if(a==='order-add'||a==='order-reset'||a==='order-check'||a==='order-remove')return handleOrder(a,n);if(a==='match-left')return handleMatch('left',n);if(a==='match-right')return handleMatch('right',n);if(a==='sort')return handleSort(Number(b.dataset.word),Number(b.dataset.group));if(a==='sort-check')return checkSort();if(a==='riddle-answer')return riddleAnswer(n)});
  dialogContent.addEventListener('input',e=>{if(e.target.id==='write-answer')updateWriteCount()});
  dialogContent.addEventListener('submit',e=>{if(e.target.id==='type-form'){e.preventDefault();handleType()}else if(e.target.id==='write-form'){e.preventDefault();handleWrite()}});
  $('guess-form').addEventListener('submit',e=>{e.preventDefault();guess($('guess').value)});$('how-button').addEventListener('click',showHow);$('read-aloud-button').addEventListener('click',()=>say('Mette er forsvundet ind i en gammel julebog, og ordene, der holder julens magi i live, bliver slettet. Heldigvis står femte D sammen. Hver dag skal I læse lidt videre, løse en udfordring i dansk og samle ét bogstav.'));
