@@ -16,3 +16,11 @@
 .writing-check input{margin:3px 0 0;width:19px;height:19px;accent-color:#23784e;flex:none;cursor:pointer}
 .write-note{font-size:13px;line-height:1.5;color:#526458;margin:12px 0 18px}
 @media(max-width:620px){.write-answer{min-height:175px;font-size:16px}.write-review{padding:14px 11px}.writing-check{font-size:14px}}
+
+/* Den private elevaflevering vises kun efter skolens godkendte opsætning. */
+.submission-panel{margin:18px 0;padding:17px 19px;border:1px solid #c9dbc6;
+  background:linear-gradient(125deg,#f3fbef,#fffaf0);border-radius:16px}
+.submission-panel strong{display:block;color:#1f5543;font-size:17px}
+.submission-panel p{margin:8px 0 15px;line-height:1.55;color:#425b52}
+.submission-panel .button{min-height:44px}
+@media(max-width:600px){.submission-panel{padding:14px}.submission-panel .button{width:100%}}
