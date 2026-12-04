@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mettes lærerunivers · 5.D</title>
+<style>
+:root{color:#19343b;background:#eef3f1;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0}header{background:#163d46;color:#fff4db;padding:23px 4vw}
+h1{font-size:clamp(28px,4vw,36px);margin:0}header p{margin:4px 0;color:#daece8}
+main{max-width:1420px;padding:20px 4vw 70px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat,.card{background:white;border:1px solid #d7e5df;border-radius:17px;padding:17px;box-shadow:0 4px 0 #e0e9e4}
+.stat strong{font-size:30px;display:block;color:#175d56}
+.stat small{color:#687c78}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end;margin:18px 0}
+label{display:block;font-weight:700;font-size:12px;color:#59716b}
+input,select,textarea{width:100%;margin-top:5px;border:1px solid #aac3bc;background:#fcfffd;border-radius:10px;padding:11px;font:inherit;color:#1b3b40}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1f7c72;outline-offset:2px}
+button{border:0;border-radius:11px;padding:10px 15px;font:700 14px system-ui;cursor:pointer;background:#196b61;color:white}
+button:hover{background:#12574f}button:disabled{opacity:.6;cursor:not-allowed}
+button.secondary{color:#20534c;background:#e6f4ee}
+table{width:100%;border-collapse:collapse;min-width:730px}th{text-align:left;color:#536d66;font-size:12px;border-bottom:1px solid #dee9e3;padding:11px}
+td{padding:11px;border-bottom:1px solid #e8eee8;vertical-align:top}tr:hover td{background:#f5faf7}
+.table-scroll{overflow:auto;background:white;border-radius:16px;border:1px solid #d7e5df}
+.name{font-weight:700;word-break:break-all}.type{display:inline-block;background:#ecf4e8;border-radius:999px;padding:3px 8px;font-size:12px}
+.status{background:#f7ecd5;border-radius:99px;padding:3px 9px;white-space:nowrap;font-size:12px}
+.status.done{background:#e2f4e8}
+.empty{padding:30px;color:#688178}
+dialog{border:none;border-radius:22px;padding:0;width:min(760px,94vw);max-height:90vh;box-shadow:0 30px 90px #0e222288}
+dialog::backdrop{background:#122c38a0}
+.modal-head{display:flex;align-items:center;justify-content:space-between;background:#163d46;color:white;padding:18px 22px}
+.modal-head h2{margin:0;font-size:21px}
+.modal-body{padding:23px;max-height:78vh;overflow:auto}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;background:#f8faf8;border:1px solid #e3ebe5;border-radius:14px;padding:17px;max-height:330px;overflow:auto}
+.info{background:#edf5f2;padding:11px 15px;border-radius:12px;white-space:pre-wrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.notice{padding:10px 14px;border:1px solid #cfdda5;border-radius:11px;background:#f9f8e9;white-space:pre-wrap}
+.error{background:#ffefeb;border-color:#e2bcb3}
+.muted{color:#6b827c;font-size:13px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters>*:first-child{grid-column:span 2}}
+@media(max-width:470px){.stats{grid-template-columns:1fr 1fr}.filters{display:block}.filters>*{margin-bottom:10px}}
+</style></head>
+<body><header><h1>📚 Mettes lærerunivers</h1><p>Dansk 5.D · Privatoverblik over julekalenderens 24 danskopgaver</p></header>
+<main>
+<section class="stats" aria-label="Oversigt">
+<div class="stat"><strong id="total">–</strong><small>Afleveringer</small></div>
+<div class="stat"><strong id="students">–</strong><small>Elever med afleveringer</small></div>
+<div class="stat"><strong id="untouched">–</strong><small>Afleveringer til gennemgang</small></div>
+<div class="stat"><strong id="reviewed">–</strong><small>Afleveringer med feedback</small></div>
+</section>
+<div class="filters card">
+<label>Søg elev eller tekst <input id="query" type="search" placeholder="Søg på elevmail, fagområde eller besvarelse"></label>
+<label>Låge <select id="day"><option value="">Alle 24 låger</option></select></label>
+<label>Opgavetype <select id="kind"><option value="">Alle typer</option><option value="write">Skriveopgave</option><option value="choice">Svarvalg</option><option value="type">Ord eller sætning</option><option value="order">Rækkefølge</option><option value="match">Match</option><option value="sort">Sortering</option></select></label>
+<label>Status <select id="status"><option value="">Alle</option><option value="Ny">Ny</option><option value="Læst">Læst</option><option value="Feedback givet">Feedback givet</option></select></label>
+<button id="reload" type="button">Opdatér</button>
+</div>
+<p class="notice" id="notice" aria-live="polite">Indlæser afleveringer fra skolens private regneark …</p>
+<div class="table-scroll"><table aria-label="Elevafleveringer"><thead><tr><th>Låge</th><th>Elev (skolemail)</th><th>Fagligt område</th><th>Type</th><th>Afleveret</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Ingen afleveringer matcher dine filtre.</div></div>
+<p class="muted">Kun skolekonti, der er godkendt som lærere i Apps Script, kan åbne denne oversigt. Alle resultater er elevbesvarelser og ikke normerede prøveresultater.</p>
+</main>
+<dialog id="detail" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">En elevs besvarelse</h2><button id="close" type="button" aria-label="Luk vindue">✕</button></div><div class="modal-body">
+<div class="info" id="meta"></div><h3 id="prompt-title">Opgaven</h3><p id="prompt"></p><h3>Elevens besvarelse</h3><div class="answer" id="answer"></div>
+<p class="muted" id="attempts"></p>
+<label>Mettes feedback <textarea id="feedback" rows="5" maxlength="3000" placeholder="Skriv en konkret styrke og et tydeligt næste øveskridt…"></textarea></label>
+<label>Vurdering <select id="newstatus"><option>Ny</option><option>Læst</option><option>Feedback givet</option></select></label>
+<div class="actions"><button id="save" type="button">Gem feedback</button><button id="cancel" type="button" class="secondary">Luk uden at gemme</button></div>
+<p class="notice" id="save-message" aria-live="polite" hidden></p>
+</div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let records=[],chosen=null;
+for(let i=1;i<=24;i++){let opt=document.createElement("option");opt.value=String(i);opt.textContent="Låge "+i;$("day").append(opt)}
+function notice(s,bad=false){$("notice").textContent=s;$("notice").classList.toggle("error",bad)}
+function load(){
+ $("reload").disabled=true;
+ notice("Henter de seneste afleveringer …");
+ google.script.run.withSuccessHandler(({records:data,count})=>{
+  records=Array.isArray(data)?data:[];$("reload").disabled=false;
+  notice("Viser "+records.length+" af "+count+" registrerede afleveringer. De nyeste vises først.");
+  stats();render();
+ }).withFailureHandler(e=>{notice("Kunne ikke hente data: "+String(e.message||e),true);$("reload").disabled=false}).apiTeacherData();
+}
+function stats(){
+ $("total").textContent=records.length;
+ $("students").textContent=new Set(records.map(x=>x.student)).size;
+ $("untouched").textContent=records.filter(x=>x.status==="Ny").length;
+ $("reviewed").textContent=records.filter(x=>x.status==="Feedback givet").length;
+}
+function cell(text,cls){
+ const el=document.createElement("td");el.textContent=String(text);if(cls)el.className=cls;return el;
+}
+function render(){
+ const q=$("query").value.trim().toLocaleLowerCase("da-DK"),day=$("day").value,type=$("kind").value,status=$("status").value;
+ const subset=records.filter(r=>(!day||r.day===Number(day))&&(!type||r.type===type)&&(!status||r.status===status)&&(!q||[r.student,r.skill,r.prompt,r.answer].some(x=>String(x).toLocaleLowerCase("da-DK").includes(q))));
+ const root=$("rows");root.replaceChildren();$("empty").hidden=subset.length>0;
+ for(const r of subset){
+  const tr=document.createElement("tr");tr.append(cell(String(r.day)),cell(r.student,"name"),cell(r.skill),cell(r.type),cell(r.received),cell(r.status));
+  const actions=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="Læs / giv feedback";btn.addEventListener("click",()=>open(r));actions.append(btn);tr.append(actions);root.append(tr);
+ }
+}
+function open(r){
+ chosen=r;
+ $("modal-title").textContent="Låge "+r.day+" · "+r.skill;
+ $("meta").textContent=r.student+" · "+r.received+"\n"+r.chapter;
+ $("prompt").textContent=r.prompt;$("answer").textContent=r.answer;
+ $("attempts").textContent="Opgavetype: "+r.type+" · Forsøg, som eleven har angivet: "+r.attempts;
+ $("feedback").value=r.feedback||"";$("newstatus").value=r.status||"Ny";
+ $("save-message").hidden=true;$("detail").showModal();
+}
+function close(){$("detail").close();chosen=null}
+$("close").addEventListener("click",close);$("cancel").addEventListener("click",close);
+$("save").addEventListener("click",()=>{
+ if(!chosen)return;const id=chosen.id,message=$("feedback").value,status=$("newstatus").value;
+ $("save").disabled=true;$("save-message").hidden=false;$("save-message").className="notice";
+ $("save-message").textContent="Gemmer din feedback …";
+ google.script.run.withSuccessHandler(r=>{
+  if(!r.saved){$("save-message").textContent="Der kom ingen kvittering fra serveren.";return}
+  chosen.status=status;chosen.feedback=message;chosen.reviewer=r.reviewer;chosen.reviewedAt=r.when;
+  $("save-message").textContent="✅ Gemt i skolens private regneark.";
+  $("save").disabled=false;render();stats();
+ }).withFailureHandler(e=>{
+  $("save").disabled=false;$("save-message").className="notice error";
+  $("save-message").textContent="Feedback blev IKKE gemt: "+String(e.message||e);
+ }).apiTeacherFeedback(id,message,status);
+});
+for(const id of ["query","day","kind","status"])$(id).addEventListener(id==="query"?"input":"change",render);
+$("reload").addEventListener("click",load);
+load();
+</script></body></html>
