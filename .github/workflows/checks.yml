@@ -20,7 +20,9 @@ jobs:
       - name: Kontroller opgaver, tre niveauer og lokale assets
         run: node qa/check.cjs
       - name: Test Mettes lærerunivers og alle 24 elevafleveringer
-        run: node qa/mette-laererunivers.cjs
+        run: |
+          node qa/mette-laererunivers.cjs
+          node qa/mette-backend.cjs
       - name: Test juleopgaver, sæsonlukning og billeder
         run: node jul/qa.cjs
       - name: Test desktop, mobil og elevnavigation i Chromium
