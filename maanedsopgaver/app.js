@@ -1,6 +1,7 @@
 (function monthlyApp(){
 "use strict";
-const packs=(window.MAANEDSPAKKER||[]).slice().sort((a,b)=>a.year-b.year||a.month-b.month);
+// Normalise levels independent of cached files; never show an undefined step number.
+const packs=(window.MAANEDSPAKKER||[]).slice().sort((a,b)=>a.year-b.year||a.month-b.month).map(book=>({...book,tiers:book.tiers.map((tier,index)=>({...tier,level:index+1}))}));
 const main=document.getElementById("main"),KEY="dansk5d-maanedsbibliotek-v1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wordCount=s=>String(s||"").trim().split(/\s+/u).filter(Boolean).length;
@@ -19,23 +20,24 @@ function toast(x){const el=document.getElementById("toast");el.textContent=x;el.
 function stopSound(){try{window.speechSynthesis?.cancel()}catch(e){}}
 function top(){window.scrollTo({top:0,behavior:"instant"});main.focus({preventScroll:true})}
 function bookColors(book){return`--cover:${book.colors[0]};--cover-dark:${book.colors[1]}`;}
+function coverArt(book){return "art/"+book.id+".svg";}
 function month(id){return packs.find(x=>x.id===id)}
 function dateLabel(book){return`1. ${book.name.toLowerCase()} ${book.year}`}
 function resetRun(){stopSound();m=null;t=null;s=0;run=null}
 function home(){
  resetRun();const opened=packs.filter(open).length,done=packs.reduce((n,x)=>n+x.tiers.filter(y=>saved[x.id+"-"+y.level]?.done).length,0);
- main.innerHTML=`<section class="hero"><div class="hero-copy"><span class="kicker">✦ En måned · en ny bog</span><h1>Din reol med <em>fortællinger.</em></h1><p>Vælg en bog. Læs, find spor, leg med ord og skriv dine egne tekster. Vælg Trin 1 eller Trin 2.</p><button class="button primary" data-a="latest">📚 Find denne måneds bog →</button></div><div class="hero-art" aria-hidden="true"><div class="large-book"><span class="book-emoji">📚</span><span class="book-title">MÅNEDSBIBLIOTEKET</span></div></div></section>
+ main.innerHTML=`<section class="hero"><div class="hero-copy"><span class="kicker">✦ En måned · en ny bog</span><h1>Din reol med <em>fortællinger.</em></h1><p>Syv måneder med små mysterier, historier og danskmissioner. Vælg Trin 1 eller Trin 2, og gå på opdagelse i din egen læsebog.</p><button class="button primary" data-a="latest">📚 Find denne måneds bog →</button></div><div class="hero-art" aria-hidden="true"><div class="hero-books"><div class="hero-book hero-back-two"><img src="art/mar.svg" alt=""></div><div class="hero-book hero-back-one"><img src="art/jan.svg" alt=""></div><div class="hero-book hero-front"><div class="hero-book-heading">MÅNEDSBØGER · 5.D</div><img src="art/dec.svg" alt=""><div class="hero-book-foot">Læs · opdag · skriv</div></div></div></div></section>
  <div class="section-title"><div><h2>Vælg en månedsbog</h2><p>En ny bog åbner den 1. i hver måned.</p></div><span class="stamp">${opened} af 7 åbne · ${done} af 14 trin gennemført</span></div>
- <div class="shelf">${packs.map(x=>{const unlocked=open(x),n=x.tiers.filter(y=>saved[x.id+"-"+y.level]?.done).length;return`<div class="shelf-cell"><button type="button" class="book-cover ${unlocked?"":"locked"}" style="${bookColors(x)}" data-a="month" data-id="${x.id}" ${unlocked?"":"disabled"} aria-label="${x.name} ${x.year}, ${unlocked?"åben":"åbner "+dateLabel(x)}"><span><span class="period">MÅNEDSBOG · ${x.month}.${x.year}</span><strong class="month">${x.name}</strong></span><span class="cover-scene" aria-hidden="true">${x.scene}</span><span class="cover-bottom">${esc(x.subtitle)}<small>${unlocked?n+"/2 trin gennemført":"Åbner "+dateLabel(x)}</small></span></button><span class="lock-label">${unlocked?"📖 Klar til at læse":"🔒 "+dateLabel(x)}</span></div>`}).join("")}
+ <div class="shelf">${packs.map(x=>{const unlocked=open(x),n=x.tiers.filter(y=>saved[x.id+"-"+y.level]?.done).length;return`<div class="shelf-cell"><button type="button" class="book-cover ${unlocked?"":"locked"}" style="${bookColors(x)}" data-a="month" data-id="${x.id}" ${unlocked?"":"disabled"} aria-label="${x.name} ${x.year}, ${unlocked?"åben":"åbner "+dateLabel(x)}"><span class="cover-head"><span class="period">DANSK · 5.D · ${x.year}</span><strong class="month">${x.name}</strong><span class="cover-subtitle">${esc(x.subtitle)}</span></span><span class="cover-illustration"><img src="${coverArt(x)}" loading="lazy" alt="" aria-hidden="true"></span><span class="cover-bottom"><span>${unlocked?"ÅBN BOGEN →":"LÅST TIL "+dateLabel(x).toUpperCase()}</span><small>${unlocked?n+"/2 gennemført":"TRIN 1 + TRIN 2"}</small></span></button><span class="lock-label">${unlocked?"📖 Klar til at læse":"🔒 "+dateLabel(x)}</span></div>`}).join("")}
  <div class="shelf-caption"><span>14 originale månedsbøger · 2 trin pr. måned</span><span>En læseoplevelse ad gangen</span></div></div>`;
  top();
 }
 function latest(){const x=packs.filter(open).at(-1);if(x)monthView(x.id)}
 function monthView(id){
  resetRun();const x=month(id);if(!x||!open(x))return home();
- main.innerHTML=`<button class="back" data-a="home">← Til bogreolen</button><header class="month-head" style="${bookColors(x)}"><div class="month-head-content"><span class="kicker">${x.name.toUpperCase()} ${x.year}</span><h1>${esc(x.subtitle)}</h1><p>${esc(x.focus)}</p></div><div class="month-scene" aria-hidden="true">${x.scene}</div></header>
+ main.innerHTML=`<button class="back" data-a="home">← Til bogreolen</button><header class="month-head" style="${bookColors(x)}"><div class="month-head-content"><span class="kicker">${x.name.toUpperCase()} ${x.year}</span><h1>${esc(x.subtitle)}</h1><p>${esc(x.focus)}</p></div><div class="month-scene" aria-hidden="true"><img src="${coverArt(x)}" alt=""></div></header>
  <div class="section-title"><div><h2>Hvilket trin vælger du?</h2><p>Begge trin har en historie og varierede danskmissioner.</p></div></div>
- <div class="level-grid">${x.tiers.map(y=>{const progress=saved[x.id+"-"+y.level]||{};return`<button class="level-card" data-a="start" data-id="${x.id}" data-level="${y.level}"><span class="level-mark">TRIN ${y.level} · ${y.level===1?"Begynd her":"En ekstra udfordring"}</span><b>${esc(y.title)}</b><p>${y.level===1?"En kortere fortælling og overskuelige spor.":"En mere krævende tekst med flere sammenhænge."}</p><span class="level-next">${progress.done?"✓ Gennemført – prøv igen":progress.step?"Begynd eller øv igen":"Åbn månedshæftet"} →</span></button>`}).join("")}</div>`;
+ <div class="level-grid">${x.tiers.map(y=>{const progress=saved[x.id+"-"+y.level]||{};return`<button class="level-card" data-a="start" data-id="${x.id}" data-level="${y.level}"><span class="level-card-top"><span class="level-illustration" aria-hidden="true"><img src="${coverArt(x)}" alt=""></span><span class="level-number">0${y.level}</span></span><span class="level-mark">TRIN ${y.level} · ${y.level===1?"Begynd her":"En ekstra udfordring"}</span><b>${esc(y.title)}</b><p>${y.level===1?"En kortere fortælling og overskuelige spor.":"En mere krævende tekst med flere sammenhænge."}</p><span class="level-next">${progress.done?"✓ Gennemført – prøv igen":progress.step?"Begynd eller øv igen":"Åbn månedshæftet"} →</span></button>`}).join("")}</div>`;
  top();
 }
 function start(id,level){const x=month(id),y=x?.tiers.find(t=>t.level===Number(level));if(!x||!y||!open(x))return home();stopSound();m=x;t=y;s=0;run={prediction:"",question:"",summary:"",writing:"",readStart:0,repeatStart:0,seconds:null,repeatSeconds:null,usedAloud:false,choice:null,spellTries:0,order:[],pairLeft:null,pairMatched:[],answers:{}};render();}
