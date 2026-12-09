@@ -44,10 +44,15 @@ const entry=read("laesevaerksted/index.html");
 for(const name of names)assert.ok(entry.includes('src="data-'+name+'.js"'),"Indlæser "+name);
 assert.ok(entry.includes('src="app.js"')&&entry.includes('href="style.css"'));
 assert.ok(entry.includes("../assets/mette-original-animeret.gif"),"Brug den originale Mette-GIF");
+assert.ok(entry.includes('href="ro.css"'),"Det rolige elevdesign skal indlæses");
 assert.ok(!/Elev 03|39,5 rigtige|47\/49|21 elever/.test(entry),"Private klasseoplysninger må ikke indgå på elevsiden");
 const app=read("laesevaerksted/app.js");new vm.Script(app);
 for(const s of ["run.first>=2","evidence?.correct===true","readSeconds","repeatSeconds","evidenceCorrect",
   "localStorage","reading-text","questionChoices","wrong.push","data-action=\"answer\"","Dit næste læseskridt"])assert.ok(app.includes(s),"Mangler funktion: "+s);
+assert.ok(!app.includes('<div class="learning-goals"><b>Det øver du'),"Elevens læsemission må ikke begynde med lang måltekst");
+assert.ok(app.includes('begin();')&&app.includes('function missionIntro('),"Valgt mission skal åbne læsningen uden introduktionsside");
+assert.ok(app.includes('class="reread-details"'),"Genlæsning skal tilbydes valgfrit");
+for(const strategy of ["Forudsig","Spørg","Opklar","Opsummér"])assert.ok(app.includes(strategy),"De fantastiske fire mangler "+strategy);
 const main=read("index.html"),mainApp=read("app.js"),style=read("laesevaerksted/style.css");
 assert.ok(main.includes('href="laesevaerksted/"'),"Danskportalens navigation skal have læseværksted");
 assert.ok(mainApp.includes("reading-5d-entry"),"Danskportalens forside skal vise læseværksted");
