@@ -21,6 +21,8 @@ jobs:
         run: node qa/check.cjs
       - name: Kontrollér 4 læsespor, 40 originale tekster og 120 spørgsmål
         run: node laesevaerksted/qa.cjs
+      - name: Kontrollér 7 månedsbøger, 14 trin og faglige opgaver
+        run: node maanedsopgaver/qa.cjs
       - name: Test Mettes lærerunivers og alle 24 elevafleveringer
         run: |
           node qa/mette-laererunivers.cjs
@@ -33,6 +35,7 @@ jobs:
           node qa/visual.cjs
           node laesevaerksted/visual.cjs
           node laesevaerksted/design-qa.cjs
+          node maanedsopgaver/visual.cjs
           node qa/mette-kalender-visual.cjs
       - name: Test alle julemissioner og julespil i Chromium
         run: node qa/jul-visual.cjs
@@ -44,4 +47,5 @@ jobs:
             qa/screenshots/*.png
             jul/screenshots/*.png
             laesevaerksted/screenshots/*.png
+            maanedsopgaver/screenshots/*.png
           if-no-files-found: ignore
