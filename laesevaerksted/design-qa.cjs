@@ -49,6 +49,7 @@ async function run(){
   await page.locator('[data-action="begin"]').click();
   assert.equal(await page.locator(".reading-text p").count(),3);
   assert.ok(await page.locator(".reading-text").isVisible(),"Læsbare bogsider");
+  if(width===390)assert.ok(await page.locator(".mette-dock").isHidden(),"Mette må ikke dække teksten på mobil; Mettes hjælpekort findes i opgaven");
   const reading=await page.evaluate(()=>{
    const e=document.querySelector(".reading-text");
    return {background:getComputedStyle(e).backgroundImage,border:getComputedStyle(e).borderLeftWidth,scroll:document.documentElement.scrollWidth,win:window.innerWidth}
