@@ -279,3 +279,26 @@
 .reading-5d-link:hover{transform:translateY(-2px);box-shadow:0 6px 0 #ab7c46}
 .reading-5d-decoration{position:absolute;right:13%;bottom:16px;z-index:1;font-size:55px;filter:drop-shadow(0 10px 12px #112c3580);transform:rotate(-8deg)}
 @media(max-width:680px){.reading-5d-entry{background-image:linear-gradient(180deg,rgba(14,48,62,.98),rgba(22,67,79,.9) 54%,rgba(32,86,100,.15)),url("assets/topic-inferens.webp");background-position:center,61% center;min-height:420px}.reading-5d-content{padding:27px 22px 195px}.reading-5d-content h2{font-size:35px}.reading-5d-content p{font-size:13px}.reading-5d-decoration{bottom:13px;right:12px;font-size:40px}.nav-read{padding:7px 10px!important;font-size:11px!important}}
+
+/* Læseværkstedet skiller sig visuelt ud fra Danskportalens øvrige turkise design. */
+.reading-5d-entry{
+ background:
+  radial-gradient(circle at 84% 22%,#c6a5ff75,transparent 31%),
+  linear-gradient(90deg,rgba(40,23,71,.98) 0%,rgba(61,35,102,.95) 52%,rgba(104,67,151,.84) 100%);
+ border-color:#f6eafa;box-shadow:0 8px 0 #d9c4e6,0 24px 48px #321b5850
+}
+.reading-5d-entry:before{
+ content:"📖";position:absolute;right:11%;bottom:21px;font-size:105px;
+ transform:rotate(-15deg);text-shadow:7px 8px 0 #c6a5cf,15px 19px 24px #25103691;
+ filter:drop-shadow(0 6px 6px #16082e88);pointer-events:none
+}
+.reading-5d-content>span{color:#f9cfa7}
+.reading-5d-content h2{font-family:Georgia,"Times New Roman",serif;color:#fff4fb;letter-spacing:-.043em}
+.reading-5d-content p{color:#f0dff9}
+.reading-5d-link{background:linear-gradient(145deg,#ffe6bc,#f9c28d);color:#4b265e;box-shadow:0 4px 0 #b87e77}
+.reading-5d-link:hover{box-shadow:0 6px 0 #b87e77}
+@media(max-width:680px){
+ .reading-5d-entry{min-height:385px}
+ .reading-5d-content{padding-bottom:144px}
+ .reading-5d-entry:before{font-size:95px;right:13%;bottom:0}
+}
