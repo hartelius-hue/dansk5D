@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img" aria-label="Original illustration til månedsbog">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#3d3b7c"/><stop offset="1" stop-color="#9f8ac3"/></linearGradient>
+ <radialGradient id="warm" cx=".62" cy=".2" r=".7"><stop stop-color="#fff5d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="doorGlow" cx=".5" cy=".5" r=".7"><stop stop-color="#ffecb3"/><stop offset=".7" stop-color="#bc98da"/><stop offset="1" stop-color="#70548c"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#182c38" flood-opacity=".43"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <rect width="640" height="600" fill="url(#sky)"/>
+ <rect width="640" height="600" fill="url(#warm)"/>
+ <g><path d="M0 423Q130 372 248 411T640 389V600H0Z" fill="#5a588a"/><path d="M0 497Q120 426 322 494T640 454V600H0Z" fill="#6a6d9c"/><g stroke="#544477" stroke-width="22" stroke-linecap="round"><path d="M90 570V238M530 550V208M146 540V299M473 540V293"/></g><g fill="#355979"><path d="M90 193l-83 160h165Z"/><path d="M90 129L21 296h138Z"/><path d="M530 158l-92 192h182Z"/><path d="M530 97l-78 170h156Z"/><path d="M146 281l-61 112h122Z"/><path d="M470 276l-61 115h127Z"/></g><g filter="url(#shadow)"><path d="M204 505V269q0-120 116-120t116 120v236z" fill="#e1c49c"/><path d="M223 505V280q0-100 97-100t97 100v225z" fill="#3c2b64"/><path d="M257 493V288q0-65 63-65t63 65v205z" fill="url(#doorGlow)" filter="url(#glow)"/><path d="M231 505l91-82 89 82" fill="#bd8ccb" opacity=".7"/><path d="M221 278q0-100 99-100t99 100" fill="none" stroke="#fff1cd" stroke-width="10"/></g><circle cx="372" cy="388" r="9" fill="#f7d087"/><g fill="#ffe5a0"><path d="M154 166l7 15 16 7-16 7-7 16-8-16-16-7 16-7z"/><path d="M474 125l6 13 14 6-14 6-6 14-7-14-13-6 13-6z"/><circle cx="123" cy="341" r="7"/><circle cx="511" cy="327" r="5"/></g></g>
+ </svg>
