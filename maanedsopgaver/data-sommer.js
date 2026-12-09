@@ -103,7 +103,8 @@ window.MAANEDSPAKKER.push({
           "Et godt råd",
           "En venlig afslutning"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Den sidste side i årbogen",
@@ -197,7 +198,8 @@ window.MAANEDSPAKKER.push({
           "Handling og replikker",
           "En afrunding, der peger frem"
         ]
-      }
+      },
+      "level": 2
     }
   ]
 });
