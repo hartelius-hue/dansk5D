@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21463e">
+<meta name="description" content="Månedsbiblioteket 5.D: 14 interaktive danskhæfter fra december 2026 til juni 2027, to trin, læseforståelse, flydende læsning og De fantastiske fire.">
+<title>Månedsbiblioteket · Dansk 5.D</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data-vinter.js"></script>
+<script defer src="data-foraar-1.js"></script>
+<script defer src="data-foraar-2.js"></script>
+<script defer src="data-sommer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Gå direkte til opgaverne</a>
+<header class="topbar"><div class="shell topbar-content">
+<a href="../" class="brand" aria-label="Tilbage til Danskværkstedet 5.D"><span class="brand-symbol">M</span><span><b>Månedsbiblioteket</b><small>Dansk · 5.D</small></span></a>
+<nav aria-label="Hovedmenu"><button type="button" class="navbutton" id="shelf-btn">📚 Bogreolen</button><button type="button" class="navbutton" id="progress-btn">✦ Min samling</button><button type="button" class="navbutton" id="teacher-btn">Til voksne</button><a class="navbutton home-link" href="../">Danskværkstedet</a></nav>
+</div></header>
+<main id="main" class="shell" tabindex="-1"><p>Åbner månedsbøgerne …</p></main>
+<footer><div class="shell">Månedsbiblioteket · 5.D <span>Læs, undersøg, skriv – og fortæl med egne ord.</span></div></footer>
+<button type="button" id="mette-btn" class="mette-button" aria-label="Hjælp fra Mette"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/mette-portraet.webp"><img src="../assets/mette-original-animeret.gif" alt="" width="90" height="90"></picture><span>Hjælp fra Mette</span></button>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-title"><h2 id="help-title">Mettes læsehjælp</h2><button type="button" id="help-close" aria-label="Luk hjælp">✕</button></div><div class="dialog-body" id="help-content"></div></dialog>
+<dialog id="teacher-dialog" aria-labelledby="teacher-title"><div class="dialog-title"><h2 id="teacher-title">Til lærere og forældre</h2><button type="button" id="teacher-close" aria-label="Luk lærerinformationen">✕</button></div><div class="dialog-body">
+<p><b>Månedsbiblioteket</b> har syv originale danskhæfter fra december 2026 til juni 2027. Hvert hæfte findes i to forskellige sværhedsgrader. Begge trin træner de fire strategier: forudsig, spørg, opklar og opsummér. Alle kan vælge begge trin.</p>
+<p>Der indgår arbejde med læseforståelse, ordforråd, grammatik, stavning, sætningsrækkefølge og skrivning. Flydende læsning øves gennem mulighed for genlæsning og vejledende sammenligning af læsetid. Hastighed alene giver ingen point. Opgaverne er selvstændigt udviklet og ikke kopier af forlagenes hæfter.</p>
+<p>Månedsbøgerne åbner fra den 1. i deres måned efter den dato, elevens enhed oplyser i tidszonen Europe/Copenhagen. Da dette er en statisk GitHub-side, er datoen ikke en serversikret adgangskontrol. Vejledningens månedstemaer er inspireret af tidligere skoleplaner, ikke en bekræftet årsplan for foråret 2027.</p>
+<p>Øvefremskridt gemmes kun på denne browser. Skrivetekster sendes ikke til Mette og lagres ikke i browserens fremskridt. Elever kan kopiere deres tekst til et Classroom-dokument, hvis læreren ønsker aflevering. På delte Chromebooks kan lokale fremskridt blandes mellem brugere.</p>
+<button type="button" class="button secondary" id="reset-btn">Nulstil månedsbibliotekets lokale fremskridt</button>
+</div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
