@@ -289,3 +289,10 @@ body{
 @media(prefers-reduced-motion:reduce){
  .hero:before{animation:none}
 }
+
+/* Mobil: Mette skal støtte, ikke skjule titlerne på reolen. */
+@media(max-width:710px){
+ .mette-button{right:7px;bottom:8px;padding:3px;border-radius:16px;border-width:2px;box-shadow:0 4px 0 #9f7049,0 9px 18px #241e1b5b}
+ .mette-button img{width:48px;height:48px;border-radius:12px}
+ .mette-button span{display:none}
+}
