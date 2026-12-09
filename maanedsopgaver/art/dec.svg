@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img" aria-label="Original illustration til månedsbog">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#2c6277"/><stop offset="1" stop-color="#a8d1df"/></linearGradient>
+ <radialGradient id="warm" cx=".62" cy=".2" r=".7"><stop stop-color="#fff5d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="doorGlow" cx=".5" cy=".5" r=".7"><stop stop-color="#ffecb3"/><stop offset=".7" stop-color="#bc98da"/><stop offset="1" stop-color="#70548c"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#182c38" flood-opacity=".43"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <rect width="640" height="600" fill="url(#sky)"/>
+ <rect width="640" height="600" fill="url(#warm)"/>
+ <g><circle cx="488" cy="111" r="52" fill="#ffe1a0" opacity=".55" filter="url(#glow)"/><path d="M0 370Q100 329 207 358T420 350T640 371V600H0Z" fill="#cfeafa"/><path d="M0 456Q150 390 260 454T640 427V600H0Z" fill="#f3f5ef"/><g fill="#25585b" stroke="#f4fcf6" stroke-width="8"><path d="M90 360l-55 65h33l-51 64h148l-48-64h29z"/><path d="M535 335l-59 80h34l-56 67h158l-53-67h33z"/></g><g filter="url(#shadow)"><path d="M216 345l102-96 110 96v143H216Z" fill="#b85d52"/><path d="M190 351l127-115 131 115" stroke="#f9e2cf" stroke-width="21" fill="none" stroke-linejoin="round"/><rect x="266" y="357" width="56" height="70" rx="8" fill="#ffe6aa"/><rect x="350" y="357" width="48" height="70" rx="7" fill="#ffe6aa"/><rect x="305" y="432" width="52" height="56" rx="6" fill="#4a6767"/><path d="M266 387h56m-28-30v70M350 390h48m-24-33v70" stroke="#a36c50" stroke-width="7"/></g><g fill="#fffdf3"><circle cx="102" cy="188" r="7"/><circle cx="559" cy="199" r="6"/><circle cx="184" cy="133" r="4"/><circle cx="455" cy="276" r="5"/><path d="M412 115l7 19 20 7-20 8-7 19-8-19-19-8 19-7z"/></g><g transform="translate(145 472) rotate(-8)" filter="url(#shadow)"><rect width="146" height="92" rx="11" fill="#efb46f"/><path d="M60 0h24v92H60z" fill="#f1e4a5"/><path d="M0 36h146v22H0z" fill="#f1e4a5"/><path d="M73 33c-38-18-32-53-9-42 14 7 11 26 9 42zm0 0c38-18 33-53 9-42-14 7-11 26-9 42z" fill="none" stroke="#f1e4a5" stroke-width="9"/></g></g>
+ </svg>
