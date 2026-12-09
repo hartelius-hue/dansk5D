@@ -1,0 +1,377 @@
+
+/* MÅNEDSBIBLIOTEKET 5.D — editorial illustrated-book design, v2
+   Each cover uses its own original layered illustration; no emoji placeholders. */
+:root{--ink:#243934;--forest:#183e39;--forest2:#235448;--terracotta:#cd7553;--honey:#f4c572;--cream:#fffaf0;--paper:#fffdf9;--muted:#687469;--line:#e6decf}
+body{
+ background:
+   radial-gradient(ellipse at 2% 5%,#dcebd8 0,transparent 30%),
+   radial-gradient(ellipse at 96% 28%,#f8e9d8 0,transparent 36%),
+   repeating-linear-gradient(45deg,transparent 0 34px,#35473d03 34px 35px),
+   #f8f6f1;
+}
+.topbar{
+ background:linear-gradient(110deg,#142c35,#214f4c 61%,#375f54);
+ border-bottom:2px solid #efcd8c33;
+}
+.brand-symbol{
+ background:linear-gradient(140deg,#fee6b8,#e99e68);
+ box-shadow:3px 4px 0 #b27750,6px 8px 0 #305f55,8px 13px 15px #0e282c61
+}
+.hero{
+ min-height:356px;
+ grid-template-columns:56% 44%;
+ background:
+  radial-gradient(circle at 80% 42%,#c18a6c38,transparent 34%),
+  radial-gradient(circle at 64% 91%,#507f694a,transparent 42%),
+  linear-gradient(118deg,#142d37,#1a4947 64%,#355d50);
+ border-color:#fffdf7;
+ box-shadow:0 10px 0 #ccd9cd,0 30px 60px #123c3733;
+}
+.hero:after{
+ width:57%;height:130%;right:-18%;top:-19%;
+ border-color:#e3ddba28;
+ box-shadow:0 0 0 43px #ffffff08,0 0 0 85px #ffffff06;
+}
+.hero-copy{padding:42px 10px 41px 43px}
+.hero h1{font-size:clamp(39px,4.7vw,62px);letter-spacing:-.056em}
+.hero h1 em{color:#f7d8a2}
+.hero p{max-width:530px;font-size:15px;line-height:1.75;color:#eef6ee}
+.hero-art{
+ min-height:343px;
+ display:grid;
+ place-items:center;
+ isolation:isolate;
+ perspective:1000px;
+}
+.hero-art:before{
+ content:"";position:absolute;inset:8% 4%;z-index:-1;
+ background:radial-gradient(ellipse,#c3a97945,transparent 70%);
+ filter:blur(16px);
+}
+.hero-books{position:relative;width:min(410px,100%);height:333px;transform-style:preserve-3d}
+.hero-book{
+ position:absolute;
+ width:200px;height:278px;
+ background:#203b3d;
+ border:6px solid #f7e7c7;
+ border-left:13px solid #ce8e62;
+ border-radius:5px 13px 12px 4px;
+ box-shadow:5px 5px 0 #e7d5b9,11px 11px 0 #8b7b67,17px 19px 22px #0e232a8a;
+ overflow:hidden;
+}
+.hero-book img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-back-two{left:14%;top:32px;transform:rotate(-21deg) translateX(-6px);opacity:.94}
+.hero-back-one{left:34%;top:29px;transform:rotate(11deg) translateX(24px);opacity:.98}
+.hero-front{
+ left:27%;top:29px;z-index:4;
+ transform:rotate(-5deg) translateY(-2px);
+ display:grid;grid-template-rows:45px 1fr 31px;
+ animation:monthCoverFloat 6s ease-in-out infinite;
+}
+.hero-front img{min-height:0}
+.hero-book-heading{background:#1b3444;color:#fff4d8;font-size:11px;font-weight:950;letter-spacing:.11em;text-align:center;padding:11px 4px 0}
+.hero-book-foot{background:#1b3444;color:#ffdca5;font-size:11px;font-weight:800;text-align:center;padding:5px}
+@keyframes monthCoverFloat{0%,100%{transform:translateY(-2px) rotate(-5deg)}50%{transform:translateY(-14px) rotate(-3deg)}}
+.section-title h2{
+ font:700 clamp(28px,3vw,38px)/1.16 Georgia,"Times New Roman",serif;
+ letter-spacing:-.041em;color:#294a43;
+}
+.section-title p{color:#61776d}
+.section-title .stamp{
+ background:#f0e2c6;border-color:#e8cea7;
+ color:#5f563c;font-size:12px;font-weight:800;
+}
+
+/* Rich library furniture with real covers */
+.shelf{
+ position:relative;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:46px 20px;
+ padding:36px 22px 33px;
+ border:12px solid #744c3c;
+ border-bottom-width:20px;
+ border-radius:22px;
+ background:
+  radial-gradient(ellipse at 50% 20%,#45716348,transparent 45%),
+  repeating-linear-gradient(90deg,transparent 0 255px,#12382f2d 256px 258px),
+  linear-gradient(135deg,#203f3c,#173631 60%,#274c42);
+ box-shadow:
+  inset 0 0 0 4px #b58b63,
+  inset 0 15px 25px #0c241e94,
+  0 15px 0 #c6b39a,
+  0 32px 54px #233c2f35;
+}
+.shelf-cell{
+ display:flex;flex-direction:column;justify-content:flex-end;
+ align-items:center;
+ position:relative;
+ min-width:0;
+ padding-bottom:16px;
+}
+.shelf-cell:after{
+ content:"";position:absolute;height:20px;
+ left:-22px;right:-22px;bottom:-8px;
+ border:1px solid #6b4638;
+ border-radius:4px;
+ background:linear-gradient(180deg,#c29466 0%,#926343 34%,#593c33 72%,#402e29 100%);
+ box-shadow:inset 0 2px 0 #ddac79,0 7px 8px #08241e6b;
+ z-index:0;pointer-events:none;
+}
+.book-cover{
+ display:grid;
+ grid-template-rows:minmax(0,auto) 1fr minmax(0,auto);
+ align-items:stretch;
+ flex:none;
+ position:relative;
+ width:100%;
+ height:358px;
+ margin:0;
+ padding:0;
+ border:5px solid #f1e4ce;
+ border-left:12px solid #e8c79f;
+ border-radius:6px 14px 13px 6px;
+ color:#fff9ed;
+ overflow:hidden;
+ background:linear-gradient(145deg,#172e3f,#293d48 78%,#6b4c42);
+ transform:perspective(850px) rotateY(-7deg) rotate(-1.5deg);
+ box-shadow:
+  5px 6px 0 #eddbbf,
+  10px 12px 0 #baa084,
+  14px 20px 19px #061d1a96;
+ transition:transform .23s ease, box-shadow .23s ease;
+ text-align:left;
+ isolation:isolate;
+}
+.book-cover:before{
+ content:"";position:absolute;z-index:6;
+ top:0;bottom:0;left:2px;width:9px;
+ background:linear-gradient(90deg,#ffffff22,#0e1e2d36,#fff3e022);
+ pointer-events:none;border-radius:4px;
+}
+.book-cover:after{
+ content:"";position:absolute;z-index:5;pointer-events:none;
+ inset:3px 5px 3px auto;width:8px;
+ background:linear-gradient(90deg,#ffffff06,#fffce525);
+ border-right:1px solid #fdf2d149;
+}
+.book-cover:hover:not(:disabled),.book-cover:focus-visible{
+ transform:perspective(850px) translateY(-7px) rotateY(-2deg) rotate(0);
+ box-shadow:5px 12px 0 #eddbbf,10px 17px 0 #baa084,14px 28px 25px #061d1a96;
+}
+.cover-head{
+ position:relative;z-index:2;
+ display:flex;flex-direction:column;align-items:flex-start;
+ min-height:113px;
+ background:linear-gradient(125deg,#203c4a,#1b3142 62%,#374857);
+ padding:12px 13px 12px 16px;
+ gap:3px;
+ border-bottom:4px solid #e8ac65;
+}
+.cover-head:before{
+ content:"";width:46px;height:4px;background:#d59c62;position:absolute;right:13px;top:15px;border-radius:8px;
+}
+.book-cover .period{
+ color:#f7e5cd;
+ letter-spacing:.12em;
+ text-transform:uppercase;
+ font-size:9px;
+ font-weight:800;
+ position:relative;z-index:1;
+}
+.book-cover .month{
+ position:relative;z-index:1;display:block;
+ font:700 clamp(22px,2.4vw,30px)/1.1 Georgia,"Times New Roman",serif;
+ text-transform:none;
+ letter-spacing:-.045em;
+ margin-top:2px;
+}
+.cover-subtitle{
+ position:relative;z-index:1;
+ color:#f8dfbe;
+ font-size:11px;
+ line-height:1.28;
+ font-weight:650;
+ display:block;
+ max-width:210px;
+}
+.cover-illustration{
+ display:block;position:relative;
+ width:100%;overflow:hidden;
+ background:#cfdecb;
+ min-height:0;
+}
+.cover-illustration img{
+ display:block;width:100%;height:100%;
+ object-fit:cover;object-position:center;
+ transform:scale(1.02);
+ transition:transform .24s;
+}
+.book-cover:hover .cover-illustration img{transform:scale(1.08)}
+.cover-illustration:after{
+ content:"";pointer-events:none;position:absolute;inset:0;
+ box-shadow:inset 0 10px 17px #192c3538,inset 0 -7px 13px #17372d35
+}
+.book-cover .cover-bottom{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;
+ position:relative;z-index:3;
+ color:#233b3d;
+ background:linear-gradient(100deg,#fff6e3,#f1d7ad);
+ border-top:4px solid #e8ad66;
+ padding:7px 9px;
+ min-height:43px;
+ font-size:10px;font-weight:950;letter-spacing:.035em;
+}
+.book-cover .cover-bottom span{color:#513b31;font-weight:900;line-height:1.2}
+.book-cover .cover-bottom small{font-size:9px;color:#846545;white-space:nowrap;margin:0;font-weight:800}
+.book-cover.locked{filter:none;opacity:.72}
+.book-cover.locked .cover-illustration:before{
+ content:"🔒";position:absolute;z-index:3;
+ top:10px;right:10px;
+ background:#233d3de0;color:#fff;
+ border-radius:50%;height:34px;width:34px;display:grid;place-items:center;
+ font-size:15px;
+ box-shadow:0 3px 0 #152c2ccf
+}
+.book-cover.locked:hover{transform:perspective(850px) rotateY(-7deg) rotate(-1.5deg)}
+.book-cover.locked .cover-illustration img{filter:saturate(.64)}
+.lock-label{
+ position:relative;z-index:2;
+ width:max-content;max-width:100%;
+ display:inline-flex;justify-content:center;
+ margin:16px 0 0;
+ padding:6px 11px;
+ background:#f9ecd4;color:#574a3d;
+ font-size:10px;font-weight:900;
+ white-space:normal;text-align:center;
+ box-shadow:0 3px 0 #b7a18b;
+}
+.shelf-caption{
+ grid-column:1/-1;
+ color:#fff0d0;
+ border-top:1px solid #cda86d39;
+ padding:18px 4px 0;margin:0;
+}
+.month-head{
+ border-color:#fffaf3;min-height:228px;
+ background:linear-gradient(115deg,var(--cover-dark),var(--cover));
+ grid-template-columns:1fr 260px;
+ box-shadow:0 8px 0 #e1d4be;
+}
+.month-head-content{padding:31px 18px 27px 36px}
+.month-head h1{font:700 clamp(32px,4vw,45px)/1.1 Georgia,serif;letter-spacing:-.05em}
+.month-head p{font-size:14px;max-width:470px}
+.month-head .month-scene{
+ display:block;overflow:hidden;
+ position:relative;
+ margin:20px 28px 20px 0;
+ border:5px solid #fff9e8;
+ border-radius:16px;
+ box-shadow:0 11px 0 #614b3f4a,0 18px 25px #1e352c59;
+ transform:rotate(6deg);
+ filter:none;
+}
+.month-head .month-scene img{
+ width:100%;height:100%;display:block;object-fit:cover;
+}
+.level-grid{gap:20px}
+.level-card{
+ background:#fffefa;
+ border:2px solid #fff;
+ border-radius:20px;
+ box-shadow:0 6px 0 #ddd6c9,0 17px 28px #3353451b;
+ padding:0 0 20px;
+ overflow:hidden;
+ gap:0;
+}
+.level-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 0 #ddd6c9,0 25px 35px #33534528;
+}
+.level-card-top{
+ display:block;position:relative;
+ height:137px;overflow:hidden;
+ background:linear-gradient(110deg,#31544a,#8cae9e);
+}
+.level-illustration{height:100%;display:block}
+.level-illustration img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%}
+.level-number{
+ position:absolute;top:12px;left:12px;
+ background:#fff8e4;color:#355449;
+ border:3px solid #fff;
+ border-radius:12px;
+ box-shadow:0 4px 0 #23413677;
+ font:900 23px/1 system-ui;padding:9px;
+}
+.level-card .level-mark{padding:17px 20px 4px;color:#a06c43}
+.level-card b{padding:0 20px;font-size:25px;line-height:1.2}
+.level-card p{padding:9px 20px 0;max-width:420px;line-height:1.5}
+.level-card .level-next{
+ margin:17px 20px 0;
+ background:#e9f2ea;
+ padding:10px 12px;
+ border-radius:12px;
+ color:#285f4b;
+ display:inline-block;
+ align-self:flex-start;
+}
+.workbook{
+ border-color:#f1e8d8;
+ box-shadow:0 7px 0 #e5d9c4,0 24px 48px #293e3320;
+}
+@media(min-width:950px){
+ .shelf-cell:nth-child(n+5){margin-top:7px}
+}
+@media(max-width:950px){
+ .shelf{gap:42px 14px;padding:27px 15px 29px}
+ .book-cover{height:315px}
+ .cover-head{min-height:103px;padding:9px 10px 10px 13px}
+ .book-cover .month{font-size:24px}
+ .cover-subtitle{font-size:10px}
+ .book-cover .cover-bottom{font-size:9px}
+ .hero-books{transform:scale(.88)}
+}
+@media(max-width:710px){
+ .hero{grid-template-columns:1fr}
+ .hero-copy{padding:27px 24px 8px}
+ .hero-art{min-height:183px;overflow:hidden}
+ .hero-books{height:285px;transform:translateY(-25px) scale(.57);transform-origin:center}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}
+ .book-cover{height:333px}
+ .book-cover .month{font-size:27px}
+ .cover-head{min-height:106px}
+ .month-head{grid-template-columns:1fr 145px}
+ .month-head-content{padding:23px 10px 23px 23px}
+ .month-head .month-scene{margin:19px 13px 18px 0}
+ .month-head h1{font-size:33px}
+ .level-card-top{height:135px}
+}
+@media(max-width:430px){
+ .hero-copy{padding:26px 19px 8px}
+ .hero h1{font-size:39px}
+ .hero-books{transform:translateY(-28px) scale(.48)}
+ .shelf{
+  padding:18px 10px 24px;
+  border-width:8px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:33px 13px;
+ }
+ .shelf-cell:after{left:-13px;right:-13px}
+ .book-cover{height:274px;border-width:4px;border-left-width:8px}
+ .cover-head{min-height:94px;padding:9px 7px 9px 10px}
+ .book-cover .period{font-size:7px}
+ .book-cover .month{font-size:22px}
+ .cover-subtitle{font-size:9px}
+ .book-cover .cover-bottom{min-height:44px;padding:5px 6px;gap:2px}
+ .book-cover .cover-bottom span{font-size:8px}
+ .book-cover .cover-bottom small{font-size:7px;line-height:1.3}
+ .lock-label{font-size:9px;margin-top:12px}
+ .month-head{grid-template-columns:1fr 104px}
+ .month-head-content{padding:18px 7px 19px 19px}
+ .month-head h1{font-size:29px}
+ .month-head .month-scene{margin:16px 8px 15px 0;border-width:3px}
+ .level-card-top{height:115px}
+ .level-card b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-front{animation:none}
+}
