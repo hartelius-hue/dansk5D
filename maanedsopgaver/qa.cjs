@@ -40,12 +40,16 @@ for(const m of packs){
   assert.ok(t.writing.check.length>=3);
  }
 }
-const js=get("maanedsopgaver/app.js"),html=get("maanedsopgaver/index.html"),css=get("maanedsopgaver/style.css");
+const js=get("maanedsopgaver/app.js"),html=get("maanedsopgaver/index.html"),css=get("maanedsopgaver/style.css")+get("maanedsopgaver/premium.css");
+assert.ok(js.includes("level:index+1"),"Trin må ikke kunne blive undefined selv med ældre cache");
+assert.ok(js.includes("cover-illustration")&&js.includes("coverArt"),"Sæsonillustrationerne skal vises i bogreolen");
+for(const month of ["dec","jan","feb","mar","apr","may","jun"]){const art=get("maanedsopgaver/art/"+month+".svg");assert.ok(art.startsWith("<svg")&&art.includes("</svg>"),"Gyldigt omslag for "+month);}
 new vm.Script(js);
 for(const term of ["Europe/Copenhagen","Forudsig","Spørg","Opklar","Opsummér","flydende læsning","readStart","repeatStart","wordCount","localStorage","clipboard"]){assert.ok(js.toLocaleLowerCase("da-DK").includes(term.toLocaleLowerCase("da-DK")),"Motoren mangler "+term);}
 assert.ok(!/læseflyd/i.test(js+html+css),"Brug flydende læsning, aldrig læseflyd");
-for(const name of names)assert.ok(html.includes('src="'+name+'"'));
-assert.ok(html.includes('src="app.js"')&&html.includes('href="style.css"'));
+for(const name of names)assert.ok(html.includes('src="'+name+'?v='),"Versionsmærket indlæsning af "+name);
+assert.ok(html.includes('src="app.js?v=')&&html.includes('href="style.css?v='));
+assert.ok(html.includes('href="premium.css?v='),"Professionelt sæsonbogdesign skal være aktivt");
 assert.ok(get("index.html").includes('href="maanedsopgaver/"'),"Månedsbibliotek i navigationen");
 assert.ok(get("app.js").includes("monthly-5d-entry"),"Månedsbibliotek på danskforsiden");
 assert.ok(css.includes("@media(max-width:430px)")&&css.includes("@media(prefers-reduced-motion:reduce)"),"Mobil og reduceret animation");
