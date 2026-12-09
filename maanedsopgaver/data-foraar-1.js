@@ -103,7 +103,8 @@ window.MAANEDSPAKKER.push({
           "Et problem",
           "En slutning"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Kortet over den tavse skov",
@@ -197,10 +198,12 @@ window.MAANEDSPAKKER.push({
           "Et tydeligt vendepunkt",
           "En åben eller lukket slutning"
         ]
-      }
+      },
+      "level": 2
     }
   ]
-},{
+},
+{
   "id": "mar",
   "year": 2027,
   "month": 3,
@@ -304,7 +307,8 @@ window.MAANEDSPAKKER.push({
           "En konkret observation",
           "Et spørgsmål"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Åens skjulte forklaringer",
@@ -397,7 +401,8 @@ window.MAANEDSPAKKER.push({
           "Mulige årsager skelnes fra fakta",
           "Forslag til ny undersøgelse"
         ]
-      }
+      },
+      "level": 2
     }
   ]
 });
