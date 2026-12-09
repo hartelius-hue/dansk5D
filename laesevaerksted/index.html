@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153a52">
+<meta name="description" content="Læseværkstedet til 5.D: 40 originale læsemissioner med træning af ordforståelse, tekstbeviser, læseflyd, genlæsning og fortolkning.">
+<title>Læseværkstedet · Dansk 5.D</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data-opdag.js"></script>
+<script defer src="data-spor.js"></script>
+<script defer src="data-flyd.js"></script>
+<script defer src="data-dyb.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Gå til læseopgaverne</a>
+<header class="sitebar">
+<div class="shell sitebar-inside">
+<a class="logo" href="../" aria-label="Til Danskværkstedet 5.D"><span class="logo-cube">L</span><span><b>Læseværkstedet</b><small>Dansk · 5.D</small></span></a>
+<nav aria-label="Hovedmenu"><button type="button" class="navbutton" id="nav-home">📚 Alle læsespor</button><button type="button" class="navbutton" id="nav-progress">✦ Min læserejse</button><button type="button" class="navbutton" id="nav-guide">Til voksne</button><a class="navbutton nav-return" href="../">Danskportalen</a></nav>
+</div>
+</header>
+<main id="main" class="shell" tabindex="-1">
+<section class="loading">Henter læsemissionerne …</section>
+</main>
+<footer class="sitefooter"><div class="shell"><span>Læs med nysgerrighed. Undersøg teksten. Fortæl, hvordan du ved det.</span><span>Alle tekster er original undervisning – ikke en læseprøve.</span></div></footer>
+<button class="mette-dock" id="mette-help" type="button" aria-label="Få et læseråd af Mette">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/mette-portraet.webp" type="image/webp"><img src="../assets/mette-original-animeret.gif" alt="" width="96" height="96"></picture>
+<span>Spørg Mette ✦</span>
+</button>
+<dialog id="helper-dialog" aria-labelledby="helper-heading"><div class="modal-head"><h2 id="helper-heading">Mette hjælper dig med at læse</h2><button id="close-helper" type="button" aria-label="Luk Mettes råd">✕</button></div><div class="modal-content" id="helper-content"></div></dialog>
+<dialog id="teacher-dialog" aria-labelledby="teacher-heading"><div class="modal-head"><h2 id="teacher-heading">Til voksne · faglig vejledning</h2><button id="close-teacher" type="button" aria-label="Luk vejledning">✕</button></div><div class="modal-content">
+<h3>Hvad er læseværkstedet?</h3>
+<p>Dette er selvstændigt udviklede læseaktiviteter til 5. klasse. De fire farvespor træner korte tekstbidder, tekstbeviser, læseflyd og dybere fortolkning. <b>Farverne er ikke en visning af elevens testkategori.</b> Alle kan vælge alle spor.</p>
+<p>Undervisningsdesignet er inspireret af den anonymiserede klasserapports generelle handleplan. Rapporten oplyser ikke, hvilke opgaver den enkelte elev besvarede forkert. Øvelserne kan derfor ikke diagnosticere individuelle læsevanskeligheder. Ved vedvarende afkodnings- eller forståelsesvanskeligheder anbefales individuel læseobservation og samtale.</p>
+<h3>Forslag til arbejde over 6–8 uger</h3>
+<p>Arbejd med korte, regelmæssige læsepas, suppleret af samtale, makkerlæsning og lærerobservation. Lad eleven fortælle, hvordan et svar findes, og læs eventuelt samme tekst igen. Højt tempo er aldrig et mål i sig selv.</p>
+<h3>Hvordan registreres fremgang?</h3>
+<p>Værkstedet gemmer kun lokale øveforsøg på den aktuelle enhed. Korrekthed ved første forsøg og evnen til at udpege et tekstbevis indgår i forslag til næste træning. Læsetid måles omtrentligt fra visning af teksten til eleven selv melder færdig; pauser indgår og målingen kan ikke sammenlignes med standardiserede testresultater.</p>
+<p>En elev kan godt arbejde med mere krævende tekster i værkstedet uden at være rykket til en ny kategori i Hogrefes test. Eventuel ændring i testkategori kræver en relevant opfølgende standardiseret vurdering.</p>
+<h3>Databeskyttelse</h3>
+<p>Der indlæses ingen individuelle testresultater, navne, elevnumre eller Hogrefe-opgaver på hjemmesiden. Øvehistorikken er lokal. På en delt Chromebook deles lokale resultater mellem brugerne, indtil de nulstilles eller browserdata slettes.</p>
+<button class="reset-button" type="button" id="reset-progress">Nulstil læseværkstedets lokale fremskridt</button>
+<p class="small-muted">Fagligt grundlag: rapportens differentierede handleplan, Fælles Mål for dansk efter 6. klassetrin samt en samlet tilgang til afkodning, tekstforståelse, læseflyd og fortolkning.</p>
+</div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
