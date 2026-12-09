@@ -119,3 +119,7 @@ body:has(.reading-panel) .mette-dock{display:none}
  .reading-panel .hero-actions{display:grid;grid-template-columns:1fr}
  .reading-panel .hero-actions .button{width:100%}
 }
+
+/* Programmatisk fokus på læseområdet må ikke tegne en stor browserramme.
+   Links og handlingsknapper beholder den synlige tastaturmarkering. */
+#main:focus{outline:none}
