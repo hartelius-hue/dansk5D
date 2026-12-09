@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img" aria-label="Original illustration til månedsbog">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#317e92"/><stop offset="1" stop-color="#d4e9f2"/></linearGradient>
+ <radialGradient id="warm" cx=".62" cy=".2" r=".7"><stop stop-color="#fff5d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="doorGlow" cx=".5" cy=".5" r=".7"><stop stop-color="#ffecb3"/><stop offset=".7" stop-color="#bc98da"/><stop offset="1" stop-color="#70548c"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#182c38" flood-opacity=".43"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <rect width="640" height="600" fill="url(#sky)"/>
+ <rect width="640" height="600" fill="url(#warm)"/>
+ <g><path d="M0 360Q130 320 237 362T640 341V600H0Z" fill="#d2e8ef"/><path d="M0 468Q130 406 286 456T640 425V600H0Z" fill="#f7fcf4"/><g fill="#c8e5ee"><circle cx="94" cy="119" r="7"/><circle cx="201" cy="212" r="5"/><circle cx="505" cy="135" r="8"/><circle cx="545" cy="270" r="6"/><circle cx="361" cy="101" r="6"/></g><path d="M493 468v-174m-45 67h92" stroke="#6b665f" stroke-width="16" stroke-linecap="round"/><g filter="url(#shadow)"><path d="M217 326q0-90 95-90t95 90v149H217Z" fill="#c85453"/><path d="M234 322q0-71 78-71t78 71" fill="none" stroke="#f6ad82" stroke-width="12"/><rect x="225" y="326" width="176" height="132" rx="12" fill="#b94548"/><rect x="254" y="356" width="120" height="22" rx="8" fill="#532f49"/><path d="M305 461v75" stroke="#5d6871" stroke-width="18" stroke-linecap="round"/><path d="M270 437h86" stroke="#e2bb8d" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(325 290) rotate(13)" filter="url(#shadow)"><rect width="122" height="84" rx="6" fill="#fff5df"/><path d="M1 3l59 42L121 3" fill="none" stroke="#e8c1ac" stroke-width="5"/><rect x="93" y="12" width="20" height="21" rx="2" fill="#83b5aa"/></g><g fill="#ffffff"><path d="M74 445l-42 50h99z"/><path d="M548 408l-37 47h84z"/><path d="M77 391l-36 59h84z"/><circle cx="92" cy="177" r="4"/><circle cx="477" cy="226" r="4"/></g></g>
+ </svg>
