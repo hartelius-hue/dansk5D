@@ -21,23 +21,28 @@ const laneStyle=l=>`--lane:${l.color};--dark:${l.dark}`;
 const missionArt=(i,l)=>"../assets/"+["game-quiz.webp","game-memory.webp","game-write.webp","game-maze.webp","game-match.webp","game-speak.webp","game-platform.webp","game-wordle.webp","topic-fag.webp","topic-inferens.webp"][i%10];
 function home(){
  stopReadingAloud();L=null;missionIndex=null;run=null;
- main.innerHTML=`<section class="intro-hero"><div class="intro-copy"><span class="eyebrow">📚 Nyt danskfagligt læseværksted</span><h1>Bliv ven med <em>ordene.</em></h1><p>40 små læsemissioner med historier, faglige opdagelser og spændende spor. Læs, tænk, find beviser – og prøv næste udfordring i dit eget tempo.</p><div class="hero-actions"><button class="button primary" data-action="lane" data-id="${D[0].id}">Begynd min læserejse</button><button class="button" data-action="progress">✦ Min læserejse</button></div></div><div class="intro-art" role="img" aria-label="Illustrerede elever i et fantasifuldt danskfagligt univers"></div></section>
+ main.innerHTML=`<section class="intro-hero"><div class="intro-copy"><span class="library-kicker">✦ LÆSEVÆRKSTEDET 5.D</span><h1>Åbn en bog.<em>Find en verden.</em></h1><p>Træd ind i et bibliotek fyldt med mysterier, fortællinger og nye opdagelser. Læs med nysgerrighed, find spor i teksten, og vælg selv, hvilken bog du åbner næste gang.</p><div class="hero-actions"><button class="button primary" data-action="lane" data-id="${D[0].id}">📖 Begynd min læserejse</button><button class="button" data-action="progress">✦ Min læserejse</button></div><div class="hero-footnotes"><span>40 unikke læsemissioner</span><span>Fire læseverdener</span><span>I dit eget tempo</span></div></div>
+ <div class="intro-art" aria-hidden="true"><div class="reading-world">
+ <span class="orbit orbit-one">✦</span><span class="orbit orbit-two">✧</span><span class="orbit orbit-three">✦</span><span class="orbit orbit-four">✧</span>
+ <div class="books-pedestal"></div><div class="volume volume-bottom"></div><div class="volume volume-top"></div>
+ <div class="open-book"><span class="book-shadow"></span><span class="book-left"></span><span class="book-right"></span><span class="book-fold"></span><span class="bookmark"></span></div>
+ </div></div></section>
  ${stats()}
- <div class="section-head"><div><span class="label">Fire måder at blive en stærkere læser</span><h2>Vælg en læseverden</h2><p>Du må gerne prøve alle fire. Du kan vælge den tekst, der passer til din nysgerrighed, og vende tilbage til den samme historie.</p></div><span class="tag">10 opgaver i hvert spor</span></div>
- <div class="lane-grid">${D.map(l=>`<button type="button" class="lane-card" data-action="lane" data-id="${h(l.id)}" style="${laneStyle(l)}"><div class="lane-art"><img alt="" src="${h(l.art)}"><span class="lane-graphic" aria-hidden="true">${l.icon}</span></div><div class="lane-body"><h3>${h(l.title)}</h3><p>${h(l.sub)}</p><div class="lane-foot"><span>10 missioner · 3 læseudfordringer i hver</span><span>${completed(l.id)}/10 øvet ✓</span></div></div></button>`).join("")}</div>
+ <div class="section-head"><div><span class="label">Dit helt eget magiske læsebibliotek</span><h2>Hvilken bog åbner du først?</h2><p>Du må gerne prøve alle fire. Du kan vælge den tekst, der passer til din nysgerrighed, og vende tilbage til den samme historie.</p></div><span class="tag">10 opgaver i hvert spor</span></div>
+ <div class="lane-grid">${D.map(l=>`<button type="button" class="lane-card" data-action="lane" data-id="${h(l.id)}" style="${laneStyle(l)}"><div class="lane-art" aria-hidden="true"><div class="lane-book"><span class="lane-book-symbol">${l.icon}</span><span class="lane-book-caption">LÆSEMISSIONER</span></div></div><div class="lane-body"><h3>${h(l.title)}</h3><p>${h(l.sub)}</p><div class="lane-foot"><span>10 missioner · 3 læseudfordringer i hver</span><span>${completed(l.id)}/10 øvet ✓</span></div></div></button>`).join("")}</div>
  <div class="subtext"><span class="emoji">💡</span><p><strong>Mette siger:</strong> Det vigtigste er ikke at læse hurtigst. Du bliver stærkere, når du opdager, hvad teksten faktisk fortæller, og kan forklare, hvor du fandt dit svar.</p></div>`;
  scrollTop();
 }
 function lanePage(id){
  stopReadingAloud();const l=lane(id);if(!l)return home();L=l;missionIndex=null;run=null;
  main.innerHTML=`<button class="crumb" data-action="home">← Til alle læsespor</button>
- <section class="lane-heading" style="${laneStyle(l)}"><div class="lane-heading-copy"><span class="eyebrow">✦ Din læseverden</span><h1>${h(l.title)}</h1><p>${h(l.sub)}</p></div><img src="${h(l.art)}" alt=""></section>
+ <section class="lane-heading" style="${laneStyle(l)}"><div class="lane-heading-copy"><span class="eyebrow">✦ Din læseverden</span><h1>${h(l.title)}</h1><p>${h(l.sub)}</p></div><div class="lane-heading-visual" aria-hidden="true"><span>${l.icon}</span></div></section>
  <div class="learning-goals"><b>Det øver du</b><p>${h(l.goal)}</p><b>Mettes læseråd</b><p>${h(l.guide)}</p></div>
  <div class="section-head"><div><h2>10 steder at gå på opdagelse</h2><p>Hver læsetur har tre udfordringer. Nogle handler om at finde noget i teksten, andre om at tænke videre og begrunde et svar.</p></div><span class="tag">${completed(l.id)}/10 gennemført</span></div>
  <div class="mission-grid">${l.missions.map((m,i)=>{
  const b=bestRecord(l.id,i),done=!!b?.pass;
  return `<button class="mission-card" type="button" data-action="mission" data-id="${h(l.id)}" data-n="${i}" style="${laneStyle(l)}">
- <span class="mission-art"><img src="${missionArt(i,l)}" alt=""><span class="mission-number">${i+1}</span></span><span class="mission-content"><h3>${h(m.title)}</h3><p>${h(m.focus)}</p><span class="mission-meta"><span>${h(m.genre)}</span><span>3 læseudfordringer</span>${done?'<span class="completed">✓ Klaret</span>':""}</span></span></button>`}).join("")}</div>
+ <span class="mission-art" aria-hidden="true"><span class="mini-book"><span>${["📖","✦","🔎","📚","✎","🗝️","🌿","🧭","📜","💡"][i]}</span></span><span class="mission-number">${i+1}</span></span><span class="mission-content"><h3>${h(m.title)}</h3><p>${h(m.focus)}</p><span class="mission-meta"><span>${h(m.genre)}</span><span>3 læseudfordringer</span>${done?'<span class="completed">✓ Klaret</span>':""}</span></span></button>`}).join("")}</div>
  <div class="subtext"><span class="emoji">✨</span><p>Alle missioner er åbne. Hvis du har brug for mere ro, kan du læse den samme tekst flere gange eller bede Mette om et tip.</p></div>`;
  scrollTop();
 }
