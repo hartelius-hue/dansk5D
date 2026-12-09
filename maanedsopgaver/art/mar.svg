@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img" aria-label="Original illustration til månedsbog">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#63a888"/><stop offset="1" stop-color="#e2efbb"/></linearGradient>
+ <radialGradient id="warm" cx=".62" cy=".2" r=".7"><stop stop-color="#fff5d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="doorGlow" cx=".5" cy=".5" r=".7"><stop stop-color="#ffecb3"/><stop offset=".7" stop-color="#bc98da"/><stop offset="1" stop-color="#70548c"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#182c38" flood-opacity=".43"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <rect width="640" height="600" fill="url(#sky)"/>
+ <rect width="640" height="600" fill="url(#warm)"/>
+ <g><path d="M0 388Q150 350 280 391T640 360V600H0Z" fill="#8bc7ad"/><path d="M0 475Q145 416 294 458T640 424V600H0Z" fill="#c1dfab"/><circle cx="492" cy="143" r="65" fill="#fff2b0" filter="url(#glow)" opacity=".8"/><g transform="translate(86 355)" filter="url(#shadow)"><path d="M0 85l213-31 80 46-220 48z" fill="#8c5944"/><path d="M73 148v68M293 101v65" stroke="#6a4635" stroke-width="17"/><path d="M18 82l195-27 56 33-193 37z" fill="#684938"/><path d="M42 79q95-42 193-10" stroke="#4b8a52" stroke-width="17" stroke-linecap="round"/><g fill="#83b56c"><circle cx="85" cy="61" r="19"/><circle cx="140" cy="54" r="21"/><circle cx="206" cy="61" r="16"/></g></g><g fill="none" stroke="#416d50" stroke-width="9" stroke-linecap="round"><path d="M412 514v-140m-46 140v-97m96 97v-109"/></g><g fill="#f7d8ab" stroke="#fff0d4" stroke-width="4"><circle cx="412" cy="355" r="27"/><circle cx="365" cy="395" r="23"/><circle cx="468" cy="378" r="24"/></g><g filter="url(#shadow)" transform="translate(414 210) rotate(22)"><circle cx="0" cy="0" r="69" fill="#d9f5e1" opacity=".62" stroke="#f9efcb" stroke-width="18"/><path d="M48 53l64 82" stroke="#b37e52" stroke-width="27" stroke-linecap="round"/></g><g fill="#ffffffd6"><path d="M114 146c21-24 43-21 62 0 12-10 26-10 38 1-30 20-67 17-100-1z"/></g></g>
+ </svg>
