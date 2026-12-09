@@ -499,3 +499,12 @@ dialog::backdrop{background:#201433ac}
 /* Bevar bogens skalering i mobilanimationen. */
 @keyframes libraryFloatMobile{0%,100%{transform:translateY(-28px) scale(.66) rotate(-1deg)}50%{transform:translateY(-37px) scale(.66) rotate(1deg)}}
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.reading-world{animation:none!important;transform:translateY(-28px) scale(.66)}}
+
+/* Små skærme: Mette må ikke dække selve læseteksten eller spørgsmålene.
+   Hendes hjælpekort ligger allerede i læseopgaven. */
+@media(max-width:640px){
+ .mette-dock{width:63px;right:7px;bottom:8px;padding:3px;border-radius:20px}
+ .mette-dock img{width:53px;height:53px;border-radius:15px}
+ .mette-dock span{display:none}
+ body:has(.reading-text) .mette-dock{display:none}
+}
