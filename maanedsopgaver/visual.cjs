@@ -107,7 +107,7 @@ async function main(){
  assert.ok(await animated.locator(".book-opening-overlay").isVisible(),"Begge trin får animation");
  await animated.locator(".book-opening-skip").click();
  assert.equal(await animated.locator(".book-opening-overlay").count(),0,"Spring-over skal lukke straks");
- assert.ok(await animated.locator("#prediction").isFocused(),"Fokus flyttes til opgaven efter spring-over");
+ assert.ok(await animated.locator("#prediction").evaluate(el=>el===document.activeElement),"Fokus flyttes til opgaven efter spring-over");
  await motion.close();
  const ctx=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"reduce"});
  const page=await createPage(ctx,"2027-07-07T12:00:00+02:00");
