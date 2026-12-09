@@ -16,9 +16,9 @@ window.LAESE_PACKS.push({
       "genre": "Fortælling",
       "focus": "Sammenhold flere oplysninger",
       "paragraphs": [
-        "Klassen ville undersøge livet langs fjorden. Ida foreslog at bruge hele formiddagen på at finde smådyr mellem stenene. Jonas mente, at de også burde gå til den nye udsigtsplatform, hvor de kunne se fuglene. Begge ideer virkede gode, men tiden var knap.",
-        "Læreren bad eleverne forklare, hvad de gerne ville lære. Ida ønskede at se dyrene helt tæt på, mens Jonas ville undersøge, hvor fuglene holdt til. Klassen lavede en plan med to korte stop og én fælles opsamling. De måtte derfor skære ned på den tid, de kunne bruge hvert sted.",
-        "Da de kom hjem, havde Ida tegnet tre smådyr, og Jonas havde skrevet ned, hvilke fugle de så. Klassen sammenlignede observationerne og opdagede, at begge steder gav forskellige oplysninger om livet ved fjorden. De besluttede, at deres rapport skulle vise begge perspektiver."
+        "Klassen ville undersøge livet langs fjorden. Ida foreslog at bruge hele formiddagen på at finde smådyr mellem stenene. Jonas mente, at de også burde gå til den nye udsigtsplatform, hvor de kunne se fuglene. Begge ideer virkede gode, men tiden var knap. De skulle desuden vælge, hvilke spørgsmål de ville undersøge før turen, så begge stop kunne bruges til noget konkret.",
+        "Læreren bad eleverne forklare, hvad de gerne ville lære. Ida ønskede at se dyrene helt tæt på, mens Jonas ville undersøge, hvor fuglene holdt til. Klassen lavede en plan med to korte stop og én fælles opsamling. De måtte derfor skære ned på den tid, de kunne bruge hvert sted. Et par elever foreslog at tage billeder, mens andre ville skrive stikord. Læreren mindede dem om at notere, hvor hver observation kom fra.",
+        "Da de kom hjem, havde Ida tegnet tre smådyr, og Jonas havde skrevet ned, hvilke fugle de så. Klassen sammenlignede observationerne og opdagede, at begge steder gav forskellige oplysninger om livet ved fjorden. De besluttede, at deres rapport skulle vise begge perspektiver. Under opsamlingen fandt de også ud af, at billeder alene ikke forklarede alt. De måtte sætte ord på, hvad de faktisk havde set."
       ],
       "questions": [
         {
@@ -55,9 +55,9 @@ window.LAESE_PACKS.push({
       "genre": "Faglig fortælling",
       "focus": "Læs årsag og virkning",
       "paragraphs": [
-        "Eleverne havde programmeret en lille robot til at køre mellem kegler. Første gang drejede robotten for tidligt og ramte en papkasse. Nogle mente, at der måtte være en fejl i motoren, men ingen havde endnu undersøgt koden.",
-        "Gruppen så på deres instruktioner. De havde skrevet, at robotten skulle dreje efter to sekunder, selvom den endnu ikke var nået til den første kegle. I stedet for at skifte motoren prøvede de at ændre tidspunktet til tre sekunder. Robotten kom nu forbi den første kegle, men drejede stadig for langt.",
-        "Til sidst ændrede de også drejevinklen. Nu kunne robotten køre hele ruten uden at ramme noget. Eleverne skrev deres ændringer ned, så de kunne forklare, hvad der havde hjulpet. Det var ikke tilfældige gæt, men små undersøgelser med én justering ad gangen."
+        "Eleverne havde programmeret en lille robot til at køre mellem kegler. Første gang drejede robotten for tidligt og ramte en papkasse. Nogle mente, at der måtte være en fejl i motoren, men ingen havde endnu undersøgt koden. Derfor delte eleverne arbejdet op: én læste kode, én fulgte robotten, og én noterede, hvad der skete ved hver kegle.",
+        "Gruppen så på deres instruktioner. De havde skrevet, at robotten skulle dreje efter to sekunder, selvom den endnu ikke var nået til den første kegle. I stedet for at skifte motoren prøvede de at ændre tidspunktet til tre sekunder. Robotten kom nu forbi den første kegle, men drejede stadig for langt. Gruppen blev enige om kun at ændre én instruktion ad gangen. Ellers ville det være svært at se, hvad der havde påvirket kørslen.",
+        "Til sidst ændrede de også drejevinklen. Nu kunne robotten køre hele ruten uden at ramme noget. Eleverne skrev deres ændringer ned, så de kunne forklare, hvad der havde hjulpet. Det var ikke tilfældige gæt, men små undersøgelser med én justering ad gangen. Da de fortalte om projektet, viste de både en mislykket og en vellykket rute. Så blev deres læring tydelig for tilhørerne."
       ],
       "questions": [
         {
@@ -94,9 +94,9 @@ window.LAESE_PACKS.push({
       "genre": "Fagtekst",
       "focus": "Skab overblik i fagtekst",
       "paragraphs": [
-        "Når vi drejer på en vandhane, kommer vandet ofte fra et vandværk. I store dele af Danmark hentes vandet fra grundvandet under jorden. Det pumpes op, kontrolleres og behandles efter behov, inden det sendes videre.",
-        "Rør fører vandet ud til hjem og skoler. Der bruges energi til at pumpe det, og rørene skal vedligeholdes, så der ikke går for meget vand tabt. Derfor arbejder forsyningsselskaber med at finde lækager og reparere gamle ledninger. Det er ikke altid muligt at se en lækage fra gaden.",
-        "Når en klasse undersøger sit vandforbrug, kan eleverne derfor både tænke på det vand, de bruger direkte, og på det arbejde, der skal til for at levere det. Et kort bad sparer vand derhjemme, men en større lækage i et rørnet kræver en anden løsning."
+        "Når vi drejer på en vandhane, kommer vandet ofte fra et vandværk. I store dele af Danmark hentes vandet fra grundvandet under jorden. Det pumpes op, kontrolleres og behandles efter behov, inden det sendes videre. Nogle steder kan der dog være andre lokale vandkilder, og vandværkerne kontrollerer vandet, før det når forbrugerne.",
+        "Rør fører vandet ud til hjem og skoler. Der bruges energi til at pumpe det, og rørene skal vedligeholdes, så der ikke går for meget vand tabt. Derfor arbejder forsyningsselskaber med at finde lækager og reparere gamle ledninger. Det er ikke altid muligt at se en lækage fra gaden. De skal også sørge for, at vandet kan nå frem med passende tryk. Derfor kræver forsyningen løbende kontrol og planlægning.",
+        "Når en klasse undersøger sit vandforbrug, kan eleverne derfor både tænke på det vand, de bruger direkte, og på det arbejde, der skal til for at levere det. Et kort bad sparer vand derhjemme, men en større lækage i et rørnet kræver en anden løsning. Klassen tegnede en enkel model af vandets vej. På modellen placerede de både vandværket, ledningsnettet og husets vandhane."
       ],
       "questions": [
         {
@@ -133,9 +133,9 @@ window.LAESE_PACKS.push({
       "genre": "Historisk fiktion",
       "focus": "Læs et historisk perspektiv",
       "paragraphs": [
-        "I en kasse på museet fandt Lærke en kopi af et gammelt brev. Brevet var skrevet af en dreng, som boede i byen for mere end hundrede år siden. Han fortalte, at familien havde fået elektrisk lys i stuen. Før måtte de tænde lamper, når mørket faldt på.",
-        "Lærke undrede sig over, at drengen skrev så begejstret om noget, hun selv tog for givet. Museets formidler forklarede, at en opfindelse kan føles almindelig for mennesker i dag, selvom den ændrede hverdagen meget, da den var ny. Drengen havde også skrevet om problemer: Der var endnu ikke lys i alle rum.",
-        "Hjemme sammenlignede Lærke brevet med sit eget liv. Hun skrev, at hun ville savne strømmen til både lys, telefon og computer. Samtidig huskede hun, at brevet var én drengs oplevelse, ikke en fuld beskrivelse af livet for alle børn dengang."
+        "I en kasse på museet fandt Lærke en kopi af et gammelt brev. Brevet var skrevet af en dreng, som boede i byen for mere end hundrede år siden. Han fortalte, at familien havde fået elektrisk lys i stuen. Før måtte de tænde lamper, når mørket faldt på. Det var svært at læse nogle af ordene, fordi både stavemåde og sprogbrug havde ændret sig siden brevets tid.",
+        "Lærke undrede sig over, at drengen skrev så begejstret om noget, hun selv tog for givet. Museets formidler forklarede, at en opfindelse kan føles almindelig for mennesker i dag, selvom den ændrede hverdagen meget, da den var ny. Drengen havde også skrevet om problemer: Der var endnu ikke lys i alle rum. Formidleren viste klassen et fotografi af en bolig fra samme periode, men understregede, at billedet ikke nødvendigvis viste drengens hjem.",
+        "Hjemme sammenlignede Lærke brevet med sit eget liv. Hun skrev, at hun ville savne strømmen til både lys, telefon og computer. Samtidig huskede hun, at brevet var én drengs oplevelse, ikke en fuld beskrivelse af livet for alle børn dengang. Hun besluttede at skrive sit svar som en sammenligning: først hvad brevet fortalte, og derefter hvad hun måtte undersøge nærmere."
       ],
       "questions": [
         {
@@ -172,9 +172,9 @@ window.LAESE_PACKS.push({
       "genre": "Argumenterende tekst",
       "focus": "Skeln argument fra mening",
       "paragraphs": [
-        "Elevrådet diskuterede, om skolen skulle købe flere bordtennisborde eller plante flere træer på gårdspladsen. En gruppe mente, at flere borde ville give bedre muligheder for aktivitet i frikvartererne. En anden gruppe ønskede træer, fordi de kunne give skygge og grønne opholdssteder.",
-        "På mødet blev eleverne bedt om at forklare deres forslag. Der var ikke penge til begge dele dette år. Nogle elever begyndte at tale højere, men mødelederen mindede dem om at skelne mellem, hvad de ønskede, og hvilke begrundelser de kunne give andre.",
-        "Til sidst besluttede elevrådet at undersøge, hvor mange elever der brugte de nuværende borde, og hvor meget skygge der manglede om sommeren. De ville stemme på næste møde, når de havde et bedre grundlag for beslutningen."
+        "Elevrådet diskuterede, om skolen skulle købe flere bordtennisborde eller plante flere træer på gårdspladsen. En gruppe mente, at flere borde ville give bedre muligheder for aktivitet i frikvartererne. En anden gruppe ønskede træer, fordi de kunne give skygge og grønne opholdssteder. På opslagstavlen stod der derfor to forslag side om side. Ingen af forslagene havde endnu et færdigt budget.",
+        "På mødet blev eleverne bedt om at forklare deres forslag. Der var ikke penge til begge dele dette år. Nogle elever begyndte at tale højere, men mødelederen mindede dem om at skelne mellem, hvad de ønskede, og hvilke begrundelser de kunne give andre. En elev pegede på, at bordtennisbordene kunne bruges hele året, mens en anden mindede om varmere sommerdage i skolegården.",
+        "Til sidst besluttede elevrådet at undersøge, hvor mange elever der brugte de nuværende borde, og hvor meget skygge der manglede om sommeren. De ville stemme på næste møde, når de havde et bedre grundlag for beslutningen. På den måde fik eleverne øje på forskellen mellem en personlig præference og et argument, som andre kunne undersøge og vurdere."
       ],
       "questions": [
         {
@@ -211,9 +211,9 @@ window.LAESE_PACKS.push({
       "genre": "Fortælling",
       "focus": "Forstå en skjult årsag",
       "paragraphs": [
-        "Under gruppearbejdet kom Lukas sjældent med forslag. De andre elever antog, at han ikke havde lyst til at arbejde. Derfor fordelte de opgaverne mellem sig uden at spørge ham. Lukas sad stille og skrev noget i sit hæfte.",
-        "Da gruppen skulle fremlægge, opdagede Amira, at Lukas havde tegnet en oversigt, som gjorde deres forklaring lettere at forstå. Han fortalte, at han havde svært ved at finde et passende tidspunkt at sige noget, når alle andre talte hurtigt. Gruppen besluttede at give plads til, at hver person kunne komme med en idé på skift.",
-        "Ved næste møde foreslog Lukas en ny løsning. De andre lyttede, og gruppen brugte både hans tegning og Amiras forslag. Amira indså, at tavshed ikke nødvendigvis betyder, at man ikke har noget at bidrage med."
+        "Under gruppearbejdet kom Lukas sjældent med forslag. De andre elever antog, at han ikke havde lyst til at arbejde. Derfor fordelte de opgaverne mellem sig uden at spørge ham. Lukas sad stille og skrev noget i sit hæfte. Amira bemærkede ikke, hvor længe han havde skrevet, fordi hun selv var optaget af at tale med de andre.",
+        "Da gruppen skulle fremlægge, opdagede Amira, at Lukas havde tegnet en oversigt, som gjorde deres forklaring lettere at forstå. Han fortalte, at han havde svært ved at finde et passende tidspunkt at sige noget, når alle andre talte hurtigt. Gruppen besluttede at give plads til, at hver person kunne komme med en idé på skift. Lukas forklarede også, at han faktisk havde lyttet til alle forslagene, selvom han ikke havde afbrudt nogen for at sige sit.",
+        "Ved næste møde foreslog Lukas en ny løsning. De andre lyttede, og gruppen brugte både hans tegning og Amiras forslag. Amira indså, at tavshed ikke nødvendigvis betyder, at man ikke har noget at bidrage med. Gruppen aftalte at holde en kort runde ved starten af hvert møde. Det gav alle mulighed for at komme med idéer."
       ],
       "questions": [
         {
@@ -250,9 +250,9 @@ window.LAESE_PACKS.push({
       "genre": "Fagtekst",
       "focus": "Kend forskel på viden og begrænsning",
       "paragraphs": [
-        "Når store plastgenstande bliver slidt af sol, vind og bølger, kan de langsomt blive til mindre stykker. Meget små plaststykker kaldes mikroplast. De kan også komme fra andre kilder, for eksempel slid på dæk eller visse produkter. Derfor kan mikroplast findes mange steder i miljøet.",
-        "En klasse samlede affald på stranden og sorterede det i plastik, metal, glas og andre materialer. De fandt mange synlige stykker plastik, men læreren forklarede, at de mindste partikler ikke nødvendigvis kunne ses med det blotte øje. At samle synligt affald er nyttigt, men det viser ikke alt om mikroplast i området.",
-        "Eleverne skrev i deres rapport, hvad de faktisk havde observeret. De kunne dokumentere antallet af større stykker affald, men de kunne ikke på baggrund af deres indsamling alene beregne, hvor meget mikroplast der fandtes på stranden."
+        "Når store plastgenstande bliver slidt af sol, vind og bølger, kan de langsomt blive til mindre stykker. Meget små plaststykker kaldes mikroplast. De kan også komme fra andre kilder, for eksempel slid på dæk eller visse produkter. Derfor kan mikroplast findes mange steder i miljøet. Størrelsen kan være så lille, at almindelig opsamling af affald ikke giver et fuldt billede af problemet.",
+        "En klasse samlede affald på stranden og sorterede det i plastik, metal, glas og andre materialer. De fandt mange synlige stykker plastik, men læreren forklarede, at de mindste partikler ikke nødvendigvis kunne ses med det blotte øje. At samle synligt affald er nyttigt, men det viser ikke alt om mikroplast i området. De noterede omhyggeligt, hvilke områder de havde undersøgt, og hvor længe indsamlingen varede. Det gjorde deres egen metode tydeligere.",
+        "Eleverne skrev i deres rapport, hvad de faktisk havde observeret. De kunne dokumentere antallet af større stykker affald, men de kunne ikke på baggrund af deres indsamling alene beregne, hvor meget mikroplast der fandtes på stranden. I rapportens afslutning foreslog de et nyt forsøg med udstyr, der kunne undersøge små partikler. Det krævede hjælp fra en fagperson."
       ],
       "questions": [
         {
@@ -289,9 +289,9 @@ window.LAESE_PACKS.push({
       "genre": "Historisk fagtekst",
       "focus": "Sammenlign sikker og usikker viden",
       "paragraphs": [
-        "På museet stod et gammelt lerkar i en montre. Skiltet fortalte, hvor karret var fundet, og hvor gammelt man vurderede, at det var. Det fortalte derimod ikke, hvem der havde ejet det, eller præcis hvad ejeren havde brugt det til.",
-        "En elev foreslog, at karret måtte have været brugt til madlavning. En anden mente, at det kunne have været en gave. Formidleren svarede, at begge muligheder skulle undersøges, men at ingen af dem var bevist af oplysningerne i montren. Forskere kan sammenligne fundsted, materiale og spor på genstanden for at komme nærmere en forklaring.",
-        "Klassen skrev to kolonner i deres notesbog: 'Det ved vi' og 'Det kan vi undersøge'. Dermed blev det tydeligt, hvilke oplysninger der kom fra skiltet, og hvilke idéer der var elevernes egne."
+        "På museet stod et gammelt lerkar i en montre. Skiltet fortalte, hvor karret var fundet, og hvor gammelt man vurderede, at det var. Det fortalte derimod ikke, hvem der havde ejet det, eller præcis hvad ejeren havde brugt det til. Klassen fik lov til at gå rundt om montren og se på karret fra flere vinkler. Nogle spor var stadig vanskelige at forstå.",
+        "En elev foreslog, at karret måtte have været brugt til madlavning. En anden mente, at det kunne have været en gave. Formidleren svarede, at begge muligheder skulle undersøges, men at ingen af dem var bevist af oplysningerne i montren. Forskere kan sammenligne fundsted, materiale og spor på genstanden for at komme nærmere en forklaring. Formidleren viste billeder af lignende kar, men understregede, at en lighed ikke i sig selv afslørede, hvordan netop dette kar var blevet brugt.",
+        "Klassen skrev to kolonner i deres notesbog: 'Det ved vi' og 'Det kan vi undersøge'. Dermed blev det tydeligt, hvilke oplysninger der kom fra skiltet, og hvilke idéer der var elevernes egne. Til sidst forklarede eleverne deres første hypoteser for hinanden. De skulle både fortælle, hvad der talte for, og hvad der talte imod."
       ],
       "questions": [
         {
@@ -328,9 +328,9 @@ window.LAESE_PACKS.push({
       "genre": "Fortælling",
       "focus": "Følg en forklaring trin for trin",
       "paragraphs": [
-        "Tre venner ville bygge en miniaturebro af papir til skolens udstilling. De havde set en video, hvor en foldet papirstrimmel kunne bære flere mønter end en flad. Derfor besluttede de at prøve den samme idé. De målte afstanden mellem to borde og brugte lige store papirstrimler.",
-        "Den første bro knækkede under fire mønter. Den anden, foldede bro holdt til ni. Gruppen jublede, men Tobias opdagede, at de havde lagt mønterne forskellige steder på broerne. De kunne derfor ikke med sikkerhed sige, at forskellen kun skyldtes foldningen. Gruppen gentog forsøget med mønterne placeret i midten hver gang.",
-        "Anden gang holdt den flade bro seks mønter, mens den foldede holdt ti. Det var stadig kun ét lille forsøg, men nu havde gruppen et mere retfærdigt sammenligningsgrundlag. I deres forklaring skrev de både resultaterne og den fejl, de havde rettet."
+        "Tre venner ville bygge en miniaturebro af papir til skolens udstilling. De havde set en video, hvor en foldet papirstrimmel kunne bære flere mønter end en flad. Derfor besluttede de at prøve den samme idé. De målte afstanden mellem to borde og brugte lige store papirstrimler. Gruppen havde set forsøget som en hurtig konkurrence, men det blev snart tydeligt, at en retfærdig sammenligning krævede mere omtanke.",
+        "Den første bro knækkede under fire mønter. Den anden, foldede bro holdt til ni. Gruppen jublede, men Tobias opdagede, at de havde lagt mønterne forskellige steder på broerne. De kunne derfor ikke med sikkerhed sige, at forskellen kun skyldtes foldningen. Gruppen gentog forsøget med mønterne placeret i midten hver gang. Tobias foreslog også, at de kunne teste flere papirstrimler af hver type. Så ville et enkelt usædvanligt resultat fylde mindre.",
+        "Anden gang holdt den flade bro seks mønter, mens den foldede holdt ti. Det var stadig kun ét lille forsøg, men nu havde gruppen et mere retfærdigt sammenligningsgrundlag. I deres forklaring skrev de både resultaterne og den fejl, de havde rettet. De skrev, at deres konklusion gjaldt det papir og den afstand, de havde undersøgt. De påstod ikke at have fundet en regel for alle broer."
       ],
       "questions": [
         {
@@ -367,9 +367,9 @@ window.LAESE_PACKS.push({
       "genre": "Faglig fortælling",
       "focus": "Læs mellem linjerne i en fagtekst",
       "paragraphs": [
-        "En morgen sad der en stor flok fugle på skolens tag. Flere elever mente, at de var kommet, fordi de havde fundet madrester fra kantinen. Andre pegede på, at solen var begyndt at varme tagstenene op efter en kold nat.",
-        "Klassen kiggede på taget gennem vinduet over flere dage. Nogle morgener var der mange fugle, andre næsten ingen. De noterede temperatur og tidspunkt, men de kunne ikke undersøge, om der lå mad på taget. Læreren mindede dem om, at et mønster ikke altid fortæller, hvad årsagen er.",
-        "I deres rapport skrev klassen derfor forsigtigt: 'Fuglene sad ofte på taget om morgenen. Vi ved endnu ikke, om det skyldes varme, mad eller noget helt tredje.' Læreren roste dem for at skelne mellem observation og forklaring."
+        "En morgen sad der en stor flok fugle på skolens tag. Flere elever mente, at de var kommet, fordi de havde fundet madrester fra kantinen. Andre pegede på, at solen var begyndt at varme tagstenene op efter en kold nat. Fuglene sad næsten altid et kort stykke tid, før de fløj videre. Men eleverne kunne ikke se, hvor de kom fra.",
+        "Klassen kiggede på taget gennem vinduet over flere dage. Nogle morgener var der mange fugle, andre næsten ingen. De noterede temperatur og tidspunkt, men de kunne ikke undersøge, om der lå mad på taget. Læreren mindede dem om, at et mønster ikke altid fortæller, hvad årsagen er. Klassen overvejede også, om forskellige fuglearter havde forskellige grunde til at sidde der. Den tanke måtte undersøges en anden dag.",
+        "I deres rapport skrev klassen derfor forsigtigt: 'Fuglene sad ofte på taget om morgenen. Vi ved endnu ikke, om det skyldes varme, mad eller noget helt tredje.' Læreren roste dem for at skelne mellem observation og forklaring. Deres lærer forklarede, at en forsigtig formulering ikke gør arbejdet dårligere. Tværtimod viser den, at eleverne ved, hvor deres viden stopper."
       ],
       "questions": [
         {
