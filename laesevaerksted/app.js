@@ -242,5 +242,6 @@ document.getElementById("reset-progress").addEventListener("click",()=>{
  store={records:[]};save();document.getElementById("teacher-dialog").close();home();toast("De lokale læseforsøg er nulstillet.");
 });
 window.addEventListener("pagehide",stopReadingAloud);
-home();
+const suggested=new URLSearchParams(window.location.search).get("spor");
+if(lane(suggested))lanePage(suggested);else home();
 })();
