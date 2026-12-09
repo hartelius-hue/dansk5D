@@ -97,7 +97,8 @@ async function run(){
  assert.ok(dimension.document<=dimension.viewport+4,"Vandret mobilscroll: "+JSON.stringify(dimension));
  await small.locator(".lane-card").nth(3).click();
  await small.locator(".mission-card").nth(0).click();
- await small.locator('[data-action="begin"]').click();
+ assert.equal(await small.locator('[data-action="begin"]').count(),0,"Også mobil skal åbne læseteksten direkte");
+ assert.ok(await small.locator(".reading-text").isVisible(),"Teksten skal være klar straks på mobil");
  await small.screenshot({path:path.join(__dirname,"screenshots","laese-mobil.png"),fullPage:true});
  const mobileReading=await small.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));
  assert.ok(mobileReading.document<=mobileReading.viewport+4,"Vandret scroll i læsetekst");
