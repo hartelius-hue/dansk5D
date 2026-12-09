@@ -41,8 +41,9 @@ async function run(){
   for(let mi=0;mi<10;mi++){
    if(mi>0)assert.equal(await page.locator(".mission-card").count(),10);
    await page.locator('.mission-card[data-n="'+mi+'"]').click();
-   await page.locator('[data-action="begin"]').click();
+   assert.equal(await page.locator('[data-action="begin"]').count(),0,"Opgaven skal begynde direkte uden ekstra introduktion");
    assert.equal(await page.locator(".reading-text p").count(),3,"Tre originale afsnit");
+   assert.equal(await page.locator(".learning-goals").count(),0,"Ingen lange mål eller læseråd før teksten");
    await page.locator('[data-action="read-done"]').click();
    for(let qi=0;qi<3;qi++){
     const q=l.missions[mi].questions[qi];
@@ -59,6 +60,7 @@ async function run(){
    assert.match(await page.locator(".result-next").innerText(),/næste læseskridt/i);
    runs++;
    if(mi===0&&li===0){
+    await page.locator(".extra-notes summary").click();
     await page.locator('[data-action="again"]').click();
     assert.ok(await page.locator('[data-action="repeat-done"]').isVisible());
     await page.locator('[data-action="repeat-done"]').click();
