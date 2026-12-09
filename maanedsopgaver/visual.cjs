@@ -36,7 +36,12 @@ async function choose(page,q,wrongFirst=false){
 }
 async function solveBook(page,m,t,includeHint){
  await page.locator('.book-cover[data-id="'+m.id+'"]').click();
+ const levelButtons=page.locator(".level-card");
+ assert.equal(await levelButtons.count(),2,"To tydeligt adskilte trin");
+ assert.ok(!(await levelButtons.first().innerText()).includes("undefined"),"Ingen undefined i Trin 1");
+ assert.ok(!(await levelButtons.last().innerText()).includes("undefined"),"Ingen undefined i Trin 2");
  await page.locator('.level-card[data-level="'+t.level+'"]').click();
+ assert.ok(!(await page.locator(".workbook").innerText()).includes("undefined"),"Trin må ikke være undefined i arbejdsbogen");
  assert.equal(await page.locator(".workbook").count(),1);
  assert.match(await page.locator(".step-title").innerText(),/Forudsig/);
  await page.locator("#prediction").fill("Jeg tror, at fortællingen vil handle om at undersøge et mystisk problem.");
@@ -76,6 +81,8 @@ async function main(){
  const nowCtx=await browser.newContext({viewport:{width:1366,height:850},reducedMotion:"reduce"});
  const now=await createPage(nowCtx,"2026-12-09T14:00:00+01:00");
  assert.equal(await now.locator(".book-cover").count(),7);
+ assert.equal(await now.locator(".cover-illustration img").count(),7,"Alle syv bøger skal være illustrerede");
+ assert.equal(await now.locator(".hero-books .hero-book").count(),3,"Forsiden skal vise tredimensionelle bøger");
  assert.equal(await now.locator(".book-cover:not([disabled])").count(),1,"I december er kun december åben");
  assert.equal(await now.locator(".book-cover[disabled]").count(),6);
  await nowCtx.close();
@@ -85,6 +92,8 @@ async function main(){
  page.on("pageerror",e=>errors.push(e.message));
  page.on("response",r=>{if(r.status()>=400&&r.url().includes("/maanedsopgaver/"))bad.push(r.url()+" "+r.status())});
  assert.equal(await page.locator(".book-cover:not([disabled])").count(),7,"Alle bøger skal være åbne i juli 2027");
+ const coversLoaded=await page.locator(".cover-illustration img").evaluateAll(images=>images.every(img=>img.complete&&img.naturalWidth>0));
+ assert.ok(coversLoaded,"Syv sæsonillustrationer skal kunne indlæses");
  const packs=await page.evaluate(()=>window.MAANEDSPAKKER);
  let finished=0;
  for(const m of packs)for(const t of m.tiers){await solveBook(page,m,t,finished===0);finished++;}
