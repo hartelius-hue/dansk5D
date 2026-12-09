@@ -54,7 +54,8 @@ assert.ok(html.includes('href="enchantment.css?v='),"Magisk biblioteksdesign ska
 const scene=get("maanedsopgaver/art/library-room.svg");
 assert.ok(scene.startsWith("<svg") && scene.includes("</svg>") && scene.includes("lanterns") && scene.includes("reading chair"),"Det originale hyggelige bibliotek skal indlæses");
 const magic=get("maanedsopgaver/enchantment.css");
-assert.ok(magic.includes('url("art/library-room.svg")')&&magic.includes(".shelf-sign"),"Biblioteksillustration og magisk bogreol skal have rigtigt tema");
+assert.ok(fs.statSync(path.resolve(root,"maanedsopgaver/art/library-room.webp")).size>100000,"3D-bibliotekets WebP-billede skal findes som rigtig fil");
+assert.ok(magic.includes('url("art/library-room.webp")')&&magic.includes(".shelf-sign"),"Biblioteksillustration og magisk bogreol skal have rigtigt tema");
 assert.ok(get("index.html").includes('href="maanedsopgaver/"'),"Månedsbibliotek i navigationen");
 assert.ok(get("app.js").includes("monthly-5d-entry"),"Månedsbibliotek på danskforsiden");
 assert.ok(css.includes("@media(max-width:430px)")&&css.includes("@media(prefers-reduced-motion:reduce)"),"Mobil og reduceret animation");
