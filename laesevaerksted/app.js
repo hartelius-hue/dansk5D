@@ -6,6 +6,7 @@ const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const sh=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x};
 const lane=id=>D.find(l=>l.id===id), wordCount=s=>String(s).trim().split(/\s+/u).filter(Boolean).length;
 const fmt=seconds=>{const v=Math.round(seconds);return v>=60?Math.floor(v/60)+" min "+String(v%60).padStart(2,"0")+" sek":v+" sek"};
+const roughPace=(words,seconds)=>seconds>=15&&seconds<=1800?Math.round(words/(seconds/60)):null;
 function readLocal(){try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");return {records:Array.isArray(p.records)?p.records:[]}}catch(e){return {records:[]}}}
 let store=readLocal(),L=null,missionIndex=null,run=null,speakActive=false,toastTimer=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){toast("Fremskridt kunne ikke gemmes på denne enhed.")}}
@@ -164,14 +165,14 @@ function finish(){
  const evidence=run.answered.find(x=>x.kind==="evidence");
  const pass=run.first>=2 && run.hit===3 && evidence?.correct===true;
  const record={lane:run.l.id,mission:run.index,firstCorrect:run.first,eventuallyCorrect:run.hit,evidenceCorrect:evidence?.correct||false,
-  pass,readSeconds:run.readSeconds,wordCount:wordCount(run.m.paragraphs.join(" ")),date:new Date().toISOString(),
+  pass,readSeconds:run.readSeconds,wordCount:wordCount(run.m.paragraphs.join(" ")),estimatedWordsPerMinute:roughPace(wordCount(run.m.paragraphs.join(" ")),run.readSeconds),date:new Date().toISOString(),
   missed:run.answered.filter(a=>!a.first).map(x=>x.kind)};
- store.records.push(record);store.records=store.records.slice(-250);save();
+ store.records.push(record);store.records=store.records.slice(-250);run.savedAt=store.records.length-1;save();
  const advice=skillAdvice(),suggest=nextSuggestion(record);
  const primary=pass?"Du har vist, at du kan læse og bruge teksten.":"Du har arbejdet med teksten og fundet nogle steder, hvor det er nyttigt at øve videre.";
  const nextButton=suggest.lane.id===run.l.id?`<button class="button primary" data-action="mission" data-id="${h(suggest.lane.id)}" data-n="${suggest.mission}">Prøv næste læsemission →</button>`:`<button class="button primary" data-action="lane" data-id="${h(suggest.lane.id)}">Udforsk nye tekster →</button>`;
  main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(run.l.id)}">← Til alle missionerne</button>
- <section class="panel"><div class="label">Din læseopsamling</div><div class="result-hero"><div class="result-icon">${pass?"🌟":"📖"}</div><h2>${pass?"Flot gennemført!":"Du er godt i gang!"}</h2><p>${h(primary)} Det vigtige er, at du kan forklare, hvordan du kommer frem til et svar.</p><p><strong>Du har trænet:</strong> ${h(run.l.goal)}</p></div>
+ <section class="panel"><div class="label">Din læseopsamling</div><div class="result-hero"><div class="result-icon">${pass?"🌟":"📖"}</div><h2>${pass?"Flot gennemført!":"Du er godt i gang!"}</h2><p>${h(primary)} Det vigtige er, at du kan forklare, hvordan du kommer frem til et svar.</p><p><strong>Du har trænet:</strong> ${h(run.l.goal)}</p><p><strong>Din læsepuls:</strong> ${record.estimatedWordsPerMinute?`Cirka ${record.estimatedWordsPerMinute} ord pr. minut på denne tekst. Det er kun et omtrentligt tal, ikke et testresultat.`:`Du tog dig tid til at læse. Det er forståelsen, der tæller.`}</p></div>
  <div class="result-next"><div class="suggest"><b>Det lykkedes især</b><p>${run.first===3?"Du fandt alle tre svar på første forsøg.":run.first===2?"Du fandt to svar på første forsøg og arbejdede videre med det tredje.":"Du fik arbejdet med teksten og brugt de forklaringer, du fik undervejs."}</p></div>
  <div class="suggest"><b>Dit næste læseskridt: ${h(advice.kind)}</b><p>${h(advice.advice)}</p></div>
  <div class="suggest"><b>Hvad vil du prøve nu?</b><p>${h(suggest.message)}</p></div></div>
@@ -194,8 +195,9 @@ function repeatDone(){
  if(!run?.repeatStart)return;
  const sec=Math.max(1,Math.round((Date.now()-run.repeatStart)/1000));
  run.repeatSeconds=sec;const original=run.readSeconds;
+ if(Number.isInteger(run.savedAt)&&store.records[run.savedAt]){store.records[run.savedAt].repeatSeconds=sec;save();}
  main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(run.l.id)}">← Til læsespor</button><section class="panel"><div class="result-hero"><div class="result-icon">🌿</div><h1>Du har læst teksten igen</h1>
- <p>Du brugte cirka ${fmt(original)} første gang og ${fmt(sec)} anden gang. Tidspunkterne er kun vejledende og kan påvirkes af pauser.</p><p>Prøv at fortælle historien uden at kigge. Hvilke tre oplysninger husker du? Hvad forstår du måske bedre nu?</p></div>
+ <p>Du brugte cirka ${fmt(original)} første gang og ${fmt(sec)} anden gang. ${roughPace(wordCount(run.m.paragraphs.join(" ")),original)&&roughPace(wordCount(run.m.paragraphs.join(" ")),sec)?`Din vejledende læsepuls var cirka ${roughPace(wordCount(run.m.paragraphs.join(" ")),original)} og ${roughPace(wordCount(run.m.paragraphs.join(" ")),sec)} ord/min.`:""} Begge målinger kan påvirkes af pauser. Det er forståelsen, der er vigtigst.</p><p>Prøv at fortælle historien uden at kigge. Hvilke tre oplysninger husker du? Hvad forstår du måske bedre nu?</p></div>
  <div class="hero-actions"><button class="button primary" data-action="intro" data-id="${h(run.l.id)}" data-n="${run.index}">Træn forståelsen igen</button><button class="button" data-action="lane" data-id="${h(run.l.id)}">Vælg en ny tekst</button></div></section>`;scrollTop();
 }
 function progressPage(){
