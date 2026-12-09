@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img" aria-label="Original illustration til månedsbog">
+ <defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#689ca0"/><stop offset="1" stop-color="#f1dbb5"/></linearGradient>
+ <radialGradient id="warm" cx=".62" cy=".2" r=".7"><stop stop-color="#fff5d5" stop-opacity=".75"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="doorGlow" cx=".5" cy=".5" r=".7"><stop stop-color="#ffecb3"/><stop offset=".7" stop-color="#bc98da"/><stop offset="1" stop-color="#70548c"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#182c38" flood-opacity=".43"/></filter>
+ <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <rect width="640" height="600" fill="url(#sky)"/>
+ <rect width="640" height="600" fill="url(#warm)"/>
+ <g><path d="M0 425Q174 363 333 401T640 360V600H0Z" fill="#c7d7a1"/><path d="M0 494Q162 431 330 474T640 431V600H0Z" fill="#9fbf94"/><g transform="translate(97 166) rotate(-8 260 200)" filter="url(#shadow)"><rect x="55" y="49" width="438" height="332" rx="17" fill="#f8edd5" stroke="#dfcfac" stroke-width="13"/><path d="M80 106h385" stroke="#d7baa0" stroke-width="6"/><g fill="#b66d50"><rect x="82" y="80" width="220" height="19" rx="4"/><rect x="82" y="128" width="180" height="13" rx="3"/></g><g fill="#a5b8af"><rect x="81" y="160" width="169" height="138" rx="6"/><rect x="276" y="161" width="184" height="10" rx="2"/><rect x="276" y="191" width="184" height="10" rx="2"/><rect x="276" y="221" width="150" height="10" rx="2"/><rect x="276" y="251" width="184" height="10" rx="2"/></g><path d="M83 325h372M83 346h310" stroke="#bdc2b2" stroke-width="9" stroke-linecap="round"/><g fill="#385a4e"><path d="M99 270l40-77 46 69z"/><circle cx="157" cy="216" r="19"/></g></g><g filter="url(#shadow)"><path d="M424 102q75-75 135 0" fill="#e2b868" stroke="#e9cf87" stroke-width="11"/><path d="M493 99v125" stroke="#87694e" stroke-width="12"/></g><g fill="#fff2c9"><path d="M70 100l8 17 18 7-18 8-8 16-9-16-17-8 17-7z"/><circle cx="570" cy="344" r="7"/></g></g>
+ </svg>
