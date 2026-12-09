@@ -83,6 +83,9 @@ async function main(){
  assert.equal(await now.locator(".book-cover").count(),7);
  assert.equal(await now.locator(".cover-illustration img").count(),7,"Alle syv bøger skal være illustrerede");
  assert.equal(await now.locator(".hero-books .hero-book").count(),3,"Forsiden skal vise tredimensionelle bøger");
+ assert.equal(await now.locator(".shelf-sign").count(),1,"Bogreolen skal have gyldent biblioteksskilt");
+ const heroArt=await now.locator(".hero").evaluate(el=>getComputedStyle(el).backgroundImage);
+ assert.ok(heroArt.includes("library-room.svg"),"Forsiden skal være et magisk, illustreret bibliotek");
  assert.equal(await now.locator(".book-cover:not([disabled])").count(),1,"I december er kun december åben");
  assert.equal(await now.locator(".book-cover[disabled]").count(),6);
  await nowCtx.close();
