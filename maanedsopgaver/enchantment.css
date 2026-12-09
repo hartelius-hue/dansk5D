@@ -1,0 +1,291 @@
+
+/* MÅNEDSBIBLIOTEKET · Magisk læsekrog
+   Referencefortolkning: varm træbogreol, gyldent lamplight, hyggelige teksturer.
+   Bøger og elevvalg ligger tydeligt øverst; stemningen må aldrig dække opgaver. */
+:root{
+ --ink:#2d3f37;
+ --forest:#173d3a;
+ --forest2:#325a4a;
+ --terracotta:#b86d59;
+ --honey:#f9d99a;
+ --cream:#fffaf0;
+ --paper:#fffbf2;
+ --line:#eadfce
+}
+body{
+ background:
+   radial-gradient(ellipse at 3% 3%,#dfece4 0%,transparent 34%),
+   radial-gradient(ellipse at 95% 15%,#f6dcc0 0%,transparent 38%),
+   repeating-linear-gradient(15deg,transparent 0 42px,#84654205 43px 44px),
+   #f8f2e7;
+}
+.topbar{
+ background:linear-gradient(112deg,#152d30,#2a4d47 62%,#513d30);
+ border-bottom:2px solid #e6b87577;
+ box-shadow:0 6px 24px #172e2a53;
+}
+.navbutton{color:#fff5e3;border-color:#ffe8b64e}
+.navbutton:hover{background:#ffffff24}
+.home-link{background:#ffd99b;color:#25493b}
+.hero{
+ grid-template-columns:58% 42%;
+ min-height:420px;
+ border:6px solid #f5e1b9;
+ border-radius:33px;
+ background:
+   linear-gradient(90deg,rgba(7,38,43,.96) 0%,rgba(9,43,47,.90) 33%,rgba(11,47,45,.58) 55%,rgba(11,43,39,.07) 79%),
+   url("art/library-room.svg") 64% center/cover no-repeat,
+   #173c3f;
+ box-shadow:
+   0 4px 0 #9c6845,
+   0 12px 0 #dbc7a6,
+   0 32px 55px #3a32265a;
+ overflow:hidden;
+}
+.hero:after{
+ width:92%;height:160%;right:-49%;top:-19%;
+ border:1px solid #fbe0ad25;
+ box-shadow:0 0 0 38px #f6cf8b08,0 0 0 76px #f6cf8b06;
+}
+.hero:before{
+ content:"✦";position:absolute;z-index:3;right:4%;top:8%;color:#ffe0a2;
+ font-size:24px;
+ text-shadow:0 1px 5px #fae7ad,0 0 27px #f8d08b;
+ animation:librarySparkle 4s ease-in-out infinite;
+ pointer-events:none;
+}
+.hero-copy{
+ z-index:4;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding:42px 12px 45px 47px;
+}
+.kicker{
+ color:#ffdda0;
+ text-shadow:0 1px 7px #24140f;
+}
+.hero h1{
+ margin:17px 0 16px;
+ font:700 clamp(42px,4.7vw,65px)/1.07 Georgia,"Times New Roman",serif;
+ letter-spacing:-.052em;
+ color:#fff9ed;
+ text-shadow:0 5px 25px #0e292bc9;
+}
+.hero h1 em{
+ color:#ffdda3;font-style:italic;display:block;
+ text-shadow:0 3px 14px #22231bb9;
+}
+.hero p{font-size:15px;line-height:1.75;color:#f7f0e2;max-width:455px;text-shadow:0 1px 5px #052d328c}
+.hero .button.primary{
+ color:#4e352c;
+ background:linear-gradient(145deg,#ffe6b7,#f6bd78);
+ border-color:#fff1cf;
+ box-shadow:0 5px 0 #b37b50,0 11px 20px #00000035;
+}
+.hero .button.primary:hover{box-shadow:0 7px 0 #b37b50,0 14px 24px #00000035}
+.hero-art,.hero-books{display:none!important}
+@keyframes librarySparkle{0%,100%{opacity:.55;transform:scale(.8) rotate(-8deg)}50%{opacity:1;transform:scale(1.2) rotate(10deg)}}
+.section-title h2{
+ font:700 clamp(28px,3vw,39px)/1.15 Georgia,"Times New Roman",serif;
+ color:#3e4c40;
+}
+.section-title .stamp{
+ color:#745738;background:#f8eaca;border:1px solid #e2bf8d;
+ box-shadow:0 3px 0 #c6a988;
+}
+.shelf{
+ position:relative;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:46px 24px;
+ padding:14px 29px 35px;
+ border:16px solid #75482e;
+ border-bottom-width:23px;
+ border-radius:20px 20px 24px 24px;
+ background:
+  radial-gradient(ellipse at 50% 1%,#f6d88c4c,transparent 38%),
+  repeating-linear-gradient(90deg,#2c241d00 0px,#2c241d00 180px,#100b0b16 182px,#f6d39e0c 184px),
+  linear-gradient(110deg,#35231c,#4e3022 38%,#38271f 78%,#291f1d);
+ box-shadow:
+  inset 0 0 0 4px #b17a4a,
+  inset 0 0 0 9px #66402e,
+  inset 0 20px 26px #0e140e87,
+  0 10px 0 #a47c57,
+  0 30px 46px #2b231e66;
+}
+.shelf-sign{
+ grid-column:1/-1;
+ justify-self:center;
+ align-self:center;
+ position:relative;z-index:2;
+ color:#ffe7b9;
+ font:700 clamp(18px,2.4vw,27px)/1.1 Georgia,"Times New Roman",serif;
+ letter-spacing:.016em;
+ text-shadow:0 2px 6px #23160d,0 0 22px #ffd78b99;
+ background:
+  radial-gradient(ellipse at center,#a2794b55,transparent 80%),
+  linear-gradient(125deg,#4c3225,#92643b 50%,#493021);
+ border:2px solid #c4975a;
+ border-radius:7px;
+ box-shadow:0 5px 0 #291b16,0 12px 20px #090a0d8c;
+ padding:12px 34px 14px;
+ margin:7px 0 8px;
+ text-align:center;
+}
+.shelf-sign span{color:#ffdc91;font-size:.83em;margin-inline:8px}
+.shelf-cell{
+ position:relative;
+ padding:20px 8px 17px;
+ isolation:isolate;
+}
+.shelf-cell:before{
+ content:"";
+ position:absolute;z-index:-1;
+ inset:-7px -8px 9px;
+ border-radius:100px 100px 8px 8px / 78px 78px 8px 8px;
+ background:
+  radial-gradient(ellipse at 50% 16%,#c18a4938,transparent 55%),
+  repeating-linear-gradient(90deg,#2623212a 0 1px,transparent 1px 32px),
+  linear-gradient(150deg,#1d1b1b,#14262a 68%,#233332);
+ border:9px solid #986039;
+ border-top-width:15px;
+ border-bottom-width:8px;
+ box-shadow:
+  inset 0 0 0 4px #513525,
+  inset 0 17px 24px #050c0df0,
+  0 -3px 0 #d9a061,
+  0 4px 14px #0009;
+ pointer-events:none;
+}
+.shelf-cell:after{
+ left:-30px;right:-30px;bottom:-13px;height:24px;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 110px,#ebba7c22 111px 114px),
+  linear-gradient(180deg,#d2a16a,#92603e 32%,#5f372c 74%,#3b2420);
+ border:1px solid #6d3e2e;
+ border-top:3px solid #e4b475;
+ box-shadow:0 6px 4px #0f1414bd,0 12px 8px #0d16178c;
+}
+.shelf-cell:nth-child(4n+2):before{background:radial-gradient(ellipse at 50% 23%,#ffd48631,transparent 55%),linear-gradient(160deg,#2e2627,#152524 70%)}
+.shelf-cell:nth-child(4n+3):before{background:radial-gradient(ellipse at 50% 28%,#c59e693f,transparent 53%),linear-gradient(155deg,#302728,#172b2c 80%)}
+.book-cover{
+ width:92%;
+ height:352px;
+ border:5px solid #f8e7cf;border-left:11px solid #cda278;
+ border-radius:5px 13px 12px 5px;
+ box-shadow:
+  5px 5px 0 #f1e0c5,
+  10px 11px 0 #a98d71,
+  15px 20px 23px #070d0fd9;
+}
+.book-cover:focus-visible{
+ outline:4px solid #ffe4a8;
+ outline-offset:8px;
+}
+.book-cover .cover-head{
+ background:linear-gradient(123deg,#273e48,#223842 58%,#344b51);
+ border-bottom:4px solid #ebb679;
+}
+.book-cover .month{
+ font-size:clamp(23px,2.45vw,31px);
+}
+.book-cover:not(:disabled):hover{
+ box-shadow:6px 12px 0 #f1e0c5,11px 19px 0 #a98d71,17px 30px 33px #030809c9;
+}
+.book-cover.locked{opacity:.83;filter:none}
+.book-cover.locked .cover-illustration img{filter:saturate(.6)}
+.cover-illustration{
+ background:#a1bba8;
+}
+.cover-bottom{letter-spacing:.02em}
+.lock-label{
+ max-width:95%;
+ color:#59432e;
+ background:#fff0d4;
+ border:1px solid #d5ab77;
+ box-shadow:0 3px 0 #947150,0 7px 8px #0005;
+}
+.shelf-caption{
+ grid-column:1/-1;
+ padding-top:21px;
+ color:#fbeac9;
+ font-weight:550;
+ text-shadow:0 2px 5px #110c07;
+}
+.month-head{
+ border:5px solid #fff4d6;
+ box-shadow:0 5px 0 #b58b60,0 13px 22px #3c332a36;
+}
+.level-card{
+ background:#fffaf0;
+ border-color:#fffcf6;
+}
+.level-card:focus-visible{outline:3px solid #c89555;outline-offset:3px}
+.workbook{
+ background:linear-gradient(95deg,#f6e5c7 0,#fffaf0 20px,#fffdf9 33px,#fffdf9 97%,#f4e3c9 100%);
+ border:2px solid #f9f2df;
+ border-left:12px solid #a87a57;
+ box-shadow:6px 7px 0 #e7d4b8,13px 14px 0 #c8b095,0 28px 42px #362b2545;
+}
+.workbook .step-title{color:#3f4a3f}
+.paper{
+ background:linear-gradient(100deg,#efdfc3 0,#fff8e9 23px,#fffdf7 35px,#fffdf7 97%,#eee1c9 100%);
+}
+.mette-button{
+ box-shadow:0 8px 0 #9f7049,0 19px 32px #241e1b70;
+ border-color:#f8e2b9;
+}
+@media(min-width:1000px){
+ .hero-copy{max-width:570px}
+}
+@media(max-width:950px){
+ .hero{min-height:370px;background-position:68% center}
+ .hero-copy{padding:35px 7px 34px 34px}
+ .hero h1{font-size:clamp(35px,5vw,51px)}
+ .shelf{gap:37px 13px;padding:12px 17px 28px}
+ .shelf-cell{padding:17px 4px}
+ .book-cover{width:93%;height:309px}
+ .shelf-cell:after{left:-20px;right:-20px}
+}
+@media(max-width:710px){
+ .hero{
+  min-height:370px;
+  grid-template-columns:1fr;
+  background:
+   linear-gradient(180deg,rgba(8,39,43,.91) 0%,rgba(9,42,45,.87) 40%,rgba(8,39,39,.47) 75%,rgba(8,31,34,.21) 100%),
+   url("art/library-room.svg") 73% center/cover no-repeat,#143c3f;
+ }
+ .hero-copy{padding:32px 24px 34px;justify-content:center;min-height:360px;max-width:none}
+ .hero p{max-width:460px}
+ .hero-art{display:none}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 21px}
+ .shelf-cell{padding:18px 5px}
+ .book-cover{height:331px;width:94%}
+ .book-cover .month{font-size:27px}
+ .shelf-sign{font-size:23px;padding:12px 22px}
+ .shelf-cell:after{left:-22px;right:-22px}
+ .workbook{border-left-width:8px}
+}
+@media(max-width:430px){
+ .hero{min-height:395px;background-position:74% center}
+ .hero-copy{padding:22px 18px 26px;min-height:390px}
+ .hero h1{font-size:clamp(35px,10.5vw,44px)}
+ .hero p{font-size:14px;max-width:320px}
+ .hero .button.primary{font-size:13px;min-height:44px}
+ .shelf{
+  border-width:9px;border-bottom-width:16px;
+  gap:29px 12px;
+  padding:13px 10px 22px;
+ }
+ .shelf-sign{font-size:17px;padding:10px 8px;width:100%;margin-bottom:8px}
+ .shelf-sign span{margin-inline:2px}
+ .shelf-cell{padding:15px 3px 12px}
+ .shelf-cell:before{inset:-5px -5px 4px;border-width:6px;border-top-width:10px}
+ .shelf-cell:after{left:-12px;right:-12px;bottom:-13px;height:16px}
+ .book-cover{height:273px;width:95%;border-left-width:8px;border-width:4px}
+ .book-cover .month{font-size:21px}
+ .cover-subtitle{font-size:9px}
+ .shelf-caption{padding-top:18px}
+ .workbook{border-left-width:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:before{animation:none}
+}
