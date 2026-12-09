@@ -88,7 +88,27 @@ async function main(){
  assert.ok(heroArt.includes("library-room.webp"),"Forsiden skal være et magisk, illustreret bibliotek");
  assert.equal(await now.locator(".book-cover:not([disabled])").count(),1,"I december er kun december åben");
  assert.equal(await now.locator(".book-cover[disabled]").count(),6);
+ await now.locator('.book-cover[data-id="dec"]').click();
+ await now.locator('.level-card[data-level="1"]').click();
+ assert.equal(await now.locator(".book-opening-overlay").count(),0,"Reduceret bevægelse: ingen animation");
+ assert.ok(await now.locator("#prediction").isVisible(),"Eleven kan straks begynde");
  await nowCtx.close();
+ // Bevægelsesvariant: bogen åbner og forsvinder automatisk efter ca. ét sekund.
+ const motion=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"no-preference"});
+ const animated=await createPage(motion,"2026-12-09T14:00:00+01:00");
+ await animated.locator('.book-cover[data-id="dec"]').click();
+ await animated.locator('.level-card[data-level="1"]').click();
+ assert.ok(await animated.locator(".book-opening-overlay").isVisible(),"Bogåbningen skal vises ved klik");
+ assert.equal(await animated.locator(".book-opening-cover img").getAttribute("src"),"art/dec.svg","Samme månedsomslag vises i animationen");
+ await animated.locator(".book-opening-overlay").waitFor({state:"detached",timeout:5000});
+ assert.ok(await animated.locator("#prediction").isVisible(),"Første opgave vises automatisk efter åbningen");
+ await animated.locator('button.back[data-a="month"]').click();
+ await animated.locator('.level-card[data-level="2"]').click();
+ assert.ok(await animated.locator(".book-opening-overlay").isVisible(),"Begge trin får animation");
+ await animated.locator(".book-opening-skip").click();
+ assert.equal(await animated.locator(".book-opening-overlay").count(),0,"Spring-over skal lukke straks");
+ assert.ok(await animated.locator("#prediction").isFocused(),"Fokus flyttes til opgaven efter spring-over");
+ await motion.close();
  const ctx=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:"reduce"});
  const page=await createPage(ctx,"2027-07-07T12:00:00+02:00");
  const errors=[],bad=[];
