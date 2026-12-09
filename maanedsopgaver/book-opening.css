@@ -1,0 +1,100 @@
+/* Månedshæftet åbner som en bog – rent visuelt og uden ekstra elevvalg.
+   Animeringen starter kun på elevens eget klik, varer ca. ét sekund
+   og springes automatisk over ved reduced motion. */
+.book-opening-overlay{
+ position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:12px;
+ padding:20px;
+ background:
+ radial-gradient(ellipse at 50% 43%,#8c6e4a77,transparent 58%),
+ linear-gradient(135deg,#102d2fef,#273e35ef);
+ backdrop-filter:blur(4px);
+ color:#fff9e9;
+ animation:bookOpeningReveal 1080ms ease-out both;
+}
+.book-opening-scene{
+ width:290px;height:316px;perspective:1200px;
+ display:grid;place-items:center;
+ filter:drop-shadow(14px 18px 22px #071d20b0);
+ animation:bookOpeningLift 900ms ease-in-out both;
+}
+.book-opening-book{
+ width:224px;height:276px;position:relative;
+ transform-style:preserve-3d;
+ transform:rotate(-5deg) rotateY(-14deg);
+}
+.book-opening-pages{
+ position:absolute;inset:0;background:#fff9ec;
+ border:7px solid #f7e7c9;border-left:15px solid #cfb48c;
+ border-radius:5px 14px 14px 6px;
+ box-shadow:6px 6px 0 #e7dac0,12px 12px 0 #99856a;
+ overflow:hidden;
+}
+.book-opening-pages:before{
+ content:"✦";position:absolute;top:21px;left:29px;
+ color:#c89a6f;font-size:40px;
+}
+.book-opening-pages:after{
+ content:"";position:absolute;left:26px;right:24px;top:95px;bottom:18px;
+ background:repeating-linear-gradient(180deg,#cbb6a260 0 2px,transparent 2px 21px);
+ border-radius:4px;
+}
+.book-opening-cover{
+ position:absolute;inset:0;
+ background:linear-gradient(130deg,#203f47,#405b5b);
+ border:7px solid #fff1d2;border-left:15px solid #b9855c;
+ border-radius:5px 14px 14px 5px;
+ overflow:hidden;
+ box-shadow:5px 7px 7px #12232968;
+ transform-origin:left center;
+ transform-style:preserve-3d;
+ backface-visibility:visible;
+ animation:bookCoverTurn 900ms cubic-bezier(.36,.03,.22,1) both;
+}
+.book-opening-cover img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ backface-visibility:hidden;
+}
+.book-opening-cover:before{
+ content:"";position:absolute;inset:0;z-index:2;
+ box-shadow:inset 4px 0 8px #f4cba45e;
+ pointer-events:none;
+}
+.book-opening-label{
+ font-size:12px;font-weight:850;letter-spacing:.14em;
+ text-transform:uppercase;
+ color:#ffe3ae;
+ text-align:center;
+}
+.book-opening-skip{
+ min-height:44px;
+ border:1px solid #f8deb4a6;
+ background:#fff6e8;
+ color:#334b40;
+ border-radius:99px;
+ padding:9px 18px;
+ font-size:13px;font-weight:850;
+ box-shadow:0 4px 0 #b59263;
+ cursor:pointer;
+}
+.book-opening-skip:focus-visible{outline:3px solid #ffe6a1;outline-offset:4px}
+@keyframes bookCoverTurn{
+ 0%,13%{transform:rotateY(0deg)}
+ 84%,100%{transform:rotateY(-156deg)}
+}
+@keyframes bookOpeningReveal{
+ 0%,73%{opacity:1}
+ 100%{opacity:0}
+}
+@keyframes bookOpeningLift{
+ 0%{transform:translateY(25px) scale(.93)}
+ 35%{transform:translateY(0) scale(1)}
+ 100%{transform:translateY(-13px) scale(1.05)}
+}
+@media(max-width:430px){
+ .book-opening-scene{transform:scale(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+ .book-opening-overlay{display:none!important;animation:none!important}
+ .book-opening-cover,.book-opening-scene{animation:none!important}
+}
