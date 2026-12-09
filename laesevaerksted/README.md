@@ -10,7 +10,7 @@ Et selvstændigt, responsivt læsetræningsunivers for mellemtrinnet. Værkstede
 |---|---|---:|
 | 📖 Læs og opdag historien | Korte tekstbidder, centrale oplysninger, ordforståelse og genfortælling | 10 |
 | 🔎 Find sporene i teksten | Tekstbelæg, præcise svar, genlæsning og begrundelser | 10 |
-| 📚 Læs med rytme og overblik | Sammenhæng i afsnit, læseflyd, hovedpointer og sikker forståelse | 10 |
+| 📚 Læs med rytme og overblik | Sammenhæng i afsnit, flydende læsning, hovedpointer og sikker forståelse | 10 |
 | 🧭 Gå på opdagelse bag ordene | Fortolkning, kildekritik, perspektiver og argumentation | 10 |
 
 Alle elever kan åbne alle spor og alle missioner. Hver af de **40 forskellige originaltekster** indeholder tre trin: Find en oplysning, tænk videre, og find et konkret tekstbevis. Det giver samlet **120 interaktive forståelsesopgaver** med svarvariation, hint, forklaring og læseråd fra Mette.
