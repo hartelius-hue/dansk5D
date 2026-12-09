@@ -103,7 +103,8 @@ window.MAANEDSPAKKER.push({
           "Mindst to hele sætninger",
           "En slutning, der passer til historien"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Skyggen mellem reolerne",
@@ -196,10 +197,12 @@ window.MAANEDSPAKKER.push({
           "En handling, der viser følelser",
           "En spændende slutreplik"
         ]
-      }
+      },
+      "level": 2
     }
   ]
-},{
+},
+{
   "id": "jan",
   "year": 2027,
   "month": 1,
@@ -303,7 +306,8 @@ window.MAANEDSPAKKER.push({
           "Et præcist sted",
           "En afsluttende hilsen"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Vinteravisens store rygte",
@@ -396,7 +400,8 @@ window.MAANEDSPAKKER.push({
           "En kontrollerbar kilde",
           "Skelnen mellem rygte og fakta"
         ]
-      }
+      },
+      "level": 2
     }
   ]
 });
