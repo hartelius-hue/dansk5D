@@ -266,3 +266,16 @@
 .jul-5d-entry p{font-size:15px;line-height:1.6;color:#edf9ef;margin:0 0 14px}
 .jul-5d-entry small{display:block;font-size:11px;color:#ffeab3;margin-top:12px}
 @media(max-width:650px){.jul-5d-entry{min-height:420px;background-image:linear-gradient(180deg,rgba(13,36,49,.95) 0%,rgba(17,47,51,.92) 42%,rgba(17,47,51,.07) 95%),url("jul/assets/jule-hero.webp");background-position:center,66% center}.jul-5d-entry-copy{padding:25px 22px 220px}.jul-5d-entry h2{font-size:32px}.jul-5d-entry p{font-size:13px}.nav-jul{font-size:11px!important;padding:7px 9px!important}}
+
+/* Nyt, åbent læseværksted. Ingen elevtestresultater lægges i webkoden. */
+.nav-read{background:#e4f6ed!important;color:#163f46!important;border-color:#fff!important;font-size:12px!important;font-weight:900!important}
+.reading-5d-entry{position:relative;overflow:hidden;isolation:isolate;border:4px solid #fff;border-radius:26px;margin:21px 0 25px;min-height:278px;color:#fff;background:linear-gradient(90deg,rgba(16,45,65,.98) 0%,rgba(29,82,91,.93) 49%,rgba(21,67,81,.26) 100%),url("assets/topic-inferens.webp") 79% 44%/cover no-repeat;box-shadow:0 8px 0 #d9e3e5,0 24px 48px #132f3644}
+.reading-5d-entry:after{content:"";position:absolute;inset:auto -12% -150px 55%;height:265px;border:40px solid #ffffff15;border-radius:50%;pointer-events:none}
+.reading-5d-content{position:relative;z-index:2;max-width:660px;padding:31px 37px 38px}
+.reading-5d-content>span{display:block;color:#ffdd97;letter-spacing:.13em;font-weight:950;font-size:12px}
+.reading-5d-content h2{color:#fff;font-size:clamp(29px,3.8vw,46px);letter-spacing:-.06em;line-height:1.04;margin:12px 0}
+.reading-5d-content p{color:#edf7f7;font-size:15px;line-height:1.6;max-width:500px;margin:0 0 20px}
+.reading-5d-link{display:inline-flex;align-items:center;padding:11px 17px;border-radius:12px;background:#ffe0a2;color:#1a4551;font-weight:900;box-shadow:0 4px 0 #ab7c46;text-decoration:none}
+.reading-5d-link:hover{transform:translateY(-2px);box-shadow:0 6px 0 #ab7c46}
+.reading-5d-decoration{position:absolute;right:13%;bottom:16px;z-index:1;font-size:55px;filter:drop-shadow(0 10px 12px #112c3580);transform:rotate(-8deg)}
+@media(max-width:680px){.reading-5d-entry{background-image:linear-gradient(180deg,rgba(14,48,62,.98),rgba(22,67,79,.9) 54%,rgba(32,86,100,.15)),url("assets/topic-inferens.webp");background-position:center,61% center;min-height:420px}.reading-5d-content{padding:27px 22px 195px}.reading-5d-content h2{font-size:35px}.reading-5d-content p{font-size:13px}.reading-5d-decoration{bottom:13px;right:12px;font-size:40px}.nav-read{padding:7px 10px!important;font-size:11px!important}}
