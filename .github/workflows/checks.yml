@@ -19,6 +19,8 @@ jobs:
           node --check app.js
       - name: Kontroller opgaver, tre niveauer og lokale assets
         run: node qa/check.cjs
+      - name: Kontrollér 4 læsespor, 40 originale tekster og 120 spørgsmål
+        run: node laesevaerksted/qa.cjs
       - name: Test Mettes lærerunivers og alle 24 elevafleveringer
         run: |
           node qa/mette-laererunivers.cjs
@@ -29,6 +31,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright-core
           node qa/visual.cjs
+          node laesevaerksted/visual.cjs
           node qa/mette-kalender-visual.cjs
       - name: Test alle julemissioner og julespil i Chromium
         run: node qa/jul-visual.cjs
@@ -39,4 +42,5 @@ jobs:
           path: |
             qa/screenshots/*.png
             jul/screenshots/*.png
+            laesevaerksted/screenshots/*.png
           if-no-files-found: ignore
