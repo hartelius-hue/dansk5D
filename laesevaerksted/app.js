@@ -162,7 +162,7 @@ function nextSuggestion(record){
 function finish(){
  if(!run)return;stopReadingAloud();
  const evidence=run.answered.find(x=>x.kind==="evidence");
- const pass=run.first>=2 && evidence?.correct===true;
+ const pass=run.first>=2 && run.hit===3 && evidence?.correct===true;
  const record={lane:run.l.id,mission:run.index,firstCorrect:run.first,eventuallyCorrect:run.hit,evidenceCorrect:evidence?.correct||false,
   pass,readSeconds:run.readSeconds,wordCount:wordCount(run.m.paragraphs.join(" ")),date:new Date().toISOString(),
   missed:run.answered.filter(a=>!a.first).map(x=>x.kind)};
