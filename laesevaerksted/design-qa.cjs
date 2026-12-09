@@ -46,7 +46,7 @@ async function run(){
   assert.ok(await page.locator(".lane-heading-visual").isVisible(),"3D-bog på læsesporet");
   assert.equal(await page.locator(".mission-art .mini-book").count(),10,"3D-bogomslag til alle 10 læsemissioner");
   await page.locator(".mission-card").nth(0).click();
-  await page.locator('[data-action="begin"]').click();
+  assert.equal(await page.locator('[data-action="begin"]').count(),0,"Læsningen begynder med det samme");
   assert.equal(await page.locator(".reading-text p").count(),3);
   assert.ok(await page.locator(".reading-text").isVisible(),"Læsbare bogsider");
   if(width===390)assert.ok(await page.locator(".mette-dock").isHidden(),"Mette må ikke dække teksten på mobil; Mettes hjælpekort findes i opgaven");
@@ -58,6 +58,21 @@ async function run(){
   assert.ok(parseInt(reading.border,10)>=6,"Bogen skal have en tydelig ryg");
   assert.ok(reading.scroll<=reading.win+3,"Ingen vandret scroll på læsesiden: "+width+"px");
   await page.screenshot({path:path.join(screen,"bibliotek-laesning-"+width+".png"),fullPage:true});
+  assert.equal(await page.locator(".learning-goals").count(),0,"Ingen informationstung introduktion");
+  await page.locator('[data-action="helper"]').first().click();
+  assert.ok(await page.locator("#helper-dialog").isVisible(),"Hjælp er valgfri");
+  assert.match(await page.locator("#helper-content").innerText(),/Mettes råd/);
+  await page.locator(".four-strategy summary").click();
+  assert.match(await page.locator(".strategy-list").innerText(),/Forudsig/);
+  assert.match(await page.locator(".strategy-list").innerText(),/Opsummér/);
+  await page.locator("#close-helper").click();
+  await page.locator('[data-action="read-done"]').click();
+  assert.ok(await page.locator(".question-card").isVisible(),"Spørgsmålet vises straks");
+  assert.ok(await page.locator(".reread-details").isVisible(),"Teksten kan genåbnes efter behov");
+  assert.equal(await page.locator(".reread-details").getAttribute("open"),null,"Genlæsning er valgfri");
+  await page.locator(".reread-details summary").click();
+  assert.ok(await page.locator(".reread-details .reading-text").isVisible(),"Eleven kan se teksten igen");
+
   await ctx.close();
  }
  assert.deepEqual(errs,[],"Ingen JavaScript-fejl");
