@@ -42,6 +42,11 @@ for(const m of packs){
 }
 const js=get("maanedsopgaver/app.js"),html=get("maanedsopgaver/index.html"),css=get("maanedsopgaver/style.css")+get("maanedsopgaver/premium.css");
 assert.ok(js.includes("level:index+1"),"Trin må ikke kunne blive undefined selv med ældre cache");
+assert.ok(js.includes("openBookAnimation")&&js.includes("dismissBookOpening"),"Bogåbning og spring-over skal findes");
+assert.ok(js.includes('matchMedia("(prefers-reduced-motion: reduce)")'),"Bevægelsesindstillingen skal respekteres");
+assert.ok(html.includes('href="book-opening.css?v='),"Bogåbningens CSS skal indlæses");
+const openingCSS=get("maanedsopgaver/book-opening.css");
+assert.ok(openingCSS.includes("@media(prefers-reduced-motion:reduce)")&&openingCSS.includes(".book-opening-skip"),"Animationen skal kunne undlades eller springes over");
 assert.ok(js.includes("cover-illustration")&&js.includes("coverArt"),"Sæsonillustrationerne skal vises i bogreolen");
 for(const month of ["dec","jan","feb","mar","apr","may","jun"]){const art=get("maanedsopgaver/art/"+month+".svg");assert.ok(art.startsWith("<svg")&&art.includes("</svg>"),"Gyldigt omslag for "+month);}
 new vm.Script(js);
