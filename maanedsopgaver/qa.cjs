@@ -50,6 +50,11 @@ assert.ok(!/læseflyd/i.test(js+html+css),"Brug flydende læsning, aldrig læsef
 for(const name of names)assert.ok(html.includes('src="'+name+'?v='),"Versionsmærket indlæsning af "+name);
 assert.ok(html.includes('src="app.js?v=')&&html.includes('href="style.css?v='));
 assert.ok(html.includes('href="premium.css?v='),"Professionelt sæsonbogdesign skal være aktivt");
+assert.ok(html.includes('href="enchantment.css?v='),"Magisk biblioteksdesign skal være aktivt");
+const scene=get("maanedsopgaver/art/library-room.svg");
+assert.ok(scene.startsWith("<svg") && scene.includes("</svg>") && scene.includes("lanterns") && scene.includes("reading chair"),"Det originale hyggelige bibliotek skal indlæses");
+const magic=get("maanedsopgaver/enchantment.css");
+assert.ok(magic.includes('url("art/library-room.svg")')&&magic.includes(".shelf-sign"),"Biblioteksillustration og magisk bogreol skal have rigtigt tema");
 assert.ok(get("index.html").includes('href="maanedsopgaver/"'),"Månedsbibliotek i navigationen");
 assert.ok(get("app.js").includes("monthly-5d-entry"),"Månedsbibliotek på danskforsiden");
 assert.ok(css.includes("@media(max-width:430px)")&&css.includes("@media(prefers-reduced-motion:reduce)"),"Mobil og reduceret animation");
