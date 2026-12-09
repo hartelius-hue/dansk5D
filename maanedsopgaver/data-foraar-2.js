@@ -103,7 +103,8 @@ window.MAANEDSPAKKER.push({
           "To grunde",
           "En venlig afslutning"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "To sider af samme skolehave",
@@ -197,10 +198,12 @@ window.MAANEDSPAKKER.push({
           "Et modargument",
           "En afsluttende løsning"
         ]
-      }
+      },
+      "level": 2
     }
   ]
-},{
+},
+{
   "id": "may",
   "year": 2027,
   "month": 5,
@@ -304,7 +307,8 @@ window.MAANEDSPAKKER.push({
           "En konkret indsats",
           "Et forslag til en troværdig kilde"
         ]
-      }
+      },
+      "level": 1
     },
     {
       "title": "Portrættet med de manglende kilder",
@@ -398,7 +402,8 @@ window.MAANEDSPAKKER.push({
           "Min. to kildehenvisninger",
           "En begrundet vurdering"
         ]
-      }
+      },
+      "level": 2
     }
   ]
 });
