@@ -12,7 +12,7 @@ const open=m=>m.year<today.year||(m.year===today.year&&m.month<=today.month);
 const stages=["Forudsig","Læs","Spørg","Opklar","Find oplysninger","Læs mellem linjerne","Opsummér","Læs igen","Grammatik","Stavning","Rækkefølge","Begreber","Skriv","Færdig"];
 const rand=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
-let m=null,t=null,s=0,run=null,toastTimer=null;
+let m=null,t=null,s=0,run=null,toastTimer=null,openingOverlay=null;
 function store(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){toast("Fremskridt kunne ikke gemmes på enheden.")}}
 function record(){return saved[m.id+"-"+t.level]||{}}
 function save(done=false){if(!m||!t)return;const old=record();saved[m.id+"-"+t.level]={step:Math.max(Number(old.step)||0,s),done:old.done===true||done,updated:new Date().toISOString()};store()}
@@ -23,7 +23,42 @@ function bookColors(book){return`--cover:${book.colors[0]};--cover-dark:${book.c
 function coverArt(book){return "art/"+book.id+".svg";}
 function month(id){return packs.find(x=>x.id===id)}
 function dateLabel(book){return`1. ${book.name.toLowerCase()} ${book.year}`}
-function resetRun(){stopSound();m=null;t=null;s=0;run=null}
+function dismissBookOpening(focusTask=true){
+ if(!openingOverlay)return;
+ openingOverlay.remove();
+ openingOverlay=null;
+ if(focusTask&&m&&s===0){
+  const firstTask=main.querySelector("#prediction");
+  firstTask?.focus({preventScroll:true});
+ }
+}
+function openBookAnimation(book,tier){
+ dismissBookOpening(false);
+ // Keep the task available immediately. Animation is optional, never a gate.
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const overlay=document.createElement("div");
+ overlay.className="book-opening-overlay";
+ overlay.setAttribute("role","group");
+ overlay.setAttribute("aria-label",`Åbner ${book.name}, Trin ${tier.level}`);
+ overlay.innerHTML=`<div class="book-opening-scene" aria-hidden="true">
+ <div class="book-opening-book">
+ <div class="book-opening-pages"></div>
+ <div class="book-opening-cover"><img src="${coverArt(book)}" alt=""></div>
+ </div></div>
+ <span class="book-opening-label">Åbner ${esc(book.name)} · Trin ${tier.level}</span>
+ <button type="button" class="book-opening-skip">Spring animationen over</button>`;
+ document.body.appendChild(overlay);
+ openingOverlay=overlay;
+ const skip=overlay.querySelector(".book-opening-skip");
+ skip.addEventListener("click",()=>dismissBookOpening(true));
+ overlay.addEventListener("animationend",e=>{
+  if(e.target===overlay&&openingOverlay===overlay)dismissBookOpening(true);
+ });
+ // An unexpected zero-duration animation must never leave the screen blocked.
+ // Animationend handles the normal case; reduced-motion users skip entirely.
+ skip.focus({preventScroll:true});
+}
+function resetRun(){dismissBookOpening(false);stopSound();m=null;t=null;s=0;run=null}
 function home(){
  resetRun();const opened=packs.filter(open).length,done=packs.reduce((n,x)=>n+x.tiers.filter(y=>saved[x.id+"-"+y.level]?.done).length,0);
  main.innerHTML=`<section class="hero"><div class="hero-copy"><span class="kicker">✦ En måned · en ny bog</span><h1>Din reol med <em>fortællinger.</em></h1><p>Syv måneder med små mysterier, historier og danskmissioner. Vælg Trin 1 eller Trin 2, og gå på opdagelse i din egen læsebog.</p><button class="button primary" data-a="latest">📚 Find denne måneds bog →</button></div><div class="hero-art" aria-hidden="true"><div class="hero-books"><div class="hero-book hero-back-two"><img src="art/mar.svg" alt=""></div><div class="hero-book hero-back-one"><img src="art/jan.svg" alt=""></div><div class="hero-book hero-front"><div class="hero-book-heading">MÅNEDSBØGER · 5.D</div><img src="art/dec.svg" alt=""><div class="hero-book-foot">Læs · opdag · skriv</div></div></div></div></section>
@@ -40,7 +75,7 @@ function monthView(id){
  <div class="level-grid">${x.tiers.map(y=>{const progress=saved[x.id+"-"+y.level]||{};return`<button class="level-card" data-a="start" data-id="${x.id}" data-level="${y.level}"><span class="level-card-top"><span class="level-illustration" aria-hidden="true"><img src="${coverArt(x)}" alt=""></span><span class="level-number">0${y.level}</span></span><span class="level-mark">TRIN ${y.level} · ${y.level===1?"Begynd her":"En ekstra udfordring"}</span><b>${esc(y.title)}</b><p>${y.level===1?"En kortere fortælling og overskuelige spor.":"En mere krævende tekst med flere sammenhænge."}</p><span class="level-next">${progress.done?"✓ Gennemført – prøv igen":progress.step?"Begynd eller øv igen":"Åbn månedshæftet"} →</span></button>`}).join("")}</div>`;
  top();
 }
-function start(id,level){const x=month(id),y=x?.tiers.find(t=>t.level===Number(level));if(!x||!y||!open(x))return home();stopSound();m=x;t=y;s=0;run={prediction:"",question:"",summary:"",writing:"",readStart:0,repeatStart:0,seconds:null,repeatSeconds:null,usedAloud:false,choice:null,spellTries:0,order:[],pairLeft:null,pairMatched:[],answers:{}};render();}
+function start(id,level){const x=month(id),y=x?.tiers.find(t=>t.level===Number(level));if(!x||!y||!open(x))return home();dismissBookOpening(false);stopSound();m=x;t=y;s=0;run={prediction:"",question:"",summary:"",writing:"",readStart:0,repeatStart:0,seconds:null,repeatSeconds:null,usedAloud:false,choice:null,spellTries:0,order:[],pairLeft:null,pairMatched:[],answers:{}};render();openBookAnimation(x,y);}
 function paper(){return`<article class="paper" aria-label="Månedens tekst">${t.story.map((x,i)=>`<p><span class="micro">${i+1}. </span>${esc(x)}</p>`).join("")}</article>`}
 function head(){return`<button class="back" data-a="month" data-id="${m.id}">← ${m.name} · vælg trin</button><section class="workbook"><div class="micro">${m.scene} ${m.name} ${m.year} · Trin ${t.level} · ${stages[s]}</div><h1>${esc(t.title)}</h1><div class="progress-line" role="progressbar" aria-valuenow="${s}" aria-valuemin="0" aria-valuemax="13" aria-label="Gennemførte trin"><span style="width:${Math.round(s/13*100)}%"></span></div>`}
 function extra(){return`<details class="extra"><summary>❔ Brug for hjælp?</summary><p>Mette har et kort læseråd klar, hvis du har brug for det.</p><button class="button secondary" data-a="help">Få Mettes råd</button></details>`}
@@ -150,6 +185,6 @@ document.getElementById("mette-btn").addEventListener("click",help);
 document.getElementById("help-close").addEventListener("click",()=>document.getElementById("help-dialog").close());
 document.getElementById("teacher-close").addEventListener("click",()=>document.getElementById("teacher-dialog").close());
 document.getElementById("reset-btn").addEventListener("click",()=>{if(!confirm("Nulstil kun Månedsbibliotekets fremskridt?"))return;saved={};store();document.getElementById("teacher-dialog").close();home();toast("Fremskridtene er nulstillet.");});
-window.addEventListener("pagehide",stopSound);
+window.addEventListener("pagehide",()=>{dismissBookOpening(false);stopSound()});
 if(packs.length!==7||packs.some(x=>x.tiers.length!==2)){main.innerHTML="<p>En månedsbog mangler. Kontakt læreren.</p>";return}home();
 })();
