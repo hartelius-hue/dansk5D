@@ -32,6 +32,7 @@ jobs:
           npm install --no-save --ignore-scripts playwright-core
           node qa/visual.cjs
           node laesevaerksted/visual.cjs
+          node laesevaerksted/design-qa.cjs
           node qa/mette-kalender-visual.cjs
       - name: Test alle julemissioner og julespil i Chromium
         run: node qa/jul-visual.cjs
