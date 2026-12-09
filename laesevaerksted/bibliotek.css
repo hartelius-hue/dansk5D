@@ -469,7 +469,7 @@ dialog::backdrop{background:#201433ac}
  .navbutton{font-size:11px}
  .intro-hero{display:flex;flex-direction:column-reverse;min-height:0}
  .intro-art{min-height:207px;height:207px;overflow:hidden;perspective:800px}
- .reading-world{width:340px;height:315px;transform:scale(.62);transform-origin:center 25%}
+ .reading-world{width:340px;height:315px;transform:translateY(-28px) scale(.66);transform-origin:center center;animation:libraryFloatMobile 6s ease-in-out infinite}
  .intro-copy{padding:18px 23px 30px}
  .intro-copy h1{font-size:42px}
  .intro-copy p{font-size:14px;line-height:1.65}
@@ -495,3 +495,7 @@ dialog::backdrop{background:#201433ac}
 @media(prefers-reduced-motion:reduce){
  .reading-world,.reading-world .orbit,.lane-book{animation:none!important;transition:none!important}
 }
+
+/* Bevar bogens skalering i mobilanimationen. */
+@keyframes libraryFloatMobile{0%,100%{transform:translateY(-28px) scale(.66) rotate(-1deg)}50%{transform:translateY(-37px) scale(.66) rotate(1deg)}}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.reading-world{animation:none!important;transform:translateY(-28px) scale(.66)}}
