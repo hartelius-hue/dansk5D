@@ -5,7 +5,7 @@ window.LAESE_PACKS.push({
   "sub": "Skab sammenhæng mellem afsnit, fang hovedpointen og prøv gentagen læsning, uden at forståelsen bliver væk.",
   "goal": "Jeg kan fastholde indholdet og læse mere sammenhængende i et tempo, der passer til teksten.",
   "guide": "Læs teksten to gange, hvis du har brug for det. Prøv at fortælle hovedpointen efter hvert afsnit. Tiden er et redskab, ikke en konkurrence.",
-  "strategy": "Overblik · læseflyd",
+  "strategy": "Overblik · flydende læsning",
   "art": "../assets/topic-fag.webp",
   "color": "#328A6F",
   "dark": "#15594B",
