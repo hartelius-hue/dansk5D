@@ -1,0 +1,121 @@
+/* Roligt elevflow. Kun næste handling skal træde frem, ikke lange forklaringer.
+   Designet bygger videre på bibliotekets lilla 3D-identitet. */
+.section-head{margin:23px 0 15px}
+.section-head p{max-width:560px}
+.lane-body p{min-height:0}
+.lane-body{padding-bottom:18px}
+.lane-foot{margin-top:11px}
+.lane-heading{min-height:184px;grid-template-columns:1fr 170px}
+.lane-heading-copy{padding:21px 0 19px 28px}
+.lane-heading h1{font-size:clamp(28px,3.8vw,40px);margin:7px 0}
+.lane-heading p{margin:0;max-width:620px;font-size:15px;line-height:1.55}
+.lane-heading-visual{min-height:177px}
+.lane-heading-visual:before{transform:rotate(-10deg) rotateY(-10deg) scale(.74)}
+.lane-heading-visual span{font-size:55px}
+.lane-heading-visual:after{font-size:22px;right:25px;top:15px}
+.mission-grid{row-gap:14px}
+.quiet-help{
+ background:#f6effb;color:#67469c;border:1px solid #e7d9f0;
+ box-shadow:none;font-size:13px;font-weight:800;padding:8px 13px;
+ min-height:38px;border-radius:12px
+}
+.quiet-help:hover{transform:none;box-shadow:none;background:#eadcf8}
+.reading-panel{max-width:960px;margin:17px auto 0;padding:24px 29px}
+.reading-panel>h1{margin:7px 0 14px}
+.task-direction{
+ margin:0 0 21px;color:#56456b;font-size:16px;line-height:1.6;
+ border-left:4px solid #b78cda;padding:6px 12px;
+ background:#f9f2fe;border-radius:0 9px 9px 0
+}
+.reading-panel .reading-text{
+ margin:8px 14px 21px 0;
+ padding-top:29px;padding-bottom:29px
+}
+.reading-panel .reading-text p{line-height:1.9}
+.reading-actions{margin-top:14px;gap:12px}
+.reading-actions .button.primary{min-width:215px}
+.compact-lesson-head{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+.compact-lesson-head .label{letter-spacing:.04em}
+.reading-panel .reading-progressbar{margin:12px 0 16px}
+.reading-panel .question-card{margin:0;padding:22px 24px}
+.reading-panel .question-card h2{margin:8px 0 18px;font-size:clamp(20px,3vw,26px)}
+.reading-panel .answers{gap:10px}
+.reading-panel .answer{min-height:56px;padding:13px 15px}
+.reread-details,.extra-notes,.four-strategy{
+ border:1px solid #e4d7ed;background:#faf6fe;border-radius:15px;
+ margin-top:17px;padding:0 16px
+}
+.reread-details summary,.extra-notes summary,.four-strategy summary{
+ cursor:pointer;display:flex;align-items:center;gap:6px;
+ color:#5f3c8b;font-size:14px;font-weight:800;
+ padding:13px 1px;list-style:none;min-height:44px
+}
+.reread-details summary::-webkit-details-marker,
+.extra-notes summary::-webkit-details-marker,
+.four-strategy summary::-webkit-details-marker{display:none}
+.reread-details summary:after,.extra-notes summary:after,.four-strategy summary:after{
+ content:"＋";margin-left:auto;font-size:19px;line-height:1
+}
+.reread-details[open] summary:after,.extra-notes[open] summary:after,.four-strategy[open] summary:after{content:"−"}
+.reread-details .reading-text{
+ margin:8px 6px 28px 0;
+ padding:19px 21px 19px 35px;
+ background:linear-gradient(100deg,#eee0c8 0,#fff9e9 23px,#fffdf5 34px,#fffdf5 96%,#f1e5ce 100%);
+}
+.reread-details .reading-text p{font-size:17px;line-height:1.78}
+.reread-instruction{font-size:13px;color:#635779;margin:0 0 10px}
+body:has(.reading-panel) .mette-dock{display:none}
+.result-hero{padding:22px 23px;display:grid;grid-template-columns:53px 1fr;column-gap:13px;align-items:center}
+.result-hero .result-icon{font-size:36px;grid-row:span 2}
+.result-hero h2{margin:0;font-size:clamp(21px,3vw,28px)}
+.result-hero p{margin:4px 0 0;grid-column:2;font-size:14px}
+.reading-panel .result-next{margin-top:14px}
+.reading-panel .result-next .suggest{padding:15px 19px;background:#fffafb}
+.reading-panel .result-next .suggest p{margin:5px 0 0;font-size:14px;line-height:1.6}
+.reading-panel .hero-actions{margin-top:20px}
+.extra-notes{margin-top:25px}
+.extra-notes p{font-size:14px;color:#5c506e}
+.extra-notes .button{margin:9px 0 20px}
+.helper-quick{
+ border-radius:14px;background:#f4eaff;border:1px solid #e1cff1;
+ padding:17px 19px;margin-bottom:12px
+}
+.helper-quick strong{color:#51317d;font-size:17px}
+.helper-quick p{font-size:16px;line-height:1.65;margin:8px 0 0}
+.four-strategy{background:#fffaf7}
+.strategy-list{list-style:none;display:grid;gap:12px;margin:5px 0 19px;padding:0}
+.strategy-list li{display:grid;grid-template-columns:110px 1fr;gap:10px;border-top:1px solid #eadfea;padding-top:10px;font-size:14px}
+.strategy-list b{color:#69449a}
+.strategy-list span{color:#635876}
+@media(max-width:850px){
+ .lane-heading{grid-template-columns:1fr 150px}
+ .lane-heading-copy{padding:20px 0 20px 24px}
+ .lane-heading-visual{min-height:164px}
+ .reading-panel{padding:20px 20px}
+}
+@media(max-width:640px){
+ .lane-heading{grid-template-columns:1fr}
+ .lane-heading-copy{padding:18px 22px 8px}
+ .lane-heading h1{font-size:29px}
+ .lane-heading-visual{min-height:70px;overflow:hidden}
+ .lane-heading-visual:before{transform:translateY(-42px) rotate(-10deg) scale(.52)}
+ .lane-heading-visual span{font-size:29px;transform:translateY(-18px) rotate(-10deg)}
+ .lane-heading-visual:after{font-size:17px;top:7px}
+ .section-head{margin:19px 0 12px}
+ .reading-panel{padding:14px 13px}
+ .reading-panel>h1{font-size:31px}
+ .reading-panel .question-card{padding:16px 14px}
+ .reading-panel .answer{padding:12px 11px}
+ .reading-panel .reading-text{margin-right:5px}
+ .reading-panel .reading-text p{font-size:17px}
+ .reading-actions{display:grid;grid-template-columns:1fr 1fr}
+ .reading-actions .button.primary{grid-column:1 / -1;min-width:0}
+ .reading-actions .button{min-width:0;font-size:13px;padding:10px 8px}
+ .compact-lesson-head{align-items:flex-start}
+ .compact-lesson-head .label{max-width:72%;font-size:11px}
+ .strategy-list li{grid-template-columns:1fr;gap:3px}
+ .result-hero{grid-template-columns:38px 1fr;padding:16px 14px;column-gap:10px}
+ .result-hero .result-icon{font-size:28px}
+ .reading-panel .hero-actions{display:grid;grid-template-columns:1fr}
+ .reading-panel .hero-actions .button{width:100%}
+}
