@@ -37,7 +37,7 @@ function lanePage(id){
  stopReadingAloud();const l=lane(id);if(!l)return home();L=l;missionIndex=null;run=null;
  main.innerHTML=`<button class="crumb" data-action="home">← Til alle læsespor</button>
  <section class="lane-heading" style="${laneStyle(l)}"><div class="lane-heading-copy"><span class="eyebrow">✦ Din læseverden</span><h1>${h(l.title)}</h1><p>${h(briefLane(l))}</p></div><div class="lane-heading-visual" aria-hidden="true"><span>${l.icon}</span></div></section>
- <div class="section-head"><div><h2>10 steder at gå på opdagelse</h2><p>Vælg en historie. Du kan altid læse den igen.</p></div><span class="tag">${completed(l.id)}/10 gennemført</span></div>
+ <div class="section-head"><div><h2>10 steder at gå på opdagelse</h2><p>Vælg en historie. Du kan altid læse den igen.</p></div><button class="button quiet-help" data-action="helper">? Hjælp mig</button></div>
  <div class="mission-grid">${l.missions.map((m,i)=>{
  const b=bestRecord(l.id,i),done=!!b?.pass;
  return `<button class="mission-card" type="button" data-action="mission" data-id="${h(l.id)}" data-n="${i}" style="${laneStyle(l)}">
@@ -188,15 +188,22 @@ function finish(){
   missed:run.answered.filter(a=>!a.first).map(x=>x.kind)};
  store.records.push(record);store.records=store.records.slice(-250);run.savedAt=store.records.length-1;save();
  const advice=skillAdvice(),suggest=nextSuggestion(record);
- const primary=pass?"Du har vist, at du kan læse og bruge teksten.":"Du har arbejdet med teksten og fundet nogle steder, hvor det er nyttigt at øve videre.";
- const nextButton=suggest.lane.id===run.l.id?`<button class="button primary" data-action="mission" data-id="${h(suggest.lane.id)}" data-n="${suggest.mission}">Prøv næste læsemission →</button>`:`<button class="button primary" data-action="lane" data-id="${h(suggest.lane.id)}">Udforsk nye tekster →</button>`;
- main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(run.l.id)}">← Til alle missionerne</button>
- <section class="panel"><div class="label">Din læseopsamling</div><div class="result-hero"><div class="result-icon">${pass?"🌟":"📖"}</div><h2>${pass?"Flot gennemført!":"Du er godt i gang!"}</h2><p>${h(primary)} Det vigtige er, at du kan forklare, hvordan du kommer frem til et svar.</p><p><strong>Du har trænet:</strong> ${h(run.l.goal)}</p><p><strong>Din læsepuls:</strong> ${record.estimatedWordsPerMinute?`Cirka ${record.estimatedWordsPerMinute} ord pr. minut på denne tekst. Det er kun et omtrentligt tal, ikke et testresultat.`:`Du tog dig tid til at læse. Det er forståelsen, der tæller.`}</p></div>
- <div class="result-next"><div class="suggest"><b>Det lykkedes især</b><p>${run.first===3?"Du fandt alle tre svar på første forsøg.":run.first===2?"Du fandt to svar på første forsøg og arbejdede videre med det tredje.":"Du fik arbejdet med teksten og brugt de forklaringer, du fik undervejs."}</p></div>
- <div class="suggest"><b>Dit næste læseskridt: ${h(advice.kind)}</b><p>${h(advice.advice)}</p></div>
- <div class="suggest"><b>Hvad vil du prøve nu?</b><p>${h(suggest.message)}</p></div></div>
- <div class="hero-actions">${nextButton}<button class="button deep" data-action="again">🔁 Læs teksten en gang til</button><button class="button" data-action="intro" data-id="${h(run.l.id)}" data-n="${run.index}">Øv spørgsmålene igen</button></div>
- <div class="reevaluate"><h2>Fortæl med dine egne ord</h2><p>Hvad var det vigtigste i teksten? Sig én eller to sætninger højt til dig selv eller en makker. Find derefter det afsnit, der hjælper dig med at forklare hvorfor.</p></div></section>`;
+ const nextButton=suggest.lane.id===run.l.id?`<button class="button primary" data-action="mission" data-id="${h(suggest.lane.id)}" data-n="${suggest.mission}">Læs næste tekst →</button>`:`<button class="button primary" data-action="lane" data-id="${h(suggest.lane.id)}">Prøv en ny læseverden →</button>`;
+ const success=run.first>=2?"Du fandt flere gode svar ved at bruge teksten.":"Du fik arbejdet med spørgsmålene og prøvet dine svar af.";
+ main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(run.l.id)}">← Alle tekster</button>
+ <section class="panel reading-panel">
+  <div class="result-hero"><div class="result-icon">${pass?"🌟":"📖"}</div><h2>${pass?"Du klarede læsemissionen!":"Godt arbejdet med teksten!"}</h2><p>${h(success)}</p></div>
+  <div class="result-next">
+   <div class="suggest"><b>Dit næste læseskridt</b><p>${h(advice.advice)}</p></div>
+  </div>
+  <div class="hero-actions">${nextButton}<button class="button soft" data-action="intro" data-id="${h(run.l.id)}" data-n="${run.index}">Læs samme tekst igen</button></div>
+  <details class="extra-notes"><summary>Se læsetid og flere oplysninger</summary>
+   <p><b>Du har trænet:</b> ${h(run.l.goal)}</p>
+   <p><b>Læsepuls:</b> ${record.estimatedWordsPerMinute?`Cirka ${record.estimatedWordsPerMinute} ord pr. minut. Det er kun et omtrentligt mål på denne tekst.`:"Tag dig god tid. Forståelsen er vigtigst."}</p>
+   <p><b>Fortæl med egne ord:</b> Hvad handlede teksten om? Hvilket afsnit hjælper dig med at forklare det?</p>
+   <button class="button soft" data-action="again">🔁 Prøv en ny gennemlæsning</button>
+  </details>
+ </section>`;
  scrollTop();
 }
 function repeatReading(){
@@ -229,9 +236,19 @@ function progressPage(){
  <div class="reading-notice">Din fremgang ligger kun på denne enhed. På fælles Chromebooks kan den blandes med andres øveforsøg. Den er ikke en testkarakter.</div></section>`;scrollTop();
 }
 function helper(){
- const text=L?.guide||"Læs først for at forstå, og kig i teksten, hvis du er i tvivl. Du må altid vælge en anden tekst.";
- document.getElementById("helper-content").innerHTML=`<div class="sidehelp" style="position:static"><img src="../assets/mette-portraet.webp" alt="Mette"><div><strong>Mit bedste læseråd</strong><p>${h(text)}</p></div></div>
- <h3>Tre ting, du kan spørge dig selv om</h3><ol><li>Hvad står der faktisk?</li><li>Hvad kan jeg slutte ud fra det?</li><li>Hvilket sted i teksten viser, at min forklaring passer?</li></ol><p>Gå gerne tilbage til det samme afsnit. Det er en strategi, ikke et nederlag.</p>`;
+ const tip=!run?"Vælg en bog, du har lyst til at åbne. Du kan altid læse igen.":
+  run.stage<0?"Se på overskriften. Hvad tror du, teksten handler om?":
+  run.stage===2?"Find det afsnit, der bedst viser, hvorfor dit svar passer.":
+  "Hvad spørges der om? Kig efter stedet i teksten, og læs det igen.";
+ document.getElementById("helper-content").innerHTML=`
+ <div class="helper-quick"><strong>Mettes råd</strong><p>${h(tip)}</p></div>
+ <details class="four-strategy"><summary>📚 De fantastiske fire – flere læsetricks</summary>
+ <ul class="strategy-list">
+  <li><b>🔮 Forudsig</b><span>Hvad tror du, teksten handler om? Brug overskriften som spor.</span></li>
+  <li><b>❔ Spørg</b><span>Hvad undrer du dig over? Hvad skal du finde ud af?</span></li>
+  <li><b>🔎 Opklar</b><span>Møder du noget svært, så læs sætningen igen, og se på ordene omkring.</span></li>
+  <li><b>🧩 Opsummér</b><span>Hvad er det vigtigste? Fortæl det med dine egne ord.</span></li>
+ </ul></details>`;
  document.getElementById("helper-dialog").showModal();
 }
 function readAloud(){
