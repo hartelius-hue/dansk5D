@@ -18,57 +18,59 @@ function scrollTop(){window.scrollTo({top:0,left:0,behavior:"instant"});main.foc
 function scrollToQuestion(){const q=main.querySelector(".question-card");if(q)q.scrollIntoView({block:"start",behavior:"instant"});}
 function toast(s){const p=document.getElementById("toast");p.textContent=s;p.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>p.hidden=true,3200);}
 const laneStyle=l=>`--lane:${l.color};--dark:${l.dark}`;
+const briefLane=l=>({opdag:"Læs en historie, og find det vigtigste.",spor:"Find svaret, og vis hvor det står.",flyd:"Læs sammenhængende, og fang hovedpointen.",dyb:"Undersøg hvad teksten også fortæller."}[l.id]||l.sub);
 const missionArt=(i,l)=>"../assets/"+["game-quiz.webp","game-memory.webp","game-write.webp","game-maze.webp","game-match.webp","game-speak.webp","game-platform.webp","game-wordle.webp","topic-fag.webp","topic-inferens.webp"][i%10];
 function home(){
  stopReadingAloud();L=null;missionIndex=null;run=null;
- main.innerHTML=`<section class="intro-hero"><div class="intro-copy"><span class="library-kicker">✦ LÆSEVÆRKSTEDET 5.D</span><h1>Åbn en bog.<em>Find en verden.</em></h1><p>Træd ind i et bibliotek fyldt med mysterier, fortællinger og nye opdagelser. Læs med nysgerrighed, find spor i teksten, og vælg selv, hvilken bog du åbner næste gang.</p><div class="hero-actions"><button class="button primary" data-action="lane" data-id="${D[0].id}">📖 Begynd min læserejse</button><button class="button" data-action="progress">✦ Min læserejse</button></div><div class="hero-footnotes"><span>40 unikke læsemissioner</span><span>Fire læseverdener</span><span>I dit eget tempo</span></div></div>
+ main.innerHTML=`<section class="intro-hero"><div class="intro-copy"><span class="library-kicker">✦ LÆSEVÆRKSTEDET 5.D</span><h1>Åbn en bog.<em>Find en verden.</em></h1><p>Træd ind i et bibliotek fyldt med mysterier, fortællinger og nye opdagelser. Læs en historie. Find sporene. Klar til næste bog?</p><div class="hero-actions"><button class="button primary" data-action="lane" data-id="${D[0].id}">📖 Begynd min læserejse</button><button class="button" data-action="progress">✦ Min læserejse</button></div></div>
  <div class="intro-art" aria-hidden="true"><div class="reading-world">
  <span class="orbit orbit-one">✦</span><span class="orbit orbit-two">✧</span><span class="orbit orbit-three">✦</span><span class="orbit orbit-four">✧</span>
  <div class="books-pedestal"></div><div class="volume volume-bottom"></div><div class="volume volume-top"></div>
  <div class="open-book"><span class="book-shadow"></span><span class="book-left"></span><span class="book-right"></span><span class="book-fold"></span><span class="bookmark"></span></div>
  </div></div></section>
- ${stats()}
- <div class="section-head"><div><span class="label">Dit helt eget magiske læsebibliotek</span><h2>Hvilken bog åbner du først?</h2><p>Du må gerne prøve alle fire. Du kan vælge den tekst, der passer til din nysgerrighed, og vende tilbage til den samme historie.</p></div><span class="tag">10 opgaver i hvert spor</span></div>
- <div class="lane-grid">${D.map(l=>`<button type="button" class="lane-card" data-action="lane" data-id="${h(l.id)}" style="${laneStyle(l)}"><div class="lane-art" aria-hidden="true"><div class="lane-book"><span class="lane-book-symbol">${l.icon}</span><span class="lane-book-caption">LÆSEMISSIONER</span></div></div><div class="lane-body"><h3>${h(l.title)}</h3><p>${h(l.sub)}</p><div class="lane-foot"><span>10 missioner · 3 læseudfordringer i hver</span><span>${completed(l.id)}/10 øvet ✓</span></div></div></button>`).join("")}</div>
- <div class="subtext"><span class="emoji">💡</span><p><strong>Mette siger:</strong> Det vigtigste er ikke at læse hurtigst. Du bliver stærkere, når du opdager, hvad teksten faktisk fortæller, og kan forklare, hvor du fandt dit svar.</p></div>`;
+ <div class="section-head"><div><span class="label">Dit helt eget magiske læsebibliotek</span><h2>Hvilken bog åbner du først?</h2><p>Vælg en bog, og begynd at læse.</p></div><span class="tag">10 opgaver i hvert spor</span></div>
+ <div class="lane-grid">${D.map(l=>`<button type="button" class="lane-card" data-action="lane" data-id="${h(l.id)}" style="${laneStyle(l)}"><div class="lane-art" aria-hidden="true"><div class="lane-book"><span class="lane-book-symbol">${l.icon}</span><span class="lane-book-caption">LÆSEMISSIONER</span></div></div><div class="lane-body"><h3>${h(l.title)}</h3><p>${h(briefLane(l))}</p><div class="lane-foot"><span>10 læsetekster</span><span>${completed(l.id)}/10 øvet ✓</span></div></div></button>`).join("")}</div>
+ `;
  scrollTop();
 }
 function lanePage(id){
  stopReadingAloud();const l=lane(id);if(!l)return home();L=l;missionIndex=null;run=null;
  main.innerHTML=`<button class="crumb" data-action="home">← Til alle læsespor</button>
- <section class="lane-heading" style="${laneStyle(l)}"><div class="lane-heading-copy"><span class="eyebrow">✦ Din læseverden</span><h1>${h(l.title)}</h1><p>${h(l.sub)}</p></div><div class="lane-heading-visual" aria-hidden="true"><span>${l.icon}</span></div></section>
- <div class="learning-goals"><b>Det øver du</b><p>${h(l.goal)}</p><b>Mettes læseråd</b><p>${h(l.guide)}</p></div>
- <div class="section-head"><div><h2>10 steder at gå på opdagelse</h2><p>Hver læsetur har tre udfordringer. Nogle handler om at finde noget i teksten, andre om at tænke videre og begrunde et svar.</p></div><span class="tag">${completed(l.id)}/10 gennemført</span></div>
+ <section class="lane-heading" style="${laneStyle(l)}"><div class="lane-heading-copy"><span class="eyebrow">✦ Din læseverden</span><h1>${h(l.title)}</h1><p>${h(briefLane(l))}</p></div><div class="lane-heading-visual" aria-hidden="true"><span>${l.icon}</span></div></section>
+ <div class="section-head"><div><h2>10 steder at gå på opdagelse</h2><p>Vælg en historie. Du kan altid læse den igen.</p></div><span class="tag">${completed(l.id)}/10 gennemført</span></div>
  <div class="mission-grid">${l.missions.map((m,i)=>{
  const b=bestRecord(l.id,i),done=!!b?.pass;
  return `<button class="mission-card" type="button" data-action="mission" data-id="${h(l.id)}" data-n="${i}" style="${laneStyle(l)}">
  <span class="mission-art" aria-hidden="true"><span class="mini-book"><span>${["📖","✦","🔎","📚","✎","🗝️","🌿","🧭","📜","💡"][i]}</span></span><span class="mission-number">${i+1}</span></span><span class="mission-content"><h3>${h(m.title)}</h3><p>${h(m.focus)}</p><span class="mission-meta"><span>${h(m.genre)}</span><span>3 læseudfordringer</span>${done?'<span class="completed">✓ Klaret</span>':""}</span></span></button>`}).join("")}</div>
- <div class="subtext"><span class="emoji">✨</span><p>Alle missioner er åbne. Hvis du har brug for mere ro, kan du læse den samme tekst flere gange eller bede Mette om et tip.</p></div>`;
+ `;
  scrollTop();
 }
 function missionIntro(lid,index){
- stopReadingAloud();const l=lane(lid),m=l?.missions[index];if(!m)return lanePage(lid);
+ stopReadingAloud();
+ const l=lane(lid),m=l?.missions[index];
+ if(!m)return lanePage(lid);
  L=l;missionIndex=index;run=null;
- const words=wordCount(m.paragraphs.join(" "));
- main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(l.id)}">← ${h(l.title)}</button>
- <section class="panel"><div class="label">Læsemission ${index+1} af 10 · ${h(m.genre)}</div><h1>${h(m.title)}</h1><p class="lead">${h(m.focus)}</p>
- <div class="learning-goals"><b>Det træner du</b><p>${h(l.goal)}</p><b>Derfor giver det mening</b><p>Du bliver bedre til at læse, når du både forstår ordene, opdager sammenhængen og kan finde et sted i teksten, der støtter dit svar.</p></div>
- <div class="stepper"><span class="step-dot current">Læs teksten</span><span class="step-dot">Find en oplysning</span><span class="step-dot">Tænk videre</span><span class="step-dot">Vis dit bevis</span></div>
- <p class="lead">Du skal læse ${words} ord fordelt på tre afsnit. Du vælger selv tempoet. Prøv eventuelt at fortælle kort, hvad hvert afsnit handler om.</p>
- <div class="reading-notice">⏱️ Læsetiden registreres først, når du åbner teksten, og stopper, når du trykker <strong>Jeg har læst teksten</strong>. Tiden giver ikke point.</div>
- <button class="button primary" data-action="begin">Åbn teksten og begynd at læse →</button></section>`;
- scrollTop();
+ // Eleven går direkte til teksten, uden ekstra intro-, mål- og rådsider.
+ begin();
 }
 function paragraphHTML(m,markable=false){return `<article class="reading-text" aria-label="Læs teksten">${m.paragraphs.map((p,i)=>`<p ${markable?`class="selectable ${run?.marked===i?"marked":""}" tabindex="0" role="button" aria-label="Afsnit ${i+1}. Klik for at markere dette afsnit." data-action="mark" data-n="${i}"`:""}><b class="note" aria-hidden="true">${i+1}. </b>${h(p)}</p>`).join("")}</article>`;}
 function readingPage(){
  if(!run)return home();
  const {l,m}=run;
- main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(l.id)}">← ${h(l.title)}</button>
- <section class="panel"><div class="label">${h(m.genre)} · Læsemission ${missionIndex+1}</div><h1>${h(m.title)}</h1><div class="stepper"><span class="step-dot current">Læs teksten</span><span class="step-dot">Find en oplysning</span><span class="step-dot">Tænk videre</span><span class="step-dot">Vis dit bevis</span></div>
- <div class="reading-shell"><div>${paragraphHTML(m)}<div class="reading-actions"><button class="button primary" data-action="read-done">Jeg har læst teksten →</button><button class="button soft" data-action="read-aloud">🔊 Få teksten læst højt</button></div><p class="reading-caption">Du kan standse op og genlæse, når et ord eller et afsnit er svært.</p></div>${sideTip()}</div></section>`;
+ main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(l.id)}">← Alle tekster</button>
+ <section class="panel reading-panel">
+ <div class="label">Læs · ${h(m.genre)} · ${missionIndex+1} af 10</div>
+ <h1>${h(m.title)}</h1>
+ <p class="task-direction">Læs teksten. Tryk på <b>Videre til spørgsmål</b>, når du er klar.</p>
+ ${paragraphHTML(m)}
+ <div class="reading-actions">
+ <button class="button primary" data-action="read-done">Videre til spørgsmål →</button>
+ <button class="button soft" data-action="read-aloud">🔊 Læs teksten højt</button>
+ <button class="button quiet-help" data-action="helper">? Hjælp mig</button>
+ </div>
+ </section>`;
  scrollTop();
 }
-function sideTip(){return `<aside class="sidehelp"><img src="../assets/mette-portraet.webp" alt="Mette, din danskhjælper"><div><strong>Mettes tip</strong><p>${h(L?.guide||"Læs langsomt nok til at forstå teksten. Tænk over ordene.")}</p><button class="button soft" data-action="helper">Få flere læseråd</button></div></aside>`;}
 function begin(){
  if(!L||missionIndex==null)return home();
  const m=L.missions[missionIndex];
@@ -92,18 +94,30 @@ function questionChoices(){const q=currentQuestion();if(run.choices.length!==3)r
 function renderQuestion(){
  if(!run)return;
  const l=run.l,m=run.m,q=questionChoices(),st=run.stage;
- const dots=["Find en oplysning","Tænk videre","Vis dit bevis"];
- const time=run.readSeconds && run.readSeconds>=15 ? `Du har læst teksten på cirka ${fmt(run.readSeconds)}. Læsetiden bruges kun som et personligt pejlemærke.`:"Du kan bruge al den tid på spørgsmålene, du har brug for.";
- main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(l.id)}">← ${h(l.title)}</button>
- <section class="panel"><div class="label">Mission ${missionIndex+1} · ${h(m.genre)}</div><h1>${h(m.title)}</h1><div class="stepper"><span class="step-dot done">✓ Læs</span>${dots.map((title,i)=>`<span class="step-dot ${i<st?"done":i===st?"current":""}">${i<st?"✓ ":""}${h(title)}</span>`).join("")}</div>
- <div class="reading-progressbar" aria-label="${st} af 3 spørgsmål afsluttet"><span style="width:${Math.round(st/3*100)}%"></span></div>
- <div class="reading-shell"><div><div class="reading-notice">📖 ${time}<br>Du må altid genlæse og markere et afsnit ved at trykke på det.</div>
- ${paragraphHTML(m,true)}
- <div class="question-card"><div class="label">Udfordring ${st+1} af 3 · ${h(dots[st])}</div><h2>${h(q.prompt)}</h2>
+ const titles=["Find svaret","Tænk videre","Find tekstbeviset"];
+ main.innerHTML=`<button class="crumb" data-action="lane" data-id="${h(l.id)}">← Alle tekster</button>
+ <section class="panel reading-panel">
+ <div class="compact-lesson-head">
+ <span class="label">${h(m.title)} · Spørgsmål ${st+1} af 3</span>
+ <button type="button" class="button quiet-help" data-action="helper">? Hjælp mig</button>
+ </div>
+ <div class="reading-progressbar" role="progressbar" aria-label="Spørgsmål gennemført" aria-valuenow="${st}" aria-valuemin="0" aria-valuemax="3">
+ <span style="width:${Math.round(st/3*100)}%"></span></div>
+ <div class="question-card">
+ <div class="label">${h(titles[st])}</div>
+ <h2>${h(q.prompt)}</h2>
  <div class="answers">${run.choices.map((c,i)=>`<button class="answer" data-action="answer" data-n="${i}" type="button" ${run.wrong.includes(i)?"disabled":""}><span class="answer-key">${"ABC"[i]}</span><span>${h(c.text)}</span></button>`).join("")}</div>
- <div class="feedback" id="feedback" hidden></div><div id="next-actions"></div></div></div>${sideTip()}</div></section>`;
+ <div class="feedback" id="feedback" hidden></div><div id="next-actions"></div>
+ </div>
+ <details class="reread-details">
+ <summary>📖 Se teksten igen</summary>
+ <p class="reread-instruction">Læs den del, som hjælper dig med at svare. Du kan trykke på et afsnit for at markere det.</p>
+ ${paragraphHTML(m,true)}
+ </details>
+ </section>`;
  if(run.marked!==null){
-  const marks=main.querySelectorAll(".reading-text .selectable");if(marks[run.marked])marks[run.marked].classList.add("marked");
+  const marks=main.querySelectorAll(".reading-text .selectable");
+  if(marks[run.marked])marks[run.marked].classList.add("marked");
  }
 }
 function markParagraph(n){
