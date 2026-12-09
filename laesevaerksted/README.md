@@ -65,3 +65,16 @@ node laesevaerksted/visual.cjs
 ```
 
 Der gennemføres desuden automatiske tests af hele Danskportalen i GitHub Actions ved opdateringer.
+
+## Direkte startlinks til lærerens differentiering
+
+Læreren kan give enkelte elever et diskret link til et valgt sted at begynde.
+Linket indeholder **ingen elevidentitet, testscore eller testkategori**.
+
+- [Læs og opdag historien](https://hartelius-hue.github.io/dansk5D/laesevaerksted/?spor=opdag)
+- [Find sporene i teksten](https://hartelius-hue.github.io/dansk5D/laesevaerksted/?spor=spor)
+- [Læs med rytme og overblik](https://hartelius-hue.github.io/dansk5D/laesevaerksted/?spor=flyd)
+- [Gå på opdagelse bag ordene](https://hartelius-hue.github.io/dansk5D/laesevaerksted/?spor=dyb)
+
+Alle elever kan stadig vælge alle læsespor, og portalen foretager ikke en
+automatisk placering ud fra et standardiseret prøveresultat.
