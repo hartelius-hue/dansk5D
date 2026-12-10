@@ -219,7 +219,7 @@ window.MAANEDSPAKKER.push({
       "title": "Brevet på kælken",
       "predict": "Hvem kan have skrevet et brev, der ligger under en kælk?",
       "story": [
-        "Sofie fandt et brev under en væltet kælk i skolegården. Kuverten var fugtig, men navnet kunne læses: »Til den, der finder min grønne hue.« På bagsiden stod der: »Søg ved den store bænk.«",
+        "Sofie fandt et brev under en væltet kælk i skolegården. Kuverten var fugtig, men teksten på forsiden kunne læses: »Til den, der finder min grønne hue.« På bagsiden stod der: »Søg ved den store bænk.«",
         "Ved bænken fandt Sofie et par vanter og endnu en besked. »Huen er ikke væk. Den hænger til tørre ved pedellens dør.« Sofie gik over til pedellen, som havde fundet huen efter frikvarteret. Han vidste ikke, hvem den tilhørte.",
         "Sofie afleverede begge sedler til læreren. Før sidste time kom Noah for at hente sin hue. Den var tør og varm. »Jeg tror, du har læst hele min redningsplan,« sagde han grinende."
       ],
