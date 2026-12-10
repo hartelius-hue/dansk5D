@@ -315,7 +315,7 @@ window.MAANEDSPAKKER.push({
       "predict": "Hvad tror du kan påvirke vandets temperatur i en å?",
       "story": [
         "Naturfagsholdet havde målt temperaturen i en å. Ved den gamle bro viste termometeret elleve grader, mens vandet hundrede meter længere nede viste tretten. Et fotografi af den første måling viste skygge fra broen. Det andet foto viste solskin, men eleverne havde også målt en halv time senere.",
-        "Mikkel skrev straks, at Solen måtte være den eneste forklaring. Sofia var usikker. Hun pegede på, at både tidspunkt og sted var ændret, og at de derfor ikke kunne vide, hvad der havde påvirket temperaturforskellen mest. De aftalte at måle begge steder på samme tidspunkt den næste dag og notere, om Solen skinnede.",
+        "Mikkel skrev straks, at solen måtte være den eneste forklaring. Sofia var usikker. Hun pegede på, at både tidspunkt og sted var ændret, og at de derfor ikke kunne vide, hvad der havde påvirket temperaturforskellen mest. De aftalte at måle begge steder på samme tidspunkt den næste dag og notere, om solen skinnede.",
         "Ved den nye måling var forskellen mindre, men ikke væk. Klassen konkluderede forsigtigt, at skygge og sollys kunne spille en rolle, men at deres få målinger ikke var nok til at fastslå hele årsagen. Læreren roste dem for at beskrive, hvad undersøgelsen viste, og hvad de stadig måtte finde ud af."
       ],
       "reading": [
