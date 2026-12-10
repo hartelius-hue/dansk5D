@@ -25,6 +25,8 @@ jobs:
         run: node maanedsopgaver/qa.cjs
       - name: Kontrollér 3 kapitelbøger, 15 kapitler og 30 forståelsesopgaver
         run: node maanedsopgaver/kapitelboeger/qa.cjs
+      - name: Kontrollér 5 værksteder, Nytårstalens 30 opgaver og Classroom-aflevering
+        run: node nytaarstalen/qa.cjs
       - name: Test Mettes lærerunivers og alle 24 elevafleveringer
         run: |
           node qa/mette-laererunivers.cjs
@@ -39,6 +41,7 @@ jobs:
           node laesevaerksted/design-qa.cjs
           node maanedsopgaver/visual.cjs
           node maanedsopgaver/kapitelboeger/visual.cjs
+          node nytaarstalen/visual.cjs
           node qa/mette-kalender-visual.cjs
       - name: Test alle julemissioner og julespil i Chromium
         run: node qa/jul-visual.cjs
@@ -52,4 +55,5 @@ jobs:
             laesevaerksted/screenshots/*.png
             maanedsopgaver/screenshots/*.png
             maanedsopgaver/kapitelboeger/screenshots/*.png
+            nytaarstalen/screenshots/*.png
           if-no-files-found: ignore
