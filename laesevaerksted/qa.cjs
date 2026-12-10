@@ -42,7 +42,7 @@ for(let lane=0;lane<4;lane++){
 const minmax=names.map(n=>{const group=words.filter(x=>x.lane===n).map(x=>x.words);return {lane:n,min:Math.min(...group),max:Math.max(...group),avg:Math.round(group.reduce((a,b)=>a+b)/group.length)}});
 const entry=read("laesevaerksted/index.html");
 for(const name of names)assert.ok(entry.includes('src="data-'+name+'.js"'),"Indlæser "+name);
-assert.ok(entry.includes('src="app.js"')&&entry.includes('href="style.css"'));
+assert.ok(/src="app\.js(?:\?v=[^"]+)?"|src="app\.js(?:\?v=[^"]+)?"/.test(entry)&&/href="style\.css(?:\?v=[^"]+)?"/.test(entry),"Læseværkstedets JavaScript og CSS indlæses (også med cacheversion)");
 assert.ok(entry.includes("../assets/mette-original-animeret.gif"),"Brug den originale Mette-GIF");
 assert.ok(entry.includes('href="ro.css"'),"Det rolige elevdesign skal indlæses");
 assert.ok(!/Elev 03|39,5 rigtige|47\/49|21 elever/.test(entry),"Private klasseoplysninger må ikke indgå på elevsiden");
