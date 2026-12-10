@@ -111,7 +111,7 @@ window.MAANEDSPAKKER.push({
       "predict": "Hvilke to forskellige interesser kan man have, hvis man vil bygge noget i en skolehave?",
       "story": [
         "Kommunens nyhedsbrev skrev, at skolen ville få et nyt udeområde med en bred sti gennem haven. Projektlederen fremhævede, at stien ville gøre det lettere at færdes med kørestol, og at flere elever kunne bruge området. Artiklen viste en tegning af planen, men fortalte ikke, hvordan stien ville påvirke de plantekasser, der allerede stod der.",
-        "På klassens hjemmeside skrev havegruppen et indlæg. De var glade for ideen om bedre adgang, men var bekymrede for de planter og insekter, som kunne blive påvirket af byggeriet. Gruppen foreslog at flytte stien lidt og plante ekstra blomster. Deres indlæg byggede på elevernes egne observationer, men de havde ikke undersøgt alle muligheder.",
+        "På klassens hjemmeside skrev havegruppen et indlæg. De var glade for idéen om bedre adgang, men var bekymrede for de planter og insekter, som kunne blive påvirket af byggeriet. Gruppen foreslog at flytte stien lidt og plante ekstra blomster. Deres indlæg byggede på elevernes egne observationer, men de havde ikke undersøgt alle muligheder.",
         "5.D sammenlignede teksterne. Begge grupper ønskede et godt udeområde, men deres synspunkter var forskellige. Klassen lavede en oversigt med tre felter: Det er parterne enige om, det er de uenige om, og det skal undersøges nærmere. Først derefter ville de komme med et fælles forslag til en løsning."
       ],
       "reading": [
