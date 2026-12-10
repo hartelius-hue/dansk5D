@@ -1,0 +1,39 @@
+
+.chapter-feature{
+ position:relative;display:grid;grid-template-columns:58% 42%;
+ align-items:center;min-height:247px;margin:39px 0 16px;
+ overflow:hidden;border-radius:26px;border:4px solid #fff4e3;
+ background:linear-gradient(110deg,#1c3433ed,#31453bc9),url("art/library-room.webp") center/cover no-repeat,#283f39;
+ box-shadow:0 9px 0 #d9c8b3,0 27px 46px #3a3b2b30;
+ color:#fff9ed;
+}
+.chapter-feature-copy{padding:27px 20px 30px 34px;position:relative;z-index:2}
+.chapter-feature-copy>span{font-size:11px;letter-spacing:.13em;color:#ffdc9b;font-weight:900}
+.chapter-feature h2{color:#fff7e6;font:700 clamp(27px,3.8vw,40px)/1.14 Georgia,serif;letter-spacing:-.043em;margin:10px 0}
+.chapter-feature p{color:#edf4e9;font-size:14px;max-width:535px;line-height:1.6;margin:11px 0 16px}
+.chapter-feature-link{
+ display:inline-flex;min-height:43px;align-items:center;text-decoration:none;
+ color:#344c40;font-weight:850;font-size:13px;
+ border-radius:12px;padding:10px 15px;
+ background:#f6d79d;box-shadow:0 4px 0 #b18b5d;
+}
+.chapter-feature-covers{height:210px;position:relative;perspective:650px;align-self:stretch}
+.chapter-feature-covers img{
+ position:absolute;display:block;top:17px;left:45%;
+ width:119px;height:176px;object-fit:cover;
+ border:5px solid #fff0cb;border-left:10px solid #cc986a;
+ border-radius:4px 9px 9px 4px;
+ box-shadow:6px 6px 0 #d9c4a4,11px 13px 15px #172a26a5;
+}
+.chapter-feature-covers img:nth-child(1){transform:translateX(-73px) rotate(-17deg)}
+.chapter-feature-covers img:nth-child(2){transform:translateX(56px) rotate(13deg)}
+.chapter-feature-covers img:nth-child(3){transform:translateX(-11px) translateY(-11px) rotate(-3deg);z-index:3}
+@media(max-width:680px){
+ .chapter-feature{grid-template-columns:1fr}
+ .chapter-feature-copy{padding:25px 20px 17px}
+ .chapter-feature-covers{min-height:172px;height:172px;overflow:hidden}
+ .chapter-feature-covers img{top:-29px;left:50%;width:108px;height:158px}
+ .chapter-feature-covers img:nth-child(1){transform:translateX(-89px) rotate(-17deg)}
+ .chapter-feature-covers img:nth-child(2){transform:translateX(37px) rotate(13deg)}
+ .chapter-feature-covers img:nth-child(3){transform:translateX(-28px) translateY(-9px) rotate(-3deg)}
+}
