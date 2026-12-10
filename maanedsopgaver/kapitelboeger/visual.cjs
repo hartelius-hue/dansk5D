@@ -67,7 +67,7 @@ async function run(){
    completed++;
    if(i<4)await page.locator('[data-action="chapter"][data-n="'+(i+1)+'"]').click();
   }
-  await page.locator('[data-action="book"]').click();
+  await page.locator('.end-panel [data-action="book"]').click();
   assert.equal(await page.locator(".chapter-tile:not([disabled])").count(),5,"Gennemførte kapitler skal kunne genlæses");
   await page.locator(".back").click();
  }
