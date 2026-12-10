@@ -35,6 +35,16 @@ assert.ok(src.includes('esc(draft[f.id])'),"Elevens skrevne tekst skal escape HT
 assert.ok(src.includes("wordCount(speech())")&&src.includes("complete(\"present\")"));
 assert.ok(!src.includes("localStorage.setItem(KEY,JSON.stringify(draft)"),"Manuskript må ikke gemmes i localStorage");
 assert.ok(html.includes('src="data.js?v=')&&html.includes('src="app.js?v=')&&html.includes('href="style.css?v='));
+assert.ok(html.includes('src="screen-presentation.js?v=')&&html.includes('href="screen-presentation.css?v='),"Præsentationsvisning indlæses før app.js");
+const presenter=read("nytaarstalen/screen-presentation.js"),presentationCSS=read("nytaarstalen/screen-presentation.css");
+new vm.Script(presenter);
+assert.ok(src.includes("showScreenPresentation")&&src.includes('data-action="screen-present"'),"Skærmoptagelsesknap og manuskriptvisning findes");
+assert.ok(src.includes("classroom.google.com")&&src.includes("Downloads")&&src.includes("Mikrofon"),"Elevvejledning til aflevering på Chromebook er tydelig");
+assert.ok(presenter.includes("textContent=slide.text")&&presenter.includes("aria-modal")&&presenter.includes('e.key==="Escape"'),"Elevens tekst indlæses sikkert, visning har genvej til afslutning");
+assert.ok(presenter.includes('main.inert=true')&&presenter.includes("previousFocus"),"Præsentation sikrer relevant tastaturfokus");
+assert.ok(presentationCSS.includes("@media(max-width:700px)")&&css.includes(".screen-steps"),"Præsentation og elevvejledning virker også på mobil");
+assert.ok(html.includes("Vælg mikrofon")&&html.includes("Classroom-aflevering")===false || html.includes("Videoen gemmes typisk"),"Voksne informeres om manuel aflevering");
+
 assert.ok(fs.existsSync(path.resolve(root,"nytaarstalen/stage.svg")));
 assert.ok(css.includes("@media(max-width:480px)")&&css.includes("@media(prefers-reduced-motion:reduce)"));
 assert.ok(read("index.html").includes('href="nytaarstalen/"'));
