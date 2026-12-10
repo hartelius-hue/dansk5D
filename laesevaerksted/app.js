@@ -30,6 +30,11 @@ function home(){
  </div></div></section>
  <div class="section-head"><div><span class="label">Dit helt eget magiske læsebibliotek</span><h2>Hvilken bog åbner du først?</h2><p>Vælg en bog, og begynd at læse.</p></div><span class="tag">10 opgaver i hvert spor</span></div>
  <div class="lane-grid">${D.map(l=>`<button type="button" class="lane-card" data-action="lane" data-id="${h(l.id)}" style="${laneStyle(l)}"><div class="lane-art" aria-hidden="true"><div class="lane-book"><span class="lane-book-symbol">${l.icon}</span><span class="lane-book-caption">LÆSEMISSIONER</span></div></div><div class="lane-body"><h3>${h(l.title)}</h3><p>${h(briefLane(l))}</p><div class="lane-foot"><span>10 læsetekster</span><span>${completed(l.id)}/10 øvet ✓</span></div></div></button>`).join("")}</div>
+ <div class="chapter-readmore">
+  <div><span class="label">Når du har lyst til en længere fortælling</span><strong>Kapitelbøger til fordybelse</strong>
+  <p>Tre historier i fem kapitler – mysterium, fantasy og virkelighedsnære undersøgelser.</p></div>
+  <a href="../maanedsopgaver/kapitelboeger/" class="button deep">Åbn Kapitelbiblioteket →</a>
+ </div>
  `;
  scrollTop();
 }
