@@ -194,12 +194,37 @@ function renderStage(){
  <div class="actions"><button class="button secondary" data-action="copy-script" ${theSpeech?"":"disabled"}>Kopiér til Classroom</button><button class="button secondary" data-action="write-back">Redigér manuskriptet</button></div>
  <div class="note warning">Du bestemmer selv, om din tale skal fremføres live eller optages. Del ikke følsomme oplysninger, og få lærerens aftale før eventuel videooptagelse og deling.</div>
  </section>
+ <section class="panel screen-record-guide" id="screen-record-guide" aria-label="Skærmoptag din nytårstale og aflever i Classroom">
+  <span class="kicker">🎬 Præsentation og aflevering</span>
+  <h2>Optag din nytårstale på Chromebook</h2>
+  <p>Du kan fremføre talen direkte for klassen, lave en lydøvelse her i portalen eller <b>skærmoptage din tale og aflevere videoen i Classroom</b>, hvis Mette har oprettet en opgave.</p>
+  <button type="button" class="button primary" data-action="screen-present" ${theSpeech?"":"disabled"}>🎬 Vis min tale på skærmen →</button>
+  ${theSpeech?"":"<p class=\"tiny\">Skriv først din tale i Skriveværkstedet for at åbne præsentationsvisningen.</p>"}
+  <details class="details" open><summary>Sådan optager og afleverer du på Chromebook</summary>
+   <ol class="screen-steps">
+    <li><b>Gør din tale klar.</b> Vælg en scene, og tryk på <b>Vis min tale på skærmen</b>. Brug piletasterne til at skifte mellem de fire dele.</li>
+    <li><b>Start skærmoptagelse.</b> Tryk <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Vis vinduer</kbd> (tasten med to rektangler). Vælg videooptagelse, og vælg, hvad der skal filmes.</li>
+    <li><b>Slå mikrofonen til.</b> Under Indstillinger vælger du mikrofon. Du kan også vælge <b>frontkamera</b>, hvis det er tilgængeligt. Optag din tale, og stop optagelsen ved uret.</li>
+    <li><b>Tjek videoen.</b> Den ligger normalt i mappen <b>Downloads</b>. Afspil den og undersøg, om man tydeligt kan høre dit budskab.</li>
+    <li><b>Aflever i Classroom.</b> Åbn opgaven fra Mette. Vælg <b>Dit arbejde → Tilføj eller opret → Fil</b>, upload videoen fra Downloads, og tryk <b>Aflever</b>.</li>
+   </ol>
+   <p class="tiny">Brug ikke en GIF-optagelse: GIF gemmer ikke lyd. Hvis din skole-Chromebook ikke tillader skærmoptagelse, kan du holde talen live eller aftale en anden løsning med Mette.</p>
+   <a href="https://classroom.google.com/" class="button secondary" target="_blank" rel="noopener noreferrer">Åbn Google Classroom</a>
+  </details>
+  <div class="note warning"><b>Personlig – men ikke privat:</b> Optag dig selv, ikke andre elever, medmindre det er aftalt. Videoen sendes ikke fra portalen. Del den kun gennem den aflevering, Mette har oprettet i Classroom.</div>
+ </section>
  <section class="panel"><h2>Publikum er klar – er du?</h2><div class="checklist">
  ${["Jeg har valgt, hvem jeg taler til.","Jeg har øvet min indledning og holdt en naturlig pause.","Jeg har prøvet at fremhæve talens vigtigste budskab.","Jeg har tænkt over min afslutning og min øjenkontakt."].map((x,i)=>`<label><input type="checkbox" class="stage-check" id="stage-check-${i}"><span>${esc(x)}</span></label>`).join("")}</div>
  ${level===3?'<p class="note">Ekstra udfordring: Fremfør et afsnit uden at læse ordret op, og få feedback på din troværdighed og dine argumenter.</p>':""}
  <div class="actions"><button class="button primary" data-action="present-done">Klar til at præsentere for klassen →</button></div>
  <details class="details"><summary>Sådan giver du en makker god feedback</summary><p>Sig noget konkret: »Jeg forstod dit budskab, fordi ...« og »Det blev særligt tydeligt, da du ...«. Foreslå én ting at øve videre, for eksempel en pause, øjenkontakt eller et eksempel.</p></details></section>`;
  top();
+}
+function showScreenPresentation(){
+ const sections=scriptParts.map((x,i)=>({label:"DEL "+(i+1)+" AF 4",heading:x.name.split(" – ")[0],text:draft[x.id]}));
+ if(!sections.some(x=>x.text.trim())){toast("Skriv først din tale i Skriveværkstedet.");return}
+ if(!window.NYTAAR_PRESENTER?.open){toast("Præsentationsvisningen kunne ikke åbnes. Prøv at genindlæse siden.");return}
+ window.NYTAAR_PRESENTER.open({sections,scene,title:"Min nytårstale"});
 }
 function finishPresentation(){
  if(main.querySelectorAll(".stage-check:checked").length<3){toast("Gennemgå først mindst tre punkter på din fremførelsestjekliste.");return}
@@ -279,7 +304,7 @@ main.addEventListener("click",e=>{
  case"plan-idea":draft.important=["Et fællesskab, hvor ingen står alene.","At prøve noget nyt kræver mod, men vi kan hjælpe hinanden.","Vi skal blive bedre til at lytte til hinandens idéer.","Vi kan gøre mere for naturen gennem små fælles valg."][Number(idea)]||"";planMarkup();break;
  case"plan-done":markPlan();break;case"copy-plan":copyText(planText());break;case"write-done":markWriting();break;
  case"copy-script":copyText(speech());break;case"write-back":stage="write";writeMarkup();break;
- case"scene":scene=sc;renderStage();break;case"record":record(slot);break;case"present-done":finishPresentation();break;
+ case"scene":scene=sc;renderStage();break;case"record":record(slot);break;case"screen-present":showScreenPresentation();break;case"present-done":finishPresentation();break;
  }
 });
 document.getElementById("nav-home").addEventListener("click",home);
