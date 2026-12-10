@@ -203,7 +203,7 @@ window.NYTAAR5D = {
           "w": "Indledningen skal fange opmærksomheden og vise, hvem taleren henvender sig til."
         },
         {
-          "q": "Hvad er et tilbageblik?",
+          "q": "Hvad betyder et tilbageblik i en nytårstale?",
           "o": [
             "En overvejelse om noget, der skete i året, der gik",
             "En plan for næste år alene",
@@ -236,7 +236,7 @@ window.NYTAAR5D = {
           "w": "Gentagelsen 'Vi kan' skaber rytme og understreger fælles muligheder."
         },
         {
-          "q": "Hvad er et hovedbudskab?",
+          "q": "Hvad er det vigtigste ved talens hovedbudskab?",
           "o": [
             "Det vigtigste, taleren gerne vil have lytteren til at forstå eller gøre",
             "Navnet på mikrofonens mærke",
@@ -293,7 +293,7 @@ window.NYTAAR5D = {
           "w": "Taleren viser erfaring og ansvar for at tale på vegne af andre."
         },
         {
-          "q": "Hvad er en kontrast?",
+          "q": "Hvad betyder det, når taleren bruger en kontrast?",
           "o": [
             "At stille to modsætninger over for hinanden, fx 'Et lille skridt kan gøre en stor forskel'",
             "At bruge samme ord i alle sætninger",
