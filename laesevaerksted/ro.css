@@ -123,3 +123,14 @@ body:has(.reading-panel) .mette-dock{display:none}
 /* Programmatisk fokus på læseområdet må ikke tegne en stor browserramme.
    Links og handlingsknapper beholder den synlige tastaturmarkering. */
 #main:focus{outline:none}
+
+.chapter-readmore{
+ margin:29px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+ border:1px solid #e8d8ec;border-radius:20px;
+ padding:22px 24px;background:linear-gradient(110deg,#f9f0ff,#fff6e9);
+ box-shadow:0 6px 0 #e7d8ed;
+}
+.chapter-readmore strong{display:block;color:#412b5d;font:700 25px/1.2 Georgia,serif;margin:6px 0}
+.chapter-readmore p{font-size:13px;color:#625775;margin:6px 0}
+.chapter-readmore .button{flex:none;text-decoration:none}
+@media(max-width:640px){.chapter-readmore{flex-direction:column;align-items:stretch;padding:17px}.chapter-readmore .button{text-align:center}}
