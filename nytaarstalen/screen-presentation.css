@@ -1,0 +1,37 @@
+
+/* Nytårstalen: præsentation på Chromebooks skærmoptagelse. */
+.np-overlay{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;padding:clamp(12px,2vw,26px);background:radial-gradient(ellipse at 60% 19%,#556c7a,#121f35 68%);color:#fff9ed;overflow:hidden}
+.np-room{flex:1;min-height:0;display:grid;grid-template-columns:30% 70%;align-items:center;position:relative;border:3px solid #e8c99a;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 9%,#fff5b82b,transparent 58%),linear-gradient(125deg,#20324f,#3d5772);box-shadow:inset 0 0 0 7px #ffffff12,0 20px 50px #0614269c}
+.np-room:before,.np-room:after{content:"";position:absolute;top:-35px;bottom:-45px;width:13%;z-index:0;background:linear-gradient(100deg,#552839,#8f435a 44%,#4a253f);box-shadow:0 12px 35px #0e223c90;pointer-events:none}
+.np-room:before{left:-6%;border-radius:0 0 95% 0}
+.np-room:after{right:-6%;border-radius:0 0 0 95%}
+.np-overlay[data-scene="klasse"] .np-room{background:linear-gradient(#8db6bc 0 38%,#e7e5d6 38% 100%);color:#23465b;border-color:#c49c64}
+.np-overlay[data-scene="klasse"] .np-room:before,.np-overlay[data-scene="klasse"] .np-room:after{background:linear-gradient(#d7b783,#be885b)}
+.np-overlay[data-scene="by"] .np-room{background:radial-gradient(circle at 70% 8%,#fff0c04d,transparent 35%),linear-gradient(130deg,#232c4b,#585d86)}
+.np-overlay[data-scene="natur"] .np-room{background:radial-gradient(circle at 70% 14%,#fff5cfb8,transparent 36%),linear-gradient(150deg,#94c6d9,#b6dadd 60%,#6e9a9a)}
+.np-scene-title{position:absolute;z-index:3;top:24px;left:30px;font-weight:950;letter-spacing:.18em;font-size:12px;color:#ffdea3}
+.np-overlay[data-scene="klasse"] .np-scene-title,.np-overlay[data-scene="natur"] .np-scene-title{color:#315668}
+.np-lectern{display:grid;place-items:center;justify-self:center;align-self:end;position:relative;z-index:2;width:min(200px,55%);height:44%;min-height:150px;margin-bottom:8%;transform:perspective(450px) rotateX(7deg);border:6px solid #e7c99e;border-radius:17px 17px 26px 26px;background:linear-gradient(115deg,#845946,#d9af7a 40%,#ae7657 80%,#81524c);box-shadow:0 16px 27px #0c193568;font:900 64px Georgia,serif;color:#fff4d8}
+.np-lectern:before{content:"";position:absolute;left:50%;bottom:100%;height:95px;width:9px;background:#232e39;transform:rotate(-15deg);transform-origin:bottom}
+.np-lectern:after{content:"";position:absolute;left:58%;bottom:calc(100% + 80px);height:19px;width:37px;border:3px solid #d6bd90;border-radius:50%;background:#29313d;transform:rotate(22deg)}
+.np-slide{z-index:2;position:relative;min-width:0;max-height:85%;overflow:auto;margin:35px 7% 25px 0;padding:clamp(20px,3.8vw,52px);background:#fffaf0f5;color:#2e3d4b;border:4px solid #f8e9c8;border-radius:23px;box-shadow:0 13px 0 #b5a48a80,0 22px 40px #10263e7a}
+#np-slide-kind{display:block;color:#a86f43;font-size:13px;font-weight:950;letter-spacing:.13em;text-transform:uppercase}
+#np-slide-heading{font:700 clamp(29px,3.7vw,52px)/1.15 Georgia,serif;margin:9px 0 20px;color:#294c5b;letter-spacing:-.04em}
+.np-slide-body{white-space:pre-wrap;overflow:auto;max-height:50vh;line-height:1.75;font-size:clamp(17px,2vw,26px);color:#354550}
+.np-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px;padding-top:12px}
+.np-controls-left{display:flex;flex-direction:column}.np-controls-left strong{font:700 19px Georgia,serif}.np-controls-left small{font-size:12px;color:#d9e3ed}
+.np-controls-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.np-controls-right span{padding:9px 12px;font-size:13px;font-weight:850}
+.np-controls button,.np-reveal{background:#f9e3b7;color:#31495a;border:2px solid #fff4d8;border-radius:12px;font-size:12px;font-weight:900;padding:10px 13px;min-height:44px;cursor:pointer}
+.np-controls button:last-child{background:#dde7e8}
+.np-controls button:disabled{opacity:.45;cursor:not-allowed}
+.np-controls button:focus-visible,.np-reveal:focus-visible{outline:4px solid #ffd06e;outline-offset:3px}
+.np-reveal{position:absolute;right:14px;bottom:14px;display:none}
+.np-clean .np-controls{display:none}.np-clean .np-reveal{display:block;opacity:.03;transition:opacity .15s}
+.np-clean .np-reveal:focus,.np-clean .np-reveal:hover{opacity:1}
+.np-clean .np-room{flex:1}
+.np-stars{pointer-events:none;position:absolute;inset:0;z-index:1}
+.np-stars i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9aa;box-shadow:0 0 21px 8px #f7d8a35c}
+.np-stars i:nth-child(1){top:9%;left:12%}.np-stars i:nth-child(2){top:20%;right:15%}.np-stars i:nth-child(3){top:70%;left:21%}.np-stars i:nth-child(4){top:81%;right:29%}.np-stars i:nth-child(5){top:39%;left:51%}
+@media(max-width:700px){.np-room{grid-template-columns:1fr;grid-template-rows:110px 1fr}.np-scene-title{top:12px;left:18px;font-size:10px}.np-lectern{width:93px;height:80px;min-height:80px;margin:17px auto 0;font-size:40px}.np-lectern:before,.np-lectern:after{display:none}.np-slide{margin:0 12px 15px;max-height:100%;padding:20px;align-self:stretch}.np-slide-body{max-height:45vh;font-size:18px}.np-controls{flex-wrap:wrap;justify-content:center}.np-controls-left{display:none}.np-controls-right{justify-content:center}.np-controls button{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.np-clean .np-reveal{transition:none}}
