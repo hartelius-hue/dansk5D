@@ -189,7 +189,7 @@ window.KAPITELBOEGER.push({
             "Alle artikler skal være helt korte"
           ],
           "correct": 1,
-          "hint": "Hvad ændrer hun før tryk?",
+          "hint": "Hvilke to formuleringer ændrer hun, før artiklen bliver trykt?",
           "why": "Hun retter udsagn, som var mere bastante end dokumentationen."
         },
         {
