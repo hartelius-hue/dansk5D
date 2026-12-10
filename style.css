@@ -314,3 +314,16 @@
 .monthly-5d-link:hover{transform:translateY(-2px);box-shadow:0 6px 0 #bd9463}
 .monthly-5d-scene{align-self:center;justify-self:center;filter:drop-shadow(12px 19px 3px #153d3780);font-size:120px;transform:rotate(-13deg);text-shadow:6px 4px 0 #f3deba}
 @media(max-width:680px){.monthly-5d-entry{grid-template-columns:1fr;min-height:0}.monthly-5d-copy{padding:25px 20px 103px}.monthly-5d-scene{position:absolute;right:26px;bottom:-13px;font-size:90px}.nav-month{font-size:11px!important;padding:7px 10px!important}}
+
+/* Nytårstalen – et nyt emne med et sammenhængende undervisningsforløb. */
+.nav-newyear{background:#ffdfaa!important;color:#374554!important;border-color:#ffe8b7!important;font-weight:900!important}
+.newyear-home-feature{display:grid;grid-template-columns:66% 34%;position:relative;min-height:219px;overflow:hidden;border:4px solid #fff3d9;border-radius:26px;margin:20px 0;background:radial-gradient(circle at 85% 20%,#fff5bf35,transparent 34%),linear-gradient(116deg,#172b44,#2e496b 75%,#40546a);color:white;box-shadow:0 8px 0 #d9d2c4,0 24px 39px #182f4b36}
+.newyear-home-copy{position:relative;z-index:2;padding:26px 26px 30px 31px}
+.newyear-home-copy>span{display:block;color:#ffdc95;font-size:12px;letter-spacing:.13em;font-weight:900}
+.newyear-home-copy h2{color:#fff7e6;font:700 clamp(28px,3.8vw,42px)/1.07 Georgia,serif;margin:9px 0;letter-spacing:-.04em}
+.newyear-home-copy p{color:#eaf1f3;max-width:560px;font-size:14px;line-height:1.55;margin:9px 0 16px}
+.newyear-home-copy a{display:inline-flex;align-items:center;text-decoration:none;background:#f9d79d;color:#384b4f;border-radius:11px;padding:10px 15px;font-size:13px;font-weight:900;box-shadow:0 4px 0 #ac8656}
+.newyear-home-feature>img{width:100%;height:100%;max-height:250px;object-fit:contain;filter:drop-shadow(7px 10px 15px #101f34a0)}
+.newyear-topic{text-decoration:none;cursor:pointer}
+.newyear-topic-art{width:100%;height:151px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(9px 11px 6px #101f3980)}
+@media(max-width:680px){.newyear-home-feature{grid-template-columns:1fr}.newyear-home-copy{padding:24px 20px 12px}.newyear-home-feature>img{max-height:148px;margin:-7px 0 0}.nav-newyear{font-size:11px!important;padding:7px 10px!important}}
