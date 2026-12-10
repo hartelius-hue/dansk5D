@@ -44,7 +44,7 @@ const entry=read("laesevaerksted/index.html");
 for(const name of names)assert.ok(entry.includes('src="data-'+name+'.js"'),"Indlæser "+name);
 assert.ok(/src="app\.js(?:\?v=[^"]+)?"|src="app\.js(?:\?v=[^"]+)?"/.test(entry)&&/href="style\.css(?:\?v=[^"]+)?"/.test(entry),"Læseværkstedets JavaScript og CSS indlæses (også med cacheversion)");
 assert.ok(entry.includes("../assets/mette-original-animeret.gif"),"Brug den originale Mette-GIF");
-assert.ok(entry.includes('href="ro.css"'),"Det rolige elevdesign skal indlæses");
+assert.ok(/href="ro\.css(?:\?v=[^"]+)?"/.test(entry),"Det rolige elevdesign skal indlæses");
 assert.ok(!/Elev 03|39,5 rigtige|47\/49|21 elever/.test(entry),"Private klasseoplysninger må ikke indgå på elevsiden");
 const app=read("laesevaerksted/app.js");new vm.Script(app);
 for(const s of ["run.first>=2","evidence?.correct===true","readSeconds","repeatSeconds","evidenceCorrect",
