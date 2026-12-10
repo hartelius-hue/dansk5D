@@ -20,7 +20,8 @@ async function main(){
   page.on("response",r=>{if(r.status()>=400&&/\/assets\//.test(r.url()))badImages.push(r.url()+" "+r.status())});
   await page.goto("http://127.0.0.1:8976/",{waitUntil:"networkidle"});
   assert.match(await page.title(),/Danskværkstedet/);
-  assert.equal(await page.locator(".subject").count(),12,"Der skal være 12 emner");
+  assert.equal(await page.locator(".subject").count(),13,"Der skal være 12 almindelige emner og Nytårstalen");
+  assert.equal(await page.locator("a.newyear-topic").count(),1,"Nytårstalen skal vises som et selvstændigt emne");
   assert.equal(await page.locator("#mette-float").count(),1,"Mette skal stå nederst til højre");
   assert.ok(await page.locator("#mette-float").isVisible(),"Mette skal være synlig");
   const floating=await page.locator("#mette-float").boundingBox();
@@ -80,7 +81,7 @@ async function main(){
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,reducedMotion:"reduce"});
   const small=await mobile.newPage();small.on("pageerror",e=>errors.push("mobil: "+e.message));
   await small.goto("http://127.0.0.1:8976/",{waitUntil:"networkidle"});
-  assert.equal(await small.locator(".subject").count(),12);
+  assert.equal(await small.locator(".subject").count(),13);
   assert.ok(await small.locator("#mette-float").isVisible(),"Mette skal også vises på mobil");
   const sw=await small.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));
   assert.ok(sw.scroll<=sw.width+3,"Ingen vandret scrolling på mobil: "+JSON.stringify(sw));
